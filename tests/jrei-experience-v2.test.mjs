@@ -15,7 +15,7 @@ test('Premium galleries preserve all original links, anchors, prices, descriptio
 
 test('all 30 commercial services use actual high-detail WebP artwork',()=>{for(const l of ['fa','en','ar']){const base=l+'/jrei/',src=fs.readFileSync(base+'order/index.html','utf8'),map=catalogMap(l,fs.readFileSync(base+'index.html','utf8')),out=projectPremium(l,base+'order/index.html',projectExperience(base+'order/index.html',src),map);for(const [slug,n] of [["architecture",1],["language",2],["memory",3],["adaptive-context",4],["knowledge",5],["agents",6],["coding",7],["education",8],["assessment",9],["talent",10],["research",11],["academic-writing",12],["data",13],["vision",14],["audio",15],["documents",16],["web",17],["search",18],["search-visibility",19],["marketing",20],["news",21],["automation",22],["desktop",23],["distributed",24],["local-ai",25],["security",26],["recovery",27],["plugins",28],["api",29],["enterprise",30]]){const card=out.match(new RegExp('<li id="'+slug+'"[^>]*>[\\s\\S]*?</li>'))?.[0];assert.ok(card);assert.ok(card.includes('data-jp-art="3d"'));const file='assets/images/jrei-premium/service-'+String(n).padStart(2,'0')+'.webp';assert.ok(card.includes('/'+file));const buf=fs.readFileSync(file);assert.equal(buf.toString('ascii',0,4),'RIFF');assert.equal(buf.toString('ascii',8,12),'WEBP');assert.ok(buf.length>15000&&buf.length<60000);}}});
 
-import {bundleFaHomeStyles} from '../scripts/release-bundle-fa-home-styles.mjs';
+import {bundleFaHomeStyles,bundleEnHomeStyles} from '../scripts/release-bundle-fa-home-styles.mjs';
 import os from 'node:os';import path from 'node:path';
 test('Persian home first paint and stylesheet bundling retain source content and all links',()=>{
  const src=fs.readFileSync('fa/index.html','utf8');
@@ -58,3 +58,40 @@ test('final independent product guard accepts metadata but rejects commercial st
 });
 
 test('independent product studios retain six original and six additional capability cards, native FAQ and premium artwork',()=>{for(const l of ['fa','en','ar'])for(const [route,p] of [['forge','forge'],['jrei-academic','academic'],['jrei/seo','seo']]){const src=fs.readFileSync(l+'/'+route+'/index.html','utf8');assert.equal((src.match(/class="feature"/g)||[]).length,6);assert.equal((src.match(/class="workspace-card"/g)||[]).length,6);assert.equal((src.match(/<details>/g)||[]).length,3);assert.ok(src.includes(p+'-studio-v1.css'));assert.ok(src.includes(p+'-hero.webp'));assert.ok(src.includes(p+'-showcase.webp'));for(const suffix of ['hero','showcase']){const b=fs.readFileSync('assets/images/jrei-launch/'+p+'-'+suffix+'.webp');assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.length<100000);}}});
+
+import {improveCatalogueSnippet,improveReviewedSnippet} from '../scripts/jr-public-presentation-v1.mjs';
+test('localized catalogue snippets preserve authored scope, canonical, body, and honest quote conditions',()=>{
+ for(const locale of ['fa','en','ar']){
+  const route='/'+locale+'/jrei/catalog/architecture/';
+  const src=fs.readFileSync(route.slice(1)+'index.html','utf8'),out=improveCatalogueSnippet(route,src);
+  assert.notEqual(out,src,locale+' short source description should improve');
+  assert.equal(out.slice(out.indexOf('</head>')),src.slice(src.indexOf('</head>')));
+  assert.equal(improveCatalogueSnippet(route,out),out);
+  assert.equal(improveCatalogueSnippet('/'+locale+'/jrei/catalog/news/',src),src);
+  const meta=out.match(/<meta name="description" content="([^"]*)">/)[1];
+  assert.ok(meta.length>=110 && meta.length<=180);
+ }
+});
+test('reviewed snippet transformations retain frozen news, main content and canonical',()=>{
+ for(const route of ['/ar/books/','/en/shop/purchase-guide/','/fa/shop/customer-policy/','/journal/aims-scope/','/en/services/golden_talent_premium/']){
+  const src=fs.readFileSync(route.slice(1)+'index.html','utf8'),out=improveReviewedSnippet(route,src);
+  assert.notEqual(out,src,route);
+  assert.equal(out.slice(out.indexOf('</head>')),src.slice(src.indexOf('</head>')));
+  assert.ok(out.includes('href="https://drjavadrezazadeh.com'+route+'"'));
+  assert.equal(improveReviewedSnippet(route,out),out);
+  assert.equal(improveReviewedSnippet('/fa/akhbar/example/',src),src);
+ }
+});
+test('English homepage bundle preserves main and stylesheet order while removing six requests',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'jr-en-home-'));
+ try{
+  fs.mkdirSync(path.join(root,'en'));fs.mkdirSync(path.join(root,'assets/css'),{recursive:true});
+  const src=fs.readFileSync('en/index.html','utf8');
+  for(const m of src.matchAll(/href="(?:\.\.\/|\/)?assets\/css\/([^"?]+\.css)(?:\?[^"]*)?"/g)){const f=m[1];fs.copyFileSync('assets/css/'+f,path.join(root,'assets/css',f))}
+  fs.writeFileSync(path.join(root,'en/index.html'),src);
+  const report=bundleEnHomeStyles(root),out=fs.readFileSync(path.join(root,'en/index.html'),'utf8');
+  assert.equal(report.reducedRequests,6);
+  assert.equal(src.slice(src.indexOf('<main ')),out.slice(out.indexOf('<main ')));
+  for(const g of report.groups)assert.equal(fs.statSync(path.join(root,'assets/css',g.alias)).size,g.bytes);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
