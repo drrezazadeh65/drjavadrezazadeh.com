@@ -112,3 +112,16 @@ test('catalogue related links use the destination heading and local Arabic profi
  assert.equal(localizeCatalogueRelatedLinks(process.cwd(),'/en/jrei/catalog/architecture/',enOut),enOut);
  assert.equal(localizeCatalogueRelatedLinks(process.cwd(),'/ar/jrei/catalog/architecture/',arOut),arOut);
 });
+
+test('three Academic product introductions include evidence-based AI detection guidance without new scripts',()=>{
+ for(const locale of ['fa','en','ar']){
+  const src=fs.readFileSync(locale+'/jrei-academic/index.html','utf8');
+  const section=src.match(/<section class="product-section" id="ai-detection-evidence"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section,locale);
+  assert.match(section,/<h2 id="ai-detection-evidence-title">/);
+  assert.match(section,/https:\/\/doi\.org\/10\.1016\/j\.patter\.2023\.100779/);
+  assert.match(section,/https:\/\/doi\.org\/10\.1007\/s40979-023-00146-z/);
+  assert.doesNotMatch(section,/<(?:script|form)\b/i);
+  assert.match(src,/data-jrei-launch="coming-soon"/);
+ }
+});
