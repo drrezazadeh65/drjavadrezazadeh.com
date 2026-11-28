@@ -9,6 +9,12 @@ on:
         type: string
         required: false
         default: ''
+      audit_scope:
+        description: 'Bounded public group (core or commercial); ignored for an exact URL.'
+        type: choice
+        options: [core, commercial]
+        required: true
+        default: core
       strategy:
         description: 'PageSpeed device'
         required: true
@@ -51,6 +57,7 @@ jobs:
         env:
           PSI_MODE: manual
           PSI_TARGET_URL: ${{ inputs.audit_url }}
+          PSI_SCOPE: ${{ inputs.audit_scope }}
           PSI_STRATEGY: ${{ inputs.strategy }}
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
         run: node scripts/free-performance-observer.mjs --audit
@@ -190,4 +197,55 @@ jobs:
           name: performance-production-baseline
           path: .performanceci/latest-baseline.json
           retention-days: 90
+          if-no-files-found: ignore
+
+  verified_commercial_mobile:
+    name: Additional SHA-verified commercial mobile observations (no deployment)
+    needs: verified_release
+    if: >-
+      success() &&
+      github.event_name == 'workflow_run' &&
+      github.repository == 'drrezazadeh65/drjavadrezazadeh.com' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.actor.login == 'drrezazadeh65' &&
+      github.event.workflow_run.head_repository.full_name == 'drrezazadeh65/drjavadrezazadeh.com' &&
+      github.event.workflow_run.head_branch == 'migration/bertina-linux6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PSI_MODE: post_deploy
+      PSI_SCOPE: commercial
+      PSI_STRATEGY: mobile
+      PSI_RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+      DEPLOY_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reviewed source and bounded public scope
+        run: |
+          test "$(git rev-parse HEAD)" = "$PSI_RELEASE_SHA"
+          node --test tests/performance-production-contract.test.mjs
+      - name: Independently reverify live release
+        id: release
+        run: node scripts/performance-release-verify.mjs
+      - name: Measure eight commercial public mobile routes
+        env:
+          PSI_RELEASE_VERIFIED: ${{ steps.release.outputs.verified }}
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: node scripts/free-performance-observer.mjs --audit
+      - name: Retain commercial observations privately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postrelease-commercial-mobile-${{ github.event.workflow_run.head_sha }}
+          path: |
+            .performanceci/report.json
+            .performanceci/report.html
+          retention-days: 30
           if-no-files-found: ignore
