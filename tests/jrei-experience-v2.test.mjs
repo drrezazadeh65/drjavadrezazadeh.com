@@ -59,7 +59,7 @@ test('final independent product guard accepts metadata but rejects commercial st
 
 test('independent product studios retain six original and six additional capability cards, native FAQ and premium artwork',()=>{for(const l of ['fa','en','ar'])for(const [route,p] of [['forge','forge'],['jrei-academic','academic'],['jrei/seo','seo']]){const src=fs.readFileSync(l+'/'+route+'/index.html','utf8');assert.equal((src.match(/class="feature"/g)||[]).length,6);assert.equal((src.match(/class="workspace-card"/g)||[]).length,6);assert.equal((src.match(/<details>/g)||[]).length,3);assert.ok(src.includes(p+'-studio-v1.css'));assert.ok(src.includes(p+'-hero.webp'));assert.ok(src.includes(p+'-showcase.webp'));for(const suffix of ['hero','showcase']){const b=fs.readFileSync('assets/images/jrei-launch/'+p+'-'+suffix+'.webp');assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.length<100000);}}});
 
-import {improveCatalogueSnippet,improveReviewedSnippet} from '../scripts/jr-public-presentation-v1.mjs';
+import {improveCatalogueSnippet,improveReviewedSnippet,localizeCatalogueRelatedLinks} from '../scripts/jr-public-presentation-v1.mjs';
 test('localized catalogue snippets preserve authored scope, canonical, body, and honest quote conditions',()=>{
  for(const locale of ['fa','en','ar']){
   const route='/'+locale+'/jrei/catalog/architecture/';
@@ -98,4 +98,17 @@ test('English homepage bundle preserves main and stylesheet order while removing
   assert.equal(src.slice(src.indexOf('<main ')),out.slice(out.indexOf('<main ')));
   for(const g of report.groups)assert.equal(fs.statSync(path.join(root,'assets/css',g.alias)).size,g.bytes);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('catalogue related links use the destination heading and local Arabic profile',()=>{
+ const en=fs.readFileSync('en/jrei/catalog/architecture/index.html','utf8');
+ const ar=fs.readFileSync('ar/jrei/catalog/architecture/index.html','utf8');
+ const enOut=localizeCatalogueRelatedLinks(process.cwd(),'/en/jrei/catalog/architecture/',en);
+ const arOut=localizeCatalogueRelatedLinks(process.cwd(),'/ar/jrei/catalog/architecture/',ar);
+ assert.match(enOut,/<a href="\/en\/jrei\/catalog\/coding\/">Software engineering<\/a>/);
+ assert.match(arOut,/<a href="\/ar\/jrei\/catalog\/coding\/">هندسة البرمجيات<\/a>/);
+ assert.match(arOut,/<a href="\/ar\/about\/" hreflang="ar">السيرة العلمية<\/a>/);
+ assert.equal(localizeCatalogueRelatedLinks(process.cwd(),'/ar/jrei/catalog/news/',ar),ar);
+ assert.equal(localizeCatalogueRelatedLinks(process.cwd(),'/en/jrei/catalog/architecture/',enOut),enOut);
+ assert.equal(localizeCatalogueRelatedLinks(process.cwd(),'/ar/jrei/catalog/architecture/',arOut),arOut);
 });
