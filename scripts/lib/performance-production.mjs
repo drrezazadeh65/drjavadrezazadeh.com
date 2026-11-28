@@ -20,7 +20,8 @@ const forbidden=new Set([
  'assessments','assessment','observer','checkout','cart','order','orders','receipt',
  'payment','payment-start','payment-return','payment-result','login','logout','register',
  'profile','privacy','consents','documents','inbox','recover','submission','settings',
- 'bazyabi-hesab','rcas','bahar','callback'
+ 'payments','usdt','payment-claim','workspace','my','signup','bazyabi-hesab','darkhast-moshavere','request-consultation',
+ 'rcas','bahar','callback'
 ]);
 const CATEGORY=['performance','accessibility','best-practices','seo'];
 const AUDITS={'largest-contentful-paint':'lcpMs','total-blocking-time':'tbtMs','cumulative-layout-shift':'cls'};
@@ -37,9 +38,13 @@ export function validatedPublicUrl(value){
  if(path.length>200||path.includes('//')||/%(?:2f|5c|00)/i.test(path))throw Error('invalid_public_path');
  let decoded;try{decoded=decodeURIComponent(path).normalize('NFC');}catch{throw Error('invalid_public_path');}
  if(decoded.includes('//')||decoded.includes('\\')||decoded.includes('<')||decoded.includes('>'))throw Error('invalid_public_path');
- if(decoded!=='/'&&!/^\/(?:[a-z]{2}\/)?(?:[\p{L}0-9-]+\/){0,7}$/u.test(decoded))throw Error('invalid_public_path');
+ // Explicit public catalogue and service-detail paths; do not relax private prefixes.
+ const publicService=/^\/(?:fa|en|ar)\/services\/(?:academic_consult_60|student_parent_90|konkur_consult_60|konkur_month|transcript_analysis|field_selection_standard|field_selection_comprehensive|talent_initial|golden_talent_comprehensive|golden_talent_premium|teacher_consult_60|teacher_dev_90|manuscript_diagnostic|academic_editing|research_consult_60|journal_strategy|reviewer_response|academic_cv|academic_interview_90|organization_consult_90|specialist_workshop_120)\/$/.test(decoded);
+ const publicCatalogue=/^\/(?:fa|en|ar)\/jrei\/catalog\/(?:assessment|documents|api)\/$/.test(decoded);
+ const publicEducational=/^\/(?:fa|en|ar)\/(?:bahar|rcas)\/$/.test(decoded);
+ if(decoded!=='/'&&!publicService&&!/^\/(?:[a-z]{2}\/)?(?:[\p{L}0-9-]+\/){0,7}$/u.test(decoded))throw Error('invalid_public_path');
  const parts=decoded.toLowerCase().split('/').filter(Boolean);
- if(parts.some(x=>forbidden.has(x)||/[0-9]{6,}/.test(x)))throw Error('private_or_unbounded_path');
+ if(!publicCatalogue&&!publicEducational&&parts.some(x=>forbidden.has(x)||/[0-9]{6,}/.test(x)))throw Error('private_or_unbounded_path');
  return ORIGIN+path;
 }
 export function classifyPublicResponse(html,url,status,headers={}){
