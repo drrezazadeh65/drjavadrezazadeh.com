@@ -498,7 +498,13 @@ for (const lang of ['fa','en']) {
    await page.route('**/api/commerce/health',r=>r.fulfill({json:{ok:true,service:'commerce',checkout:true,orderCapture:true,capabilities:{books:true,singleCopyCollectible:false}}}));
    let posts=0;await page.route('**/api/commerce/create',r=>{posts++;return r.abort()});await page.route('**/api/commerce/prepare',r=>{posts++;return r.abort()});
    await page.goto(base+'/'+lang+'/shop/cart/',{waitUntil:'domcontentloaded'});await expect(page.locator('[data-book-payment]')).toBeDisabled();
-   await page.goto(base+'/'+lang+'/shop/checkout/',{waitUntil:'domcontentloaded'});await expect(page.locator('[data-book-checkout] button.primary')).toBeDisabled();await expect(page.locator('#shipping-details fieldset')).toBeDisabled();expect(posts).toBe(0);
+   await page.goto(base+'/'+lang+'/shop/checkout/',{waitUntil:'domcontentloaded'});await expect(page.locator('[data-book-checkout] button.primary')).toBeDisabled();// Native fieldset is not an interactive control in Playwright's disabled matcher.
+   await expect(page.locator('#shipping-disabled-note')).toContainText(lang==='fa'?'تأیید نشده':'unverified');
+   await expect(page.locator('#shipping-details fieldset')).toHaveAttribute('disabled','');
+   await expect(page.locator('#buyer-name')).toBeDisabled();
+   await expect(page.locator('#buyer-email')).toBeDisabled();
+   await expect(page.locator('#buyer-address')).toBeDisabled();
+   await expect(page.locator('[data-book-checkout] button.primary')).toBeDisabled();expect(posts).toBe(0);
   });
  }
 }
