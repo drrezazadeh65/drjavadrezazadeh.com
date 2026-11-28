@@ -168,6 +168,40 @@ export function improveReviewedSnippet(p,html){
  return html.replace(head,()=>next);
 }
 
+
+// Localize editorial related-link text from the actual, verified destination
+// H1. Preserve URLs and markup; never infer a translation from another locale.
+export function localizeCatalogueRelatedLinks(out,p,html){
+ const scope=p.match(/^\/(fa|en|ar)\/jrei\/catalog\/([a-z-]+)\/$/);
+ if(!scope||scope[2]==='news'||!html.includes('data-jrei-public-centre="v1"'))return html;
+ const lang=scope[1];
+ const targetLabel=(route)=>{
+  const safe=route.match(/^\/(fa|en|ar)\/(?:jrei\/catalog\/[a-z-]+|about)\/$/);
+  if(!safe||safe[1]!==lang)return null;
+  const file=path.join(out,route.slice(1),'index.html');
+  if(!fs.existsSync(file))return null;
+  const source=fs.readFileSync(file,'utf8');
+  const head=source.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]||'';
+  const canonical=[...head.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0])).find(m=>m.rel==='canonical')?.href;
+  const robots=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).find(m=>m.name==='robots')?.content||'';
+  if(canonical!==origin+route||/\bnoindex\b/i.test(robots))return null;
+  if(attrs(source.match(/<html\b[^>]*>/i)?.[0]||'').lang!==lang)return null;
+  const h1=[...source.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if(h1.length!==1)return null;
+  const label=decode(h1[0][1].replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim();
+  return label&&label.length<=120?label:null;
+ };
+ return html.replace(/<aside\b[^>]*class="jr-related-links"[^>]*>[\s\S]*?<\/aside>/gi,aside=>aside.replace(/(<a\b[^>]*>)([^<]+)(<\/a>)/gi,(all,open,body,close)=>{
+  const a=attrs(open),href=a.href||'';
+  if(lang==='ar'&&href==='/fa/darbare-man/'&&a.hreflang==='fa'&&targetLabel('/ar/about/')){
+   return open.replace('href="/fa/darbare-man/"','href="/ar/about/"').replace('hreflang="fa"','hreflang="ar"')+'السيرة العلمية'+close;
+  }
+  if(!href.startsWith('/'+lang+'/jrei/catalog/'))return all;
+  const label=targetLabel(href);
+  return label?open+esc(label)+close:all;
+ }));
+}
+
 export function projectPublicPresentation(out,files){
  const maps=['sitemap-core.xml','sitemap-fa.xml','sitemap-en.xml','sitemap-ar.xml','sitemap-jrei.xml','sitemap-news.xml','sitemap-services.xml','journal/sitemap.xml'];
  const urls=new Set(maps.flatMap(f=>[...fs.readFileSync(path.join(out,f),'utf8').matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>m[1].trim())));
@@ -209,6 +243,8 @@ export function projectPublicPresentation(out,files){
    if(label)html=html.replace(/(<a\b[^>]*class="skip"[^>]*href="#main"[^>]*>)[\s\S]*?(<\/a>)/i,(_,a,z)=>a+label+z);
    fs.writeFileSync(file,html,'utf8');
   }
+  const localized=localizeCatalogueRelatedLinks(out,p,html);
+  if(localized!==html){html=localized;fs.writeFileSync(file,html,'utf8');}
   if(tags){html=html.replace(/<\/head\s*>/i,m=>tags+m);fs.writeFileSync(file,html,'utf8');enhanced++;}
  }
  return enhanced;
