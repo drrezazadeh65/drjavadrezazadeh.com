@@ -104,3 +104,16 @@ test('public HTML transport is measured without inventing unavailable PSI or CWV
  assert.equal(hidden.transport,undefined,
    'private or noindex content is never represented as a public timing');
 });
+
+test('three-language public catalogues are allowed without exposing private routes',()=>{
+ for(const locale of ['fa','en','ar']){
+  for(const route of ['services/academic_consult_60/','services/field_selection_standard/','jrei/catalog/assessment/','jrei/catalog/documents/','jrei/catalog/api/','bahar/','rcas/']){
+   const url=ORIGIN+'/'+locale+'/'+route;
+   assert.equal(validatedPublicUrl(url),url);
+   assert.equal(classifyPublicResponse('<meta name="robots" content="noindex"><link rel="canonical" href="'+url+'">',url,200),'noindex_meta');
+  }
+  for(const route of ['services/unknown_id/','services/checkout/','payments/usdt/','forge/workspace/','jrei/catalog/api/private/','bahar/student/','exams/my/','api/','customer-dashboard/']){
+   assert.throws(()=>validatedPublicUrl(ORIGIN+'/'+locale+'/'+route));
+  }
+ }
+});
