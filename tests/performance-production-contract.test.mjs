@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
- ORIGIN,POST_RELEASE_ROUTES,PRIVATE_FEATURE_GATES,
+ ORIGIN,POST_RELEASE_ROUTES,COMMERCIAL_RELEASE_ROUTES,PRIVATE_FEATURE_GATES,
  validatedPublicUrl,classifyPublicResponse,publicGate,normalizePsi,renderHtml,sourceSelfTest
 } from '../scripts/lib/performance-production.mjs';
 
@@ -116,4 +116,12 @@ test('three-language public catalogues are allowed without exposing private rout
    assert.throws(()=>validatedPublicUrl(ORIGIN+'/'+locale+'/'+route));
   }
  }
+});
+
+test('additional commercial observation scope is bounded and public-only',()=>{
+ assert.equal(COMMERCIAL_RELEASE_ROUTES.length,8);
+ assert.equal(new Set(COMMERCIAL_RELEASE_ROUTES).size,8);
+ for(const route of COMMERCIAL_RELEASE_ROUTES)assert.equal(validatedPublicUrl(ORIGIN+route),ORIGIN+route);
+ for(const lang of ['fa','en','ar'])assert.ok(COMMERCIAL_RELEASE_ROUTES.includes('/'+lang+'/jrei/'));
+ for(const route of ['/fa/forge/','/fa/jrei-academic/','/fa/jrei/seo/','/fa/moshavere-konkur/'])assert.ok(COMMERCIAL_RELEASE_ROUTES.includes(route));
 });
