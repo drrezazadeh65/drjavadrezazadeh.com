@@ -79,18 +79,21 @@ const files=[...new Set(source.split(/\r?\n/).filter(Boolean))];
 if(files.length>10000)throw Error('release_diff_exceeds_safe_limit');
 const candidates=[];
 for(const file of files){
- if(!/^(?:index\.html|(?:fa|en|journal)\/(?:[\p{L}a-z0-9_-]+\/){0,8}index\.html)$/u.test(file))continue;
+ if(!/^(?:index\.html|(?:fa|en|ar|journal)\/(?:[\p{L}a-z0-9_-]+\/){0,8}index\.html)$/u.test(file))continue;
  if(!fs.existsSync(file)||fs.statSync(file).size>400000)continue;
- const url=validatedPublicUrl(ORIGIN+'/'+file.replace(/index\.html$/,''));
+ let url;
+ try{url=validatedPublicUrl(ORIGIN+'/'+file.replace(/index\.html$/,''));}catch{continue;}
  const html=fs.readFileSync(file,'utf8');
  if(classifyPublicResponse(html,url,200)!=='eligible')continue;
  candidates.push({file,url});
 }
-if(candidates.length>60)throw Error('too_many_changed_public_urls_for_safe_batch');
+// Bound work, but accommodate the existing multilingual catalogue and larger releases.
+if(candidates.length>500)throw Error('too_many_changed_public_urls_for_safe_batch');
 const verified=[];
-for(const candidate of candidates){
- const gate=await publicGate(candidate.url);
- if(gate.ok)verified.push(candidate);
+for(let start=0;start<candidates.length;start+=10){
+ const batch=candidates.slice(start,start+10);
+ const checks=await Promise.all(batch.map(candidate=>publicGate(candidate.url)));
+ for(let i=0;i<batch.length;i++)if(checks[i].ok)verified.push(batch[i]);
 }
 fs.writeFileSync(STATE,verified.map(x=>x.file).join('\n')+(verified.length?'\n':''));
 if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
