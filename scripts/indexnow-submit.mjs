@@ -26,8 +26,8 @@ if(localKey!==KEY) throw new Error('IndexNow local key file does not match confi
 
 const canonicalFromHtml=file=>{
   if(!fs.existsSync(file)||!file.endsWith('/index.html')&&file!=='index.html')return null;
-  const expected=ORIGIN+'/'+file.replace(/index\.html$/,'');
-  try{validatedPublicUrl(expected);}catch{return null;}
+  let expected;
+  try{expected=validatedPublicUrl(ORIGIN+'/'+file.replace(/index\.html$/,''));}catch{return null;}
   const stat=fs.statSync(file);
   if(!stat.isFile()||stat.size>400000)return null;
   const html=fs.readFileSync(file,'utf8');
@@ -58,7 +58,7 @@ const allSitemapUrls=()=>{
     let url;
     try{url=new URL(validatedPublicUrl(value));}catch{continue;}
     const relative=decodeURIComponent(url.pathname).replace(/^\//,'');
-    const file=relative.endsWith('/')?relative+'index.html':relative;
+    const file=!relative?'index.html':relative.endsWith('/')?relative+'index.html':relative;
     if(canonicalFromHtml(file)===value)eligible.push(value);
   }
   return eligible;
@@ -78,6 +78,7 @@ if(ALL){
 }
 
 if(!urls.length){
+  if(ENABLED) throw new Error('IndexNow live submission has no eligible URLs; no acceptance receipt');
   console.log('IndexNow: no eligible indexable URLs to submit.');
   process.exit(0);
 }
