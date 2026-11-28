@@ -11,6 +11,12 @@ export const POST_RELEASE_ROUTES=[
  '/', '/fa/', '/en/', '/fa/shop/', '/en/shop/', '/journal/',
  '/fa/golden-talent/', '/en/golden-talent/'
 ];
+// Separate bounded mobile observation group for the commercial public routes.
+// No change to the original eight-page audit, private exclusions or call cap.
+export const COMMERCIAL_RELEASE_ROUTES=Object.freeze([
+ '/ar/', '/fa/jrei/', '/en/jrei/', '/ar/jrei/', '/fa/jrei-academic/',
+ '/fa/forge/', '/fa/jrei/seo/', '/fa/moshavere-konkur/'
+]);
 export const PRIVATE_FEATURE_GATES=[
  {feature:'BAHAR',example:'/fa/app/student/bahar/',status:'not_a_public_url',reason:'noindex_private_student_portfolio'},
  {feature:'RCAS',example:'/fa/assessments/golden-talent/start/',status:'not_a_public_url',reason:'noindex_private_assessment'}
@@ -192,7 +198,10 @@ export async function runProductionAudit(){
  const selected=process.env.PSI_TARGET_URL||arg('url');
  const strategies=process.env.PSI_STRATEGY||arg('strategy')||'both';
  if(!['mobile','desktop','both'].includes(strategies))throw Error('invalid_strategy');
- const targets=selected?[validatedPublicUrl(selected)]:POST_RELEASE_ROUTES.map(x=>validatedPublicUrl(ORIGIN+x));
+ const auditScope=process.env.PSI_SCOPE||arg('scope')||'core';
+ if(!['core','commercial'].includes(auditScope))throw Error('invalid_audit_scope');
+ const group=auditScope==='commercial'?COMMERCIAL_RELEASE_ROUTES:POST_RELEASE_ROUTES;
+ const targets=selected?[validatedPublicUrl(selected)]:group.map(x=>validatedPublicUrl(ORIGIN+x));
  if(targets.length>8)throw Error('audit_quota_exceeded');
  const devices=strategies==='both'?['mobile','desktop']:[strategies];
  const priorFile='.performanceci/baseline.json';
@@ -251,7 +260,7 @@ export async function runProductionAudit(){
    entry.publicHtmlTransport=htmlTransport.get(entry.url);
  }
  const report={schema:'jr-performance-production-v1',observedAt:now,
-  mode,releaseSha:mode==='post_deploy'?release:null,origin:ORIGIN,
+  mode,auditScope,releaseSha:mode==='post_deploy'?release:null,origin:ORIGIN,
   scope:'read_only_verified_public_html_only',notADeploymentGate:true,
   records,exclusions:selected?[]:PRIVATE_FEATURE_GATES,comparisons:compare(records,prior),
   priorities:records.flatMap(r=>action(r).map(f=>({...f,url:r.url,strategy:r.strategy}))).slice(0,35),
