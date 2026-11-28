@@ -129,12 +129,29 @@ for(const [lang,path] of [['fa','/fa/'],['en','/en/']]){
 }
 test('cinematic homepage supports restrained desktop tilt without storing or submitting data',async({page})=>{
  await page.setViewportSize({width:1280,height:900});
- await page.goto(origin+'/en/',{waitUntil:'domcontentloaded'});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ // This test exercises the desktop fast-link branch. Production still
+ // disables cosmetic motion for data-saving or slow network connections.
+ await page.addInitScript(()=>{
+  const link=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(link){
+   Object.defineProperty(link,'saveData',{configurable:true,get:()=>false});
+   Object.defineProperty(link,'effectiveType',{configurable:true,get:()=>'4g'});
+  }
+ });
+ await page.goto(origin+'/en/',{waitUntil:'load'});
  const portrait=page.locator('.hero .portrait-shell');
- const box=await portrait.boundingBox();
- expect(box).toBeTruthy();
- await page.mouse.move(box.x+box.width*.73,box.y+box.height*.64);
- await expect.poll(()=>portrait.evaluate(el=>el.style.getPropertyValue('--jr-home-rotate-y'))).not.toBe('');
+ await expect(portrait).toBeVisible();
+ await portrait.scrollIntoViewIfNeeded();
+ // site.js dynamically loads site-extras.js; a single early pointer event
+ // can precede registration or a font-induced layout shift.
+ await expect.poll(async()=>{
+  await page.mouse.move(0,0);
+  const box=await portrait.boundingBox();
+  expect(box).toBeTruthy();
+  await portrait.hover({position:{x:box.width*.73,y:box.height*.64}});
+  return portrait.evaluate(el=>el.style.getPropertyValue('--jr-home-rotate-y'));
+ },{timeout:10000}).not.toBe('');
  const degrees=await portrait.evaluate(el=>Number.parseFloat(el.style.getPropertyValue('--jr-home-rotate-y')));
  expect(Math.abs(degrees)).toBeLessThanOrEqual(2.8);
  await page.mouse.move(0,0);
