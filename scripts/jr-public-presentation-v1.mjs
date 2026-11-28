@@ -86,6 +86,80 @@ export function improveCatalogueSnippet(p,html){
  return html.replace(head,()=>revised);
 }
 
+
+const reviewedShortDescriptions={
+  "/ar/academic-engagements/": "المشاركات الأكاديمية للدكتور جواد رضازاده يزدلي: المؤتمرات والعروض العلمية والتحكيم والتطوير المهني في اللسانيات التطبيقية وتعليم اللغة والتقويم.",
+  "/ar/books/": "تعرّف إلى المجموعات الشعرية الفارسية المنشورة ومشروعات الكتب التربوية والأدبية للدكتور جواد رضازاده يزدلي، مع بيانات الطبعات وISBN المتاحة.",
+  "/ar/contact/": "قنوات التواصل الرسمية مع الدكتور جواد رضازاده يزدلي للاستفسارات العلمية والاستشارات والتعاون؛ البريد الإلكتروني وواتساب للأعمال للاستفسارات الأولية.",
+  "/ar/educational-philosophy/": "الرؤية التربوية للدكتور جواد رضازاده يزدلي من كتاب كشف المسار الذهبي للموهبة: معنى التعلم وبناء الشخصية والعلاقة بين المعرفة والنمو الإنساني.",
+  "/ar/golden-talent/methodology/": "منهجية المسار الذهبي للموهبة: التقرير الذاتي والأداء والسجل والملاحظة والسياق، مع تعدد الأدلة وعدم اليقين والمراجعة المستمرة دون تصنيف من اختبار واحد.",
+  "/ar/language-education/": "تعليم الإنجليزية في إطار اللسانيات التطبيقية: تقويم المواد والمناهج والمفردات واللغة الأكاديمية والتكنولوجيا، مع مراعاة خبرة المتعلم والسياق.",
+  "/ar/publications/": "السجل العلمي للدكتور جواد رضازاده يزدلي، بما فيه دراسات تعليم الإنجليزية والمواد والتقويم، مع بيانات الدوريات ومعرفات DOI وروابط الهوية العلمية المتاحة.",
+  "/ar/services/": "دليل الخدمات التعليمية والأكاديمية والمهنية للدكتور جواد رضازاده يزدلي: الاستشارات والبحث والتحرير والإرشاد وتنمية المعلمين، مع بيان النطاق والحدود.",
+  "/ar/services/konkur_month/": "برنامج استشاري شهري لامتحان القبول الجامعي الإيراني: خطة ملائمة لوضع الطالب ومراجعة التقدم، مع تحديد جلسات المتابعة وشروط الحجز قبل التأكيد.",
+  "/ar/teaching/": "خبرة الدكتور جواد رضازاده يزدلي في التدريس الجامعي للغة الإنجليزية واللسانيات التطبيقية والتقويم ومنهجية البحث والمناهج وتطوير المواد التعليمية.",
+  "/en/shop/customer-policy/": "Review customer terms for physical books and professional services, including free book shipping, delivery estimates, cancellation, refunds and support.",
+  "/en/shop/purchase-guide/": "Learn how to choose books and specialist services, verify payment through the official checkout, arrange free printed-book shipping and track your order.",
+  "/fa/danesh-amoozan/": "درگاه دانش‌آموزان در اکوسیستم Golden Talent؛ آشنایی با شروع رایگان RCAS، مسیرهای مشاوره، ارزیابی و گزارش حرفه‌ای و برنامه‌ریزی رشد در BAHAR.",
+  "/fa/shop/customer-policy/": "شرایط رسمی خرید کتاب و خدمات مشاوره: ارسال رایگان کتاب چاپی، زمان تقریبی تحویل، حقوق مشتری، لغو خدمات، بازپرداخت و پیگیری سفارش از مسیر رسمی.",
+  "/fa/shop/purchase-guide/": "راهنمای خرید کتاب و خدمات تخصصی و VIP؛ بررسی دامنه و مبلغ، تأیید پرداخت بانکی، ارسال رایگان کتاب‌های چاپی و پیگیری سفارش با شناسه و ایمیل رسمی.",
+  "/fa/vip/": "شش بسته اختصاصی مشاوره و راهبری تحصیلی، پژوهشی و سازمانی؛ بررسی دامنه، گزارش حرفه‌ای، بازبینی محدود، تعرفه‌های پیشنهادی و تفاوت با خدمات استاندارد.",
+  "/journal/aims-scope/": "Explore JHELA’s scholarly scope in education, learning and assessment, including language education, teacher development, talent and educational technology.",
+  "/journal/author-guidelines/": "JHELA’s founding author guidance for English-language manuscripts: research problems, literature, transparent methods, interpretation, limitations and implications.",
+  "/journal/call-for-reviewers/": "JHELA invites qualified education researchers to express interest in its founding reviewer network, with scholarly fit, independence and conflicts reviewed before appointment.",
+  "/journal/editorial-board/": "Explore JHELA’s founding editorial leadership, independent handling of conflicts and principles for appointing qualified editors through explicit acceptance.",
+  "/journal/ethics/": "JHELA’s developing publication ethics framework addresses research integrity, authorship, conflicts of interest, participant protection and responsible AI use.",
+  "/journal/fees/": "Review JHELA’s founding publication fee policy, including no submission fee, inaugural-issue waivers and the distinction between acceptance and future publication fees.",
+  "/journal/founding-collaborators/": "JHELA invites academics to express interest in founding editorial and methodological collaboration, with scholarly fit, independence and explicit appointment.",
+  "/journal/peer-review/": "JHELA’s planned double-anonymised external peer review includes editorial screening, qualified reviewers, methodological fit and independent conflict handling.",
+  "/journal/reviewer-registration/": "Explore JHELA’s founding reviewer registration criteria, including explicit consent, documented expertise, manuscript matching and clear limits on public roles."
+};
+const reviewedShortTitles={
+  "/en/books/how-languages-are-learned/": "How Languages Are Learned — Persian Edition (In Press)",
+  "/fa/ketab-ha/how-languages-are-learned/": "چگونه زبان‌ها آموخته می‌شوند | در دست انتشار",
+  "/journal/dashboard/": "JHELA Scholarly Dashboard | Authors and Reviewers",
+  "/journal/roadmap/": "JHELA Roadmap | Scholarly Publishing and Indexing",
+  "/en/services/golden_talent_premium/": "Golden Talent: Assessment, Parent Session and Pathway",
+  "/ar/services/golden_talent_premium/": "Golden Talent: مراجعة شاملة وجلسة الوالدين وتقرير المسار",
+  "/fa/services/golden_talent_premium/": "Golden Talent: ارزیابی جامع، جلسه والدین و گزارش مسیر"
+};
+// Reviewed routes are sourced from the actual release audit artifact.
+// Never truncate substantive terms or change a news page. The optional
+// author suffix may be removed from long secondary page titles; the
+// visible H1, author identity, canonical and existing schema remain intact.
+export function improveReviewedSnippet(p,html){
+ if(/\/(?:akhbar|news-insights|news)\/|\/catalog\/news\//i.test(p))return html;
+ const head=html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0];
+ if(!head)return html;
+ let next=head;
+ const d=reviewedShortDescriptions[p];
+ const desc=head.match(/<meta name="description" content="([^"]*)">/);
+ if(d&&desc&&Array.from(decode(desc[1])).length<110){
+  next=next.replace(desc[0],()=>'<meta name="description" content="'+esc(d)+'">');
+  for(const k of ['og:description','twitter:description']){
+   const tag=next.match(new RegExp('<meta (?:property|name)="'+k+'" content="([^"]*)">'));
+   if(tag&&decode(tag[1])===decode(desc[1]))next=next.replace(tag[0],()=>tag[0].replace(tag[1],esc(d)));
+  }
+ }
+ const title=head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+ if(title&&Array.from(decode(title[1])).length>60){
+  const source=decode(title[1]).trim();
+  let replacement=reviewedShortTitles[p];
+  if(!replacement&&/^\/(?:fa|en|ar)\/.+\/$/.test(p)){
+   const shortened=source.replace(/\s*\|\s*(?:Dr\.? Javad Rezazadeh Yazdeli|دکتر جواد رضازاده یزدلی|الدكتور جواد رضازاده يزدلي)$/u,'').trim();
+   if(shortened!==source&&Array.from(shortened).length>=20&&Array.from(shortened).length<=60)replacement=shortened;
+  }
+  if(replacement){
+   next=next.replace(title[0],()=>'<title>'+esc(replacement)+'</title>');
+   for(const k of ['og:title','twitter:title']){
+    const tag=next.match(new RegExp('<meta (?:property|name)="'+k+'" content="([^"]*)">'));
+    if(tag&&decode(tag[1])===source)next=next.replace(tag[0],()=>tag[0].replace(tag[1],esc(replacement)));
+   }
+  }
+ }
+ return html.replace(head,()=>next);
+}
+
 export function projectPublicPresentation(out,files){
  const maps=['sitemap-core.xml','sitemap-fa.xml','sitemap-en.xml','sitemap-ar.xml','sitemap-jrei.xml','sitemap-news.xml','sitemap-services.xml','journal/sitemap.xml'];
  const urls=new Set(maps.flatMap(f=>[...fs.readFileSync(path.join(out,f),'utf8').matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m=>m[1].trim())));
@@ -102,7 +176,7 @@ export function projectPublicPresentation(out,files){
   if(/\bnoindex\b/i.test(meta('name','robots')||''))continue;
   const canon=[...head.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0])).find(m=>m.rel==='canonical')?.href;
   if(canon!==origin+p)continue;
-  const reviewed=improveCatalogueSnippet(p,applyReviewedPresentation(p,html));
+  const reviewed=improveReviewedSnippet(p,improveCatalogueSnippet(p,applyReviewedPresentation(p,html)));
   if(reviewed!==html){html=reviewed;fs.writeFileSync(file,html,'utf8');
    head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1]||'';
    metas=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]));
