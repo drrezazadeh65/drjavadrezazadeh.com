@@ -115,6 +115,14 @@ const reviewedShortDescriptions={
   "/journal/reviewer-registration/": "Explore JHELA’s founding reviewer registration criteria, including explicit consent, documented expertise, manuscript matching and clear limits on public roles."
 };
 const reviewedShortTitles={
+"/en/jrei/":"JREI | Iranian AI Solutions and Specialist Platforms",
+"/en/my-path/":"Six Student Questions | Study and University Guidance",
+"/en/rcas/":"RCAS | Free Reflective Educational Activity",
+"/en/shop/authors/mehrab-mirkarimi/":"Mehrab Mirkarimi | 36-Year ELT MA Exam Collection",
+"/en/shop/collectibles/websters-third-1981/":"Webster’s Third New International Dictionary | 2 Volumes",
+"/fa/services/konkur_month/":"مشاوره کنکور یک‌ماهه | دکتر جواد رضازاده یزدلی",
+"/fa/shop/authors/mehrab-mirkarimi/":"سید محراب میرکریمی | ۳۶ سال سؤالات کنکور ارشد آموزش زبان",
+
   "/en/books/how-languages-are-learned/": "How Languages Are Learned — Persian Edition (In Press)",
   "/fa/ketab-ha/how-languages-are-learned/": "چگونه زبان‌ها آموخته می‌شوند | در دست انتشار",
   "/journal/dashboard/": "JHELA Scholarly Dashboard | Authors and Reviewers",
