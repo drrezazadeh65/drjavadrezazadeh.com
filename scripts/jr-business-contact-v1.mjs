@@ -61,7 +61,7 @@ export function applyBusinessContact(out,files,failures){
  return report;
 }
 export function auditPublicRelease(out,files){
- const {seen,duplicates}=sitemapSet(out),records=new Map(),issues=[],titles=new Map(),incoming=new Map();
+ const {seen,duplicates}=sitemapSet(out),records=new Map(),issues=[],titles=new Map(),descriptions=new Map(),incoming=new Map();
  const add=(kind,p,detail)=>issues.push({kind,page:p,detail});
  for(const file of files){
   const rel=path.relative(out,file).replaceAll(path.sep,'/'),p=route(rel),s=fs.readFileSync(file,'utf8'),u=ORIGIN+p;
@@ -72,9 +72,14 @@ export function auditPublicRelease(out,files){
   if(!indexable)add('sitemap_noindex',p,robots);
   if(canon!==u)add('canonical_mismatch',p,canon);
   if(!title)add('missing_title',p,'');
-  else {const k=title.replace(/\s+/g,' ').toLowerCase();if(!titles.has(k))titles.set(k,[]);titles.get(k).push(p);}
+  else {const k=title.replace(/\s+/g,' ').toLowerCase();if(!titles.has(k))titles.set(k,[]);titles.get(k).push(p);if(Array.from(k).length>60)add('title_length_review',p,{length:Array.from(k).length,heuristicOnly:true});}
   if(!description)add('missing_description',p,'');
-  else if(description.length<50||description.length>200)add('description_review',p,description.length);
+  else {
+   const k=description.replace(/\s+/g,' ').trim().toLowerCase();
+   if(!descriptions.has(k))descriptions.set(k,[]);descriptions.get(k).push(p);
+   if(description.length<50||description.length>200)add('description_review',p,description.length);
+   if(Array.from(k).length<110)add('description_snippet_review',p,{length:Array.from(k).length,heuristicOnly:true});
+  }
   const h1=(s.match(/<h1\b/gi)||[]).length;if(h1!==1)add('h1_review',p,h1);
   const imgs=[...s.matchAll(/<img\b[^>]*>/gi)].map(m=>attrs(m[0]));
   if(imgs.some(i=>!('alt' in i)))add('missing_image_alt',p,imgs.filter(i=>!('alt' in i)).length);
@@ -94,6 +99,7 @@ export function auditPublicRelease(out,files){
  }
  for(const [u,r] of records)if(r.listed){for(const [l,target] of Object.entries(r.a)){if(l==='x-default')continue;const t=records.get(target);if(!t){add('hreflang_target_review',r.p,target);continue;}const own=r.p.match(/^\/(fa|en|ar)\//)?.[1]||(r.p.startsWith('/journal/fa/')?'fa':r.p.startsWith('/journal/')?'en':null);if(own&&t.a[own]!==u)add('hreflang_reciprocity_review',r.p,target);}}
  for(const [title,pages] of titles)if(pages.length>1)add('duplicate_title_review',pages[0],pages);
+ for(const pages of descriptions.values())if(pages.length>1)add('duplicate_description_review',pages[0],pages);
  for(const u of seen){if(!records.has(u))add('sitemap_target_review',u,'not an HTML route in this artifact');else if(u!==ORIGIN+'/'&&!incoming.has(u))add('orphan_candidate',u,'no inbound HTML link from another sitemap-listed page');}
  const counts={};for(const x of issues)counts[x.kind]=(counts[x.kind]||0)+1;
  return {schema:'jr.source-audit.v1',scope:'Static release HTML and local files; not live HTTP, browser, PageSpeed, Search Console or security penetration testing',htmlRoutes:records.size,sitemapUnique:seen.size,sitemapDuplicates:duplicates,issueCounts:counts,issues};
