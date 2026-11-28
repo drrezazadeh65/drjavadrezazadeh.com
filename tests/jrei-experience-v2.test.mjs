@@ -64,7 +64,11 @@ test('localized catalogue snippets preserve authored scope, canonical, body, and
  for(const locale of ['fa','en','ar']){
   const route='/'+locale+'/jrei/catalog/architecture/';
   const src=fs.readFileSync(route.slice(1)+'index.html','utf8'),out=improveCatalogueSnippet(route,src);
-  assert.notEqual(out,src,locale+' short source description should improve');
+  const original=src.match(/<meta name="description" content="([^"]*)">/)[1];
+  const decoded=original.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&#39;',"'").trim();
+  // The threshold is a review heuristic, not a reason to rewrite adequate copy.
+  if(Array.from(decoded).length>=110)assert.equal(out,src,locale+' adequate description stays intact');
+  else assert.notEqual(out,src,locale+' short source description should improve');
   assert.equal(out.slice(out.indexOf('</head>')),src.slice(src.indexOf('</head>')));
   assert.equal(improveCatalogueSnippet(route,out),out);
   assert.equal(improveCatalogueSnippet('/'+locale+'/jrei/catalog/news/',src),src);
