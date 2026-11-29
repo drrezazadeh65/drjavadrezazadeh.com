@@ -92,10 +92,7 @@ for(const route of selected){
         }
         if(target.pathname==='/api/news/v1/calendar')return interception.fulfill({status:200,headers:cors,
           body:JSON.stringify({ok:false,available:false,events:[]})});
-        if(['/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(target.pathname)){
-          return interception.fulfill({status:401,headers:cors,
-            body:JSON.stringify({ok:false,authenticated:false,error:'STATIC_CERTIFICATION_AUTH_REQUIRED'})});
-        }
+
         if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,headers:cors,
           body:JSON.stringify({ok:false,available:false,error:'STATIC_RESPONSIVE_CERTIFICATION_RATE_UNAVAILABLE'})});
         if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,headers:cors,
@@ -141,7 +138,7 @@ for(const route of selected){
     page.on('response',response=>{
       try{
         const url=new URL(response.url());
-        if(['/api/commerce/history','/api/student-support/my-contributions'].includes(url.pathname)&&isSiteApiUrl(url)){
+        if(['/api/commerce/history','/api/student-support/my-contributions','/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(url.pathname)&&isSiteApiUrl(url)){
           console.log('[STATIC_API_RESPONSE]',response.status(),url.pathname);
         }
       }catch{}
