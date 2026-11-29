@@ -96,18 +96,27 @@ for(const route of selected){
     await page.route('**/api/**',async interception=>{
       const target=new URL(interception.request().url());
       if(target.origin!==origin)return interception.continue();
-      // Known public widgets receive a safe, valid JSON "unavailable" response.
-      // This exercises their fail-closed UI without turning a stubbed 503 into a WebKit fetch exception.
-      if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,
-        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+      const cors={'content-type':'application/json; charset=utf-8','cache-control':'no-store',
+        'access-control-allow-origin':origin,'access-control-allow-credentials':'true',
+        'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'Content-Type, X-CSRF-Token'};
+      if(interception.request().method()==='OPTIONS')return interception.fulfill({status:204,headers:cors,body:''});
+      // Known public widgets receive safe, valid JSON "unavailable" states.
+      if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,headers:cors,
         body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_RATE_UNAVAILABLE'})});
-      if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,
-        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+      if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,headers:cors,
         body:JSON.stringify({ok:false,available:false,checkoutEnabled:false})});
-      return interception.fulfill({status:503,
-        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+      if(target.pathname==='/api/commerce/health')return interception.fulfill({status:200,headers:cors,
+        body:JSON.stringify({ok:false,available:false,mode:'STATIC_CERTIFICATION'})});
+      return interception.fulfill({status:503,headers:cors,
         body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})});
     });
+    const pendingFetches=new Set();
+    page.on('request',request=>{
+      if(!['fetch','xhr'].includes(request.resourceType()))return;
+      try{if(new URL(request.url()).origin===origin)pendingFetches.add(request)}catch{}
+    });
+    page.on('requestfinished',request=>pendingFetches.delete(request));
+    page.on('requestfailed',request=>pendingFetches.delete(request));
     const pageErrors=[];
     page.on('pageerror',err=>pageErrors.push(String(err.message||err)));
     for(const [label,width,height] of viewports){
@@ -127,6 +136,9 @@ for(const route of selected){
           const url=new URL(link.href,location.href);
           return url.origin!==location.origin||Boolean(link.sheet);
         }),{},{timeout:12000});
+      // Do not navigate away while WebKit still has same-origin fetch/XHR work in flight.
+      // This avoids treating an intentionally unavailable test API as a cross-navigation page error.
+      await expect.poll(()=>pendingFetches.size,{timeout:5000}).toBe(0);
       // The Persian/Arabic JREI font affects the measured shell. Verify the
       // actual local face, with a bounded wait; never accept a missing face.
       if(await page.locator('html[lang="fa"] body[data-jrei-public-centre],html[lang="ar"] body[data-jrei-public-centre],html[lang="fa"] body[data-jrei-launch],html[lang="ar"] body[data-jrei-launch]').count()){
@@ -158,7 +170,7 @@ for(const route of selected){
               bodyWidth:body?body.scrollWidth:0,
               brokenImages,
               revision:getComputedStyle(html).getPropertyValue('--jr-adaptive-layout-revision').trim(),
-              adaptiveStylesheet:(()=>{const sheet=[...document.styleSheets].find(s=>String(s.href||'').includes('jr-adaptive-layout-v1.css'));if(!sheet)return {found:false};try{return {found:true,href:sheet.href,rootRules:[...sheet.cssRules].filter(r=>r.selectorText===':root').map(r=>r.style.getPropertyValue('--jr-adaptive-layout-revision'))}}catch(error){return {found:true,href:sheet.href,error:String(error)}}})(),
+              adaptiveStylesheet:(()=>{const link=document.querySelector('link[href*="jr-adaptive-layout-v1.css"]');const sheet=link?.sheet;let rules=[];try{if(sheet)rules=[...sheet.cssRules].filter(r=>r.selectorText===':root').map(r=>r.style.getPropertyValue('--jr-adaptive-layout-revision'))}catch(error){rules=['CSSOM_BLOCKED: '+String(error)]}return {linkFound:!!link,href:link?.href||null,rel:link?.rel||null,media:link?.media||null,disabled:link?.disabled??null,sheetFound:!!sheet,sheetHref:sheet?.href||null,rootRules:rules,styleSheets:[...document.styleSheets].map(s=>s.href||'inline').slice(-12)}})(),
               adaptiveWidth:(()=>{const el=document.querySelector('body.public-home-page main,body.public-content-page .article-shell,body.public-content-page .authority-shell,body.jr-ar-public main.jr-ar-wrap,body[data-jrei-public-centre] main > .wrap,body.academic .hero .wrap,body.forge .hero .wrap,body.seo .hero .wrap,body.customer-dashboard .cd-shell,body.public-gateway-page .gateway-shell,body .book-store-shell,body .journal-main,body .foundation-main,body:has(#engine-control-dashboard) main.shell,body:has(#bahar-plan) > .wrap,body:has(main.shell .panels .panel) main.shell');return el?el.getBoundingClientRect().width:0;})()
             };
           });
@@ -180,8 +192,12 @@ for(const route of selected){
       expect(result.brokenImages,route+' '+label+' broken image(s)').toEqual([]);
       // Owner stylesheet bundles may inline this exact marker. Check computed
       // CSS, not just a link tag; this verifies the actual active layer.
-      if(result.revision!=='5'&&route.includes('/jrei/catalog/api/'))console.log('JR_ADAPTIVE_DIAGNOSTIC '+route+' '+JSON.stringify(result.adaptiveStylesheet));
-      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('5');
+      if(result.revision!=='6'&&route.includes('/jrei/catalog/api/')){
+        let response={status:'not_checked'};
+        try{response=await page.evaluate(async()=>{const link=document.querySelector('link[href*="jr-adaptive-layout-v1.css"]');if(!link)return {linkFound:false};const r=await fetch(link.href,{cache:'no-store'});const text=await r.text();return {linkFound:true,status:r.status,contentType:r.headers.get('content-type'),prefix:text.slice(0,180)}})}catch(error){response={error:String(error)}}
+        console.log('JR_ADAPTIVE_DIAGNOSTIC '+route+' '+JSON.stringify({style:result.adaptiveStylesheet,fetch:response}));
+      }
+      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('6');
       observations.push({label,width,height,htmlWidth:result.htmlWidth,bodyWidth:result.bodyWidth,adaptiveWidth:result.adaptiveWidth,passed:true});
 
     }

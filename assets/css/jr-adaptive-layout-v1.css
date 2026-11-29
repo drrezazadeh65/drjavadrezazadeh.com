@@ -36,7 +36,7 @@
 /* JR adaptive layout revision 2: intrinsic layout, not a new theme.
    Use logical axes for RTL/LTR, retain user zoom and source reading order.
    Never suppress document overflow globally or hide controls to pass QA. */
-:root{--jr-adaptive-layout-revision:5;--jr-wide-width:96vw}
+:root{--jr-adaptive-layout-revision:6;--jr-wide-width:96vw}
 body :where(main,main section,main article,main aside,main form,main fieldset,
  .cd-content,.cd-section,.cd-shell,.jrn21,.jrn21-section,.jrn21-section-content,
  .product-visual,.workspace-card,.jr-ar-wrap,.jr-wa-business){min-inline-size:0}
