@@ -132,3 +132,39 @@ body :where(.actions,.product-actions,.jr-wa-contact-actions,.jrn21-cover-action
  }
  body :where(.book-store-shell,.journal-main,.foundation-main,.gateway-shell,.authority-shell,.article-shell,.cd-shell,.jrn21){min-inline-size:0}
 }
+
+
+/* Revision 4: override the legacy component max-widths on wide and shallow
+   displays. These are outer shells only; paragraph measures remain bounded. */
+@media screen and (min-width:1500px), screen and (min-width:1100px) and (max-height:850px) and (min-aspect-ratio:16/9){
+ body.public-home-page main,
+ body.public-home-page footer,
+ body.public-content-page :is(.article-shell,.authority-shell),
+ body.jr-ar-public main.jr-ar-wrap,
+ body.academic .hero .wrap,
+ body.forge .hero .wrap,
+ body.seo .hero .wrap,
+ body.customer-dashboard .cd-shell,
+ body.public-gateway-page .gateway-shell,
+ body :is(.book-store-shell,.journal-main,.foundation-main,.app-prototype,
+          .student-dash-shell,.gt-private-shell,.gt-shop-shell,.service-shell,
+          .profile-body,.rcas-shell,.journal-footer,.site-header),
+ body[data-jrei-launch] .wrap,
+ body.jr-news-experience #main-content,
+ body:has(#engine-control-dashboard) main.shell,
+ body:has(#bahar-plan) > .wrap,
+ body:has(main.shell .panels .panel) main.shell,
+ body[data-jrei-public-centre] main,
+ body[data-jrei-public-centre] main > .wrap{
+  width:96vw !important;
+  max-width:none !important;
+  max-inline-size:none !important;
+  box-sizing:border-box !important;
+  margin-inline:auto !important;
+ }
+}
+@media screen and (min-width:2000px){
+ body :is(.book-store-shell,.app-prototype,.foundation-main) :is(.book-store-grid,.app-grid,.role-status-grid){
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+ }
+}

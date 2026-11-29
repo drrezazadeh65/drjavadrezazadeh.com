@@ -8,3 +8,8 @@ Owner-authorized scope: all published and packaged HTML surfaces, including news
 - Eight sharded Chromium jobs and two cross-browser jobs; require both individual success and aggregate evidence for the exact immutable source SHA. A missing route, incomplete viewport, failed job or missing evidence is not a pass.
 - Existing one-click deploy action unchanged. No production mutation by the certification workflow. Keep newsroom source and the existing news freeze guard intact; the shared responsive CSS is explicitly owner-authorized.
 - No assertion of passing the new matrix before the completed aggregate artifact exists. Verify live exact SHA and representative physical devices after owner-controlled publication.
+
+
+## Revision 4 — 29 November 2026
+
+The 29 November browser matrix exposed two distinct defects: (1) legacy role, bookstore and JHELA shell selectors retained narrower max-width values because their specificity exceeded the additive v3 selectors; (2) three approved JREI API catalogue pages in the browser route inventory did not expose the computed adaptive stylesheet marker. The release assembler now re-scans the completed public artifact immediately before adaptive stylesheet injection and audits that final inventory. Wide-shell rules explicitly override legacy max-width caps without changing page content, URLs, checkout logic, news content or private API behaviour. The three API catalogue pages also carry a defensive source-level stylesheet reference. The full responsive matrix must pass again before deployment.

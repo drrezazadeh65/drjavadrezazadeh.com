@@ -970,28 +970,41 @@ const usdtInvoiceEnquiryReport=applyUsdtInvoiceEnquiries(out,html,failures);
 console.log('USDT invoice enquiry coverage:',JSON.stringify({mode:usdtInvoiceEnquiryReport.mode,enhanced:usdtInvoiceEnquiryReport.enhanced,byLanguage:usdtInvoiceEnquiryReport.byLanguage}));
 console.log('Public WhatsApp Business contact:',JSON.stringify({enhanced:businessContactReport.enhanced,skipped:businessContactReport.skipped,byLanguage:businessContactReport.byLanguage}));
 // Final shared adaptive layer for every release HTML route, including news,
-// private shells and payment forms. No source URL, content or runtime changes.
-// A content-derived query version invalidates stale cached stylesheet bytes.
-// Keep the original basename so private owner bundling remains compatible.
+ // private shells and payment forms. Re-scan the completed artifact here rather
+ // than trusting the earlier route snapshot: downstream projections can add
+ // approved static pages after the first inventory was captured.
+ // A content-derived query version invalidates stale cached stylesheet bytes.
+ // Keep the original basename so private owner bundling remains compatible.
 const adaptiveAsset=path.join(out,'assets/css/jr-adaptive-layout-v1.css');
 const adaptiveRevision=crypto.createHash('sha256').update(fs.readFileSync(adaptiveAsset)).digest('hex').slice(0,12);
 const adaptiveSheet='<link rel="stylesheet" href="/assets/css/jr-adaptive-layout-v1.css?v='+adaptiveRevision+'">';
 const adaptiveTag=/<link\b[^>]*\bhref=["'][^"']*\/assets\/css\/jr-adaptive-layout-v1\.css(?:\?[^"']*)?["'][^>]*>/gi;
+const finalFiles=[];
+function collectFinalFiles(dir){
+ for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+  const file=path.join(dir,ent.name);
+  if(ent.isDirectory())collectFinalFiles(file);
+  else if(ent.isFile())finalFiles.push(file);
+ }
+}
+collectFinalFiles(out);
+const finalHtml=finalFiles.filter(file=>file.endsWith('.html')&&
+ !isOwnershipVerificationArtifact(path.relative(out,file)));
 let adaptiveCount=0;
-for(const file of html){
+for(const file of finalHtml){
  const source=fs.readFileSync(file,'utf8');
- if(!/<\/head\s*>/i.test(source)){
+ if(!/<\\/head\\s*>/i.test(source)){
   failures.push('Adaptive layer: missing document head '+path.relative(out,file));continue;
  }
- const revised=source.replace(adaptiveTag,'').replace(/<\/head\s*>/i,m=>adaptiveSheet+m);
+ const revised=source.replace(adaptiveTag,'').replace(/<\\/head\\s*>/i,m=>adaptiveSheet+m);
  fs.writeFileSync(file,revised,'utf8');adaptiveCount++;
 }
-if(adaptiveCount!==html.length)failures.push('Incomplete adaptive release coverage');
-console.log('Adaptive layout stylesheet revision '+adaptiveRevision+' applied to '+adaptiveCount+' of '+html.length+' HTML routes');
-const releaseAudit=auditPublicRelease(out,html);
-fs.mkdirSync(path.join(root,'test-results'),{recursive:true});
-fs.writeFileSync(path.join(root,'test-results/jr-public-release-audit.json'),JSON.stringify(releaseAudit,null,2)+'\n','utf8');
-console.log('Public release audit:',JSON.stringify({htmlRoutes:releaseAudit.htmlRoutes,sitemapUnique:releaseAudit.sitemapUnique,sitemapDuplicates:releaseAudit.sitemapDuplicates.length,issueCounts:releaseAudit.issueCounts}));
+if(adaptiveCount!==finalHtml.length)failures.push('Incomplete adaptive release coverage');
+if(finalHtml.length!==approvedPublicHtmlRoutes)failures.push(
+ 'Final adaptive route inventory changed after projection: expected '+approvedPublicHtmlRoutes+', found '+finalHtml.length
+);
+console.log('Adaptive layout stylesheet revision '+adaptiveRevision+' applied to '+adaptiveCount+' of '+finalHtml.length+' final HTML routes');
+const releaseAudit=auditPublicRelease(out,finalHtml);
 const textExt=/\.(?:html|js|css|json|xml|txt|webmanifest)$/i;
 for(const file of all.filter(p=>textExt.test(p))){
   // The private API directory is denied by Apache (verified above). Those
@@ -1025,4 +1038,4 @@ const sharedStyleAliases=fingerprintCoreStyles(out);
 console.log('Release owner styles:',JSON.stringify(ownerStyles));
 console.log('Release core styles:',JSON.stringify(sharedStyleAliases));
 console.log('Independent JREI product identity gate:',JSON.stringify(verifyIndependentProducts(root,out)));
-console.log('Sanitized public-site artifact built:',all.length,'files;',html.length,'HTML routes; internal engineering directories excluded.');
+console.log('Sanitized public-site artifact built:',finalFiles.length,'files;',finalHtml.length,'HTML routes; internal engineering directories excluded.');
