@@ -92,8 +92,7 @@ for(const route of selected){
         }
         if(target.pathname==='/api/news/v1/calendar')return interception.fulfill({status:200,headers:cors,
           body:JSON.stringify({ok:false,available:false,events:[]})});
-        if(['/api/commerce/history','/api/student-support/my-contributions',
-            '/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(target.pathname)){
+        if(['/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(target.pathname)){
           return interception.fulfill({status:401,headers:cors,
             body:JSON.stringify({ok:false,authenticated:false,error:'STATIC_CERTIFICATION_AUTH_REQUIRED'})});
         }
@@ -139,6 +138,14 @@ for(const route of selected){
     });
     page.on('requestfinished',request=>pendingFetches.delete(request));
     page.on('requestfailed',request=>pendingFetches.delete(request));
+    page.on('response',response=>{
+      try{
+        const url=new URL(response.url());
+        if(['/api/commerce/history','/api/student-support/my-contributions'].includes(url.pathname)&&isSiteApiUrl(url)){
+          console.log('[STATIC_API_RESPONSE]',response.status(),url.pathname);
+        }
+      }catch{}
+    });
     const pageErrors=[];
     page.on('pageerror',err=>pageErrors.push(String(err.message||err)));
     for(const [label,width,height] of viewports){
