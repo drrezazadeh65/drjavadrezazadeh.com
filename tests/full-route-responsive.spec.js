@@ -122,7 +122,8 @@ for(const route of selected){
     for(const [label,width,height] of viewports){
       await page.setViewportSize({width,height});
       try{
-        await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:10000});
+        const navigation=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:10000});
+        if(navigation)expect(navigation.status(),route+' rendered HTML navigation status').toBeLessThan(400);
       }catch(error){
         const message=String(error?.message||error);
         if(!/ERR_ABORTED|interrupted by another navigation/i.test(message)) throw error;

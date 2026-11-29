@@ -3,7 +3,7 @@ const JR_ROUTE_POLICY=Object.freeze({
 noStore:Object.freeze(['/api/','/fa/payments/usdt/','/en/payments/usdt/','/ar/payments/usdt/','/fa/services/checkout/','/fa/shop/golden-talent/checkout/','/fa/app/','/fa/customer-dashboard/','/fa/exams/my/','/en/exams/my/','/app/','/en/account/','/fa/login/','/login/','/en/login/','/fa/register/','/register/','/en/register/','/en/recover/','/fa/bazyabi-hesab/','/fa/assessments/','/assessments/','/en/golden-talent/assessment/','/en/golden-talent/dashboard/','/en/golden-talent/observer/','/en/golden-talent/roles/','/en/golden-talent/student/','/fa/shop/cart/','/fa/shop/checkout/','/fa/shop/payment-start/','/fa/shop/payment-return/','/fa/shop/payment-result/','/en/shop/cart/','/en/shop/checkout/','/en/golden-talent/checkout/','/en/golden-talent/plans/','/fa/darkhast-moshavere/','/en/request-consultation/']),app:Object.freeze(['/fa/app/','/fa/customer-dashboard/','/app/','/en/account/','/fa/assessments/','/assessments/','/en/golden-talent/assessment/','/en/golden-talent/dashboard/','/en/golden-talent/observer/','/en/golden-talent/roles/','/en/golden-talent/student/'])});const JR_PRIV=p=>JR_ROUTE_POLICY.noStore.some(s=>p+'/'===s||p.startsWith(s));
 (()=>{
 const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
-const rawPath=location.pathname.replace(/index\.html$/,''),gh='/drjavadrezazadeh.com/',base=rawPath.includes(gh)?gh:'/',relativePath=base==='/'?rawPath:'/'+rawPath.slice(base.length);const isFa=relativePath.startsWith('/fa/');const isJournal=relativePath.startsWith('/journal/');const isPrivateApp=JR_ROUTE_POLICY.app.some(prefix=>relativePath.startsWith(prefix));const isPersianStudentApp=relativePath.startsWith('/fa/app/student/')||relativePath.startsWith('/fa/assessments/golden-talent/start/');
+const rawPath=location.pathname.replace(/index\.html$/,''),gh='/drjavadrezazadeh.com/',base=rawPath.includes(gh)?gh:'/',relativePath=base==='/'?rawPath:'/'+rawPath.slice(base.length);const isFa=relativePath.startsWith('/fa/');const isJournal=relativePath.startsWith('/journal/');const isPrivateApp=JR_ROUTE_POLICY.app.some(prefix=>relativePath.startsWith(prefix));const isAuthRoute=/^\/(?:fa\/(?:login|register|bazyabi-hesab)|en\/(?:login|register|recover)|login|register|recover)\/$/.test(relativePath);const isPersianStudentApp=relativePath.startsWith('/fa/app/student/')||relativePath.startsWith('/fa/assessments/golden-talent/start/');
 const u=p=>base+p.replace(/^\//,'');
 function ensurePwaHead(){
 const head=document.head;if(!head)return;
@@ -99,6 +99,40 @@ const cfg=privateNavConfigs.find(c=>c.prefixes.some(p=>relativePath.startsWith(p
 const labels=isFa?['خانه','کشف','آزمون‌ها','مسیر من','حساب']:['Home','Discover','Tests','My Path','Account'];
 const icons=['home','star','test','path','user'];
 links=cfg.tabs.map((route,i)=>[u(route),labels[i],icons[i]]);
+}else if(isAuthRoute){
+if(isFa){
+links=[
+[u('fa/'),'خانه','home'],
+[u('fa/moshavere-tahsili/'),'مشاوره','chat'],
+[u('fa/golden-talent/'),'Golden Talent','star'],
+[u('fa/akhbar/'),'مطالب','news'],
+[u('fa/login/'),'حساب','user']
+];
+sheet=[
+[u('fa/'),'صفحه اصلی'],
+[u('fa/khadamat/'),'خدمات آموزشی'],
+[u('fa/golden-talent/'),'Golden Talent'],
+[u('fa/shop/'),'فروشگاه کتاب'],
+[u('fa/harim-khosusi/'),'حریم خصوصی'],
+[u('fa/login/'),'حساب مشتری']
+];
+}else{
+links=[
+[u('en/'),'Home','home'],
+[u('en/about/'),'About','user'],
+[u('en/golden-talent/'),'Golden Talent','star'],
+[u('en/research/'),'Research','book'],
+[u('en/login/'),'Account','user']
+];
+sheet=[
+[u('en/'),'Home'],
+[u('en/services/'),'Services'],
+[u('en/golden-talent/'),'Golden Talent'],
+[u('en/shop/'),'Bookstore'],
+[u('en/account/privacy/'),'Privacy'],
+[u('en/login/'),'Account']
+];
+}
 }else if(isFa){
 links=[
 [u('fa/'),'خانه','home'],
@@ -162,6 +196,11 @@ sheet=[
 }
 const menuButton=isPrivateApp?'':'<button type="button" class="dock-action" data-nav-toggle aria-controls="mobile-app-menu" aria-expanded="false">'+icon('menu')+'<span>'+(isFa?'منو':'Menu')+'</span></button>';
 nav.innerHTML=links.map(([href,label,ic])=>'<a href="'+href+'">'+icon(ic)+'<span>'+label+'</span></a>').join('')+menuButton;
+if(isAuthRoute){
+const accountHref=new URL(u(isFa?'fa/login/':'en/login/'),location.href).pathname;
+const accountTab=qa('a',nav).find(a=>new URL(a.href,location.href).pathname===accountHref);
+accountTab?.setAttribute('data-jr-nav-group','account');
+}
 document.body.appendChild(nav);
 if(!isPrivateApp&&!q('#mobile-app-menu')){
 const sheetEl=document.createElement('div');sheetEl.className='mobile-app-sheet';sheetEl.id='mobile-app-menu';sheetEl.hidden=true;
@@ -238,6 +277,18 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 });
 const path=location.pathname.replace(/index\.html$/,'');
 function markActiveDockItem(){
+if(isAuthRoute){
+const accountHref=new URL(u(isFa?'fa/login/':'en/login/'),location.href).pathname;
+const accountTab=qa('.app-dock a').find(a=>{
+try{return new URL(a.href,location.href).pathname===accountHref}catch{return false}
+});
+if(accountTab){
+qa('.app-dock a').forEach(a=>{a.classList.remove('is-active');a.removeAttribute('aria-current')});
+accountTab.classList.add('is-active');
+accountTab.setAttribute('aria-current','page');
+return;
+}
+}
 const candidates=qa('.app-dock a').map(a=>{
 try{
 const p=new URL(a.href,location.href).pathname.replace(/index\.html$/,'');

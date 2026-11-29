@@ -39,10 +39,11 @@ test('all bilingual menu URLs resolve to existing committed pages',()=>{
  assert.equal(fa.account,'/fa/app/account/');
 });
 test('all 22 existing science pages include the same cache-busted shared menu once',()=>{
+ assert.equal(allPaths.length,22,'the bilingual science-page inventory must remain complete');
  for(const file of allPaths){
   const html=fs.readFileSync(file,'utf8');
-  const scripts=html.match(/jr-science-unified-nav-v52\.js\?v=20261019-v2/g)||[];
-  assert.equal(scripts.length,1,file+' does not mount exactly one shared menu');
+  const scripts=[...html.matchAll(/jr-science-unified-nav-v52\.js\?v=([^"' ]+)/g)].map(match=>match[1]);
+  assert.deepEqual(scripts,['20261129-responsive-sidebar-v2'],file+' does not mount exactly one current shared menu');
   assert.match(html,/<meta name="robots" content="(?:noindex|index)/,file+' indexing intent missing');
  }
 });

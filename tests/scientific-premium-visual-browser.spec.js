@@ -21,11 +21,9 @@ for(const [name,path,anchor,active] of science){
    const css=page.locator('link[href*="jr-scientific-experience-v1.css"]');
    await expect(css).toHaveCount(1);
    await expect(css).toHaveAttribute('href',/20261019-science-premium-v11/);
-   const mark=active===2
-    ? (width<=840
-      ? page.locator('.jr-bahar-topbar-brand img[src="/assets/images/persian-brand-symbol.png"]')
-      : page.locator('.dashboard-sidebar .dash-brand img[src="/assets/images/persian-brand-symbol.png"]'))
-    : page.locator('header img[src="/assets/images/persian-brand-symbol.png"]').first();
+   // Select the rendered brand mark, not a duplicate kept in a hidden
+   // off-canvas sidebar at this viewport.
+   const mark=page.locator('img[src="/assets/images/persian-brand-symbol.png"]:visible').first();
    await expect(mark).toBeVisible();
    // The brand mark is intentionally lazy/low-priority; wait for its real decode
    // instead of racing the browser immediately after DOMContentLoaded.

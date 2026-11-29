@@ -32,8 +32,21 @@ for(const [lang,urls] of Object.entries({
    await expect(dialog).toBeHidden();
    await expect(trigger).toBeFocused();
    await page.setViewportSize({width:1280,height:900});
-   if(route==='home')await expect(trigger).toBeVisible();
-   else await expect(page.locator('.dashboard-sidebar .jr-sc-nav,.jr-sc-nav-new-sidebar .jr-sc-nav')).toBeVisible();
+   // Workspace routes deliberately use the accessible floating trigger at
+   // laptop widths; dashboard pages retain their inline sidebar navigation.
+   const desktopNav=page.locator('.dashboard-sidebar .jr-sc-nav:visible,.jr-sc-nav-new-sidebar .jr-sc-nav:visible').first();
+   if(await desktopNav.count()){
+    await expect(desktopNav).toBeVisible();
+    await expect(desktopNav.locator('a')).toHaveCount(11);
+   }else{
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded','true');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.jr-sc-nav a')).toHaveCount(11);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+   }
    const width=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
    expect(width).toBeLessThanOrEqual(2);
    expect(posted).toEqual([]);
