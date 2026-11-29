@@ -71,6 +71,7 @@ for(const route of selected){
     const http=await request.get(base+route,{maxRedirects:5});
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
 
+    const origin=new URL(base).origin;
     // The release artifact is static. Use one deterministic route handler so
     // root API calls, canonical redirects and local assets cannot bypass the
     // certification boundary or reach the live website.
