@@ -27,7 +27,10 @@ for(const [name,path,anchor,active] of science){
       : page.locator('.dashboard-sidebar .dash-brand img[src="/assets/images/persian-brand-symbol.png"]'))
     : page.locator('header img[src="/assets/images/persian-brand-symbol.png"]').first();
    await expect(mark).toBeVisible();
-   expect(await mark.evaluate(n=>n.complete&&n.naturalWidth>0)).toBe(true);
+   // The brand mark is intentionally lazy/low-priority; wait for its real decode
+   // instead of racing the browser immediately after DOMContentLoaded.
+   await mark.scrollIntoViewIfNeeded();
+   await expect.poll(()=>mark.evaluate(n=>n.complete&&n.naturalWidth>0),{timeout:5000}).toBe(true);
    const nav=page.locator('[data-science-continuity]');
    await expect(nav).toBeVisible();
    await expect(nav.locator('li')).toHaveCount(3);

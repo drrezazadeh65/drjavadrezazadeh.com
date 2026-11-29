@@ -19,8 +19,9 @@ for(const [name,path] of pages){
   expect(response.status()).toBe(200);
   const mark=page.locator('img[src="/assets/images/persian-brand-symbol.png"]').first();
   await expect(mark).toBeAttached();
-  const image=await mark.evaluate(el=>({loaded:el.complete,width:el.naturalWidth}));
-  expect(image.loaded&&image.width>0).toBe(true);
+  // Do not race the deliberately lazy brand image; still fail if it cannot decode.
+  await mark.scrollIntoViewIfNeeded();
+  await expect.poll(()=>mark.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:5000}).toBe(true);
   const token=await page.evaluate(()=>{
     const style=getComputedStyle(document.body);
     return {gold:style.getPropertyValue('--jr-sc-gold').trim(),
