@@ -68,7 +68,7 @@ for(const route of selected){
     test.setTimeout(330000);
     const observations=[];
     try{
-    const http=await request.get(base+route,{maxRedirects:5});
+    const http=await request.get(base+route,{maxRedirects:0});
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
 
     const origin=new URL(base).origin;
