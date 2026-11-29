@@ -20,12 +20,10 @@ user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"/>'
 };
 const tabs=isFa?[
 ['/fa/','خانه','home'],['/fa/moshavere-tahsili/','مشاوره','chat'],
-['/fa/golden-talent/','Golden Talent','star'],['/fa/akhbar/','مطالب','news'],
-['/fa/login/','حساب','user']
+['/fa/golden-talent/','Golden Talent','star'],['/fa/login/','حساب','user']
 ]:[
 ['/en/','Home','home'],['/en/about/','About','user'],
-['/en/golden-talent/','Golden Talent','star'],['/en/research/','Research','book'],
-['/en/login/','Account','user']
+['/en/golden-talent/','Golden Talent','star'],['/en/login/','Account','user']
 ];
 nav.querySelectorAll('a').forEach(a=>a.remove());
 for(const [href,label,icon] of tabs){
