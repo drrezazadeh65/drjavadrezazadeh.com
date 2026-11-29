@@ -13,6 +13,7 @@ on:
       - 'scripts/jrei-independent-product-guard.mjs'
       - 'scripts/jrei-experience-v2.mjs'
       - 'scripts/build-public-site.mjs'
+      - 'scripts/verify-responsive-matrix.cjs'
       - 'assets/js/**'
       - 'site.webmanifest'
       - 'sw.js'
@@ -37,6 +38,50 @@ jobs:
   certify:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            scope: all
+            shard: 1/8
+            evidence: chromium-1
+          - browser: chromium
+            scope: all
+            shard: 2/8
+            evidence: chromium-2
+          - browser: chromium
+            scope: all
+            shard: 3/8
+            evidence: chromium-3
+          - browser: chromium
+            scope: all
+            shard: 4/8
+            evidence: chromium-4
+          - browser: chromium
+            scope: all
+            shard: 5/8
+            evidence: chromium-5
+          - browser: chromium
+            scope: all
+            shard: 6/8
+            evidence: chromium-6
+          - browser: chromium
+            scope: all
+            shard: 7/8
+            evidence: chromium-7
+          - browser: chromium
+            scope: all
+            shard: 8/8
+            evidence: chromium-8
+          - browser: firefox
+            scope: sample
+            shard: 1/1
+            evidence: firefox-sample
+          - browser: webkit
+            scope: sample
+            shard: 1/1
+            evidence: webkit-sample
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,18 +89,20 @@ jobs:
           node-version: '22'
       - name: Install pinned Playwright runtime
         run: npm install --no-save @playwright/test@1.56.0
-      - name: Install Chromium
+      - name: Install selected browser
         timeout-minutes: 15
         shell: bash
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: |
           set -e
           for attempt in 1 2; do
-            echo "Chromium install attempt $attempt"
-            if timeout 420s npx playwright install chromium; then
+            echo "$BROWSER install attempt $attempt"
+            if timeout 420s npx playwright install --with-deps "$BROWSER"; then
               exit 0
             fi
             if [ "$attempt" = "2" ]; then
-              echo "Chromium installation failed after retry."
+              echo "Browser installation failed after retry."
               exit 1
             fi
             sleep 8
@@ -71,21 +118,55 @@ jobs:
           done
           cat /tmp/drsite-http.log
           exit 1
-      - name: Certify all release routes across adaptive viewports
+      - name: Certify assigned release routes across adaptive viewports
         shell: bash
+        env:
+          BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}
+          JR_RESPONSIVE_SCOPE: ${{ matrix.scope }}
+          JR_RESPONSIVE_EVIDENCE_DIR: /tmp/jr-responsive-evidence
         run: |
           set +e
           set -o pipefail
-          SITE_ARTIFACT_ROOT=.public-site npx playwright test tests/full-route-responsive.spec.js --workers=4 --reporter=line 2>&1 | tee /tmp/full-route-responsive.log
+          SITE_ARTIFACT_ROOT=.public-site npx playwright test tests/full-route-responsive.spec.js --browser="$BROWSER" --shard="$SHARD" --workers=4 --reporter=line 2>&1 | tee /tmp/full-route-responsive.log
           status=${PIPESTATUS[0]}
           mkdir -p test-results/full-route-responsive
           cp /tmp/full-route-responsive.log test-results/full-route-responsive/
+          if test -d /tmp/jr-responsive-evidence; then cp -R /tmp/jr-responsive-evidence test-results/full-route-responsive/observations; fi
           exit "$status"
-      - name: Upload failure evidence
-        if: failure()
+      - name: Upload measured evidence for successes and failures
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: full-route-responsive-evidence
+          name: full-route-responsive-evidence-${{ matrix.evidence }}
           path: test-results/full-route-responsive
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 14
+
+  complete_matrix:
+    name: Verify exact complete responsive evidence (no deployment)
+    if: always()
+    needs: certify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact release inventory
+        run: node scripts/build-public-site.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-route-responsive-evidence-*
+          path: /tmp/responsive-matrix
+      - name: Require all browser jobs and exact route-level observations
+        env:
+          MATRIX_RESULT: ${{ needs.certify.result }}
+        run: node scripts/verify-responsive-matrix.cjs .public-site /tmp/responsive-matrix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: responsive-matrix-result
+          path: responsive-matrix-result.json
+          if-no-files-found: error
+          retention-days: 21

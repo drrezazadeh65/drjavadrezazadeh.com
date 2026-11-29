@@ -31,3 +31,74 @@
  .jr-wa-business .jr-wa-link{min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
  .jr-language-choices{max-width:100%;box-sizing:border-box}
 }
+
+
+/* JR adaptive layout revision 2: intrinsic layout, not a new theme.
+   Use logical axes for RTL/LTR, retain user zoom and source reading order.
+   Never suppress document overflow globally or hide controls to pass QA. */
+:root{--jr-adaptive-layout-revision:2}
+body :where(main,main section,main article,main aside,main form,main fieldset,
+ .cd-content,.cd-section,.cd-shell,.jrn21,.jrn21-section,.jrn21-section-content,
+ .product-visual,.workspace-card,.jr-ar-wrap,.jr-wa-business){min-inline-size:0}
+body :where(main,footer,header) :where(img,video,canvas,iframe){max-inline-size:100%}
+body :where(main,form,dialog) :where(input:not([type=checkbox]):not([type=radio]),select,textarea,button){max-inline-size:100%;box-sizing:border-box}
+body :where(main,dialog) :where(pre){max-inline-size:100%;overflow:auto}
+body :where(main,dialog) :where(.table-responsive,.table-scroll,.table-wrap,.scroll-table){max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+body :where(.actions,.product-actions,.jr-wa-contact-actions,.jrn21-cover-actions,.cd-hero-actions,.customer-links)>*{min-inline-size:0;max-inline-size:100%}
+body :where(.actions,.product-actions,.jr-wa-contact-actions,.jrn21-cover-actions,.cd-hero-actions,.customer-links) :where(a,button){overflow-wrap:anywhere}
+
+/* Large, wide and shallow windows: expand known outer shells only, not every
+   nested wrapper, so content does not repeatedly lose viewport gutters. */
+@media screen and (min-width:1500px), screen and (min-width:1100px) and (max-height:850px) and (min-aspect-ratio:16/9){
+ body.customer-dashboard .cd-shell,
+ body:has(#engine-control-dashboard) main.shell,
+ body:has(#bahar-plan) > .wrap,
+ body:has(main.shell .panels .panel) > :is(main.shell,.masthead .shell,footer .shell),
+ body:has(main.shell .panels .panel) :is(.masthead,footer) > .shell,
+ body[data-jrei-launch] .wrap,
+ body.jr-news-experience #main-content{width:var(--jr-wide-width);max-width:none;max-inline-size:none;margin-inline:auto}
+ body.customer-dashboard .cd-content{min-width:0}
+ body[data-jrei-launch] :is(.workspace-grid,.audience-grid,.workflow-grid){grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-jrei-launch] :is(.workspace-card,.audience-grid article,.workflow-grid li) p,
+ body:has(#bahar-plan) :is(.pane,.hero) p,
+ body:has(main.shell .panels .panel) :is(.panel,.hero) p,
+ body.jr-news-experience :is(.jrn21-story,.jrn21-editorial-card,.jrn21-section-content) p{max-inline-size:78ch;overflow-wrap:anywhere}
+ body.jr-news-experience .jrn21 .jr-news-archive .ni-archive-form{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+ body.jr-news-experience .jrn21 .jr-news-archive .ni-archive-form>*{min-inline-size:0}
+ body[data-jrei-launch] .product-visual{max-inline-size:min(100%,70rem);justify-self:center}
+ body[data-jrei-launch] .product-showcase figure{max-inline-size:100%}
+}
+@media screen and (min-width:2000px){
+ /* Retain each card's identity and prevent extremely long single-line cards. */
+ body[data-jrei-public-centre] main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+ body.jr-news-experience .jrn21-taxonomy-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+ body.jr-news-experience .jrn21-editorial-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+ body.jr-news-experience .jrn21-fact-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+}
+/* Short displays and landscape phones: scroll within open panels; do not
+   hide navigation, constrain the page to a fixed height or disable scrolling. */
+@media screen and (max-height:600px){
+ body :where(dialog[open],.app-sheet-panel){max-block-size:calc(100vh - 1rem);max-block-size:calc(100dvh - 1rem);overflow-y:auto;overscroll-behavior-block:contain}
+ body.public-home-page .hero,body[data-jrei-public-centre] .hero{min-block-size:0}
+}
+@media screen and (max-width:480px){
+ body :where(main,header,footer) :where(h1,h2,h3,legend,summary,label,.price){overflow-wrap:anywhere}
+ body :where(.actions,.product-actions,.jr-wa-contact-actions,.customer-links,.jrn21-cover-actions){min-inline-size:0;max-inline-size:100%;flex-wrap:wrap}
+ body.jr-news-experience .jrn21 :is(.jrn21-search-portal,.jrn21-search-portal>div:nth-child(2),.jrn21-breaking-copy,.jrn21-personal-form select,.jrn21-quick-nav a){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+ body.jr-news-experience .jrn21 :is(.jrn21-source-links,.jrn21-taxonomy-grid,.jrn21-all-sections,.jrn21-editorial-grid,.jrn21-fact-grid){min-inline-size:0}
+ body[data-jrei-launch] :is(.parent .wrap,.productbar .wrap,.productbar nav,.product-actions)>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+ body[data-jrei-public-centre] :is(.bar,nav,.actions,.tile,.orderlist li)>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){
+ body :where(.jr-wa-business,.jr-language-choices,.jr-related-links,.cd-content,.cd-section,.cd-market-tools){min-inline-size:0;max-inline-size:100%}
+ body.jr-news-experience .jrn21 :is(.jrn21-quick-nav,.jrn21-source-links){grid-template-columns:minmax(0,1fr)}
+ body.jr-news-experience .jrn21 .jrn21-quick-nav a:last-child{grid-column:auto}
+ body.jr-news-experience .jrn21 .jrn21-index>div{min-inline-size:0;max-inline-size:100%}
+ body.jr-news-experience .jrn21 :is(.jrn21-section-content,.jrn21-cover-copy){padding-inline:clamp(.65rem,3vw,1rem)}
+ body[data-jrei-launch] .product-contact{padding-inline:clamp(.75rem,4vw,1.5rem)}
+ body[data-jrei-launch] .product-faq details{padding-inline:clamp(.65rem,3vw,1rem)}
+ body[data-jrei-public-centre] .tile{padding-inline:clamp(.65rem,3vw,1rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}

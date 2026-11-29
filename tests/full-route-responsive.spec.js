@@ -25,24 +25,49 @@ function routeFor(rel){
   return '/'+rel;
 }
 
-const routes=html.map(routeFor).sort();
+const routes=html.filter(rel=>rel!=='yandex_24a6d171a0af5df0.html').map(routeFor).sort();
 const viewports=[
-  ['mobile-320',320,800],
-  ['mobile-390',390,844],
-  ['mobile-430',430,932],
-  ['tablet-768',768,1024],
-  ['tablet-820',820,1180],
-  ['tablet-landscape-1024',1024,768],
-  ['desktop-1440',1440,900],
-  ['landscape-mobile',844,390],['small-foldable',280,653],['laptop',1366,768],['wide-short',1920,720],['full-hd',1920,1080],['qhd',2560,1440],['ultrawide',2560,1080],['ultrawide-3440',3440,1440],['superwide',5120,1440],['4k',3840,2160],['5k',5120,2880],['8k',7680,4320]
+ ['small-foldable',280,653],['mobile-320-short',320,568],['mobile-320',320,800],
+ ['mobile-360',360,640],['mobile-390',390,844],['mobile-430',430,932],
+ ['landscape-mobile',844,390],['small-tablet-600',600,960],
+ ['tablet-768',768,1024],['tablet-820',820,1180],['tablet-landscape-1024',1024,768],
+ ['laptop-1280',1280,720],['laptop',1366,768],['desktop-1440',1440,900],
+ ['wide-breakpoint-before',1499,900],['wide-breakpoint-at',1500,900],
+ ['wide-very-short',1920,540],['wide-short',1920,720],['full-hd',1920,1080],
+ ['qhd',2560,1440],['ultrawide',2560,1080],['ultrawide-short',3440,720],
+ ['ultrawide-3440',3440,1440],['superwide',5120,1440],
+ ['4k',3840,2160],['5k',5120,2880],['8k',7680,4320]
 ];
+const sampleRequired=[
+ '/', '/fa/', '/en/', '/ar/', '/fa/akhbar/', '/en/news-insights/',
+ '/fa/shop/', '/en/shop/', '/fa/services/', '/en/services/', '/ar/services/',
+ '/fa/login/', '/en/login/', '/fa/customer-dashboard/', '/fa/app/admin/',
+ '/en/account/admin/', '/fa/services/checkout/', '/fa/payments/usdt/', '/en/payments/usdt/', '/ar/payments/usdt/',
+ '/fa/bahar/', '/en/bahar/', '/fa/rcas/', '/en/rcas/', '/journal/',
+ '/fa/app/engine-status/', '/fa/exams/', '/en/exams/',
+ '/fa/jrei/', '/en/jrei/', '/ar/jrei/',
+ ...['fa','en','ar'].flatMap(l=>['forge/','jrei-academic/','jrei/seo/','jrei/catalog/architecture/','jrei/pricing/','jrei/order/'].map(p=>'/'+l+'/'+p))
+];
+const sample=new Set(sampleRequired);
+for(const route of sampleRequired)if(!routes.includes(route))throw Error('Representative route missing: '+route);
+for(const prefix of ['/fa/akhbar/','/en/news-insights/']){
+ const article=routes.find(r=>r.startsWith(prefix)&&r!==prefix);
+ if(article)sample.add(article);
+}
+const scope=process.env.JR_RESPONSIVE_SCOPE||'all';
+if(!['all','sample'].includes(scope))throw Error('Unknown responsive scope');
+const selected=scope==='sample'?routes.filter(r=>sample.has(r)):routes;
+const evidenceDir=process.env.JR_RESPONSIVE_EVIDENCE_DIR;
+const crypto=require('node:crypto');
 
 test.describe.configure({mode:'parallel'});
 test.use({serviceWorkers:'block'});
 
-for(const route of routes){
-  test('responsive certification '+route,async({page,request})=>{
-    test.setTimeout(180000);
+for(const route of selected){
+  test('responsive certification '+route,async({page,request,browserName},testInfo)=>{
+    test.setTimeout(330000);
+    const observations=[];
+    try{
     const http=await request.get(base+route,{maxRedirects:5});
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
 
@@ -106,7 +131,8 @@ for(const route of routes){
               htmlWidth:html.scrollWidth,
               bodyWidth:body?body.scrollWidth:0,
               brokenImages,
-              adaptiveWidth:(()=>{const el=document.querySelector('body.public-home-page main,body.public-content-page .article-shell,body.public-content-page .authority-shell,body.jr-ar-public main.jr-ar-wrap,body[data-jrei-public-centre] main > .wrap,body.academic .hero .wrap,body.forge .hero .wrap,body.seo .hero .wrap');return el?el.getBoundingClientRect().width:0;})()
+              revision:getComputedStyle(html).getPropertyValue('--jr-adaptive-layout-revision').trim(),
+              adaptiveWidth:(()=>{const el=document.querySelector('body.public-home-page main,body.public-content-page .article-shell,body.public-content-page .authority-shell,body.jr-ar-public main.jr-ar-wrap,body[data-jrei-public-centre] main > .wrap,body.academic .hero .wrap,body.forge .hero .wrap,body.seo .hero .wrap,body.customer-dashboard .cd-shell,body.public-gateway-page .gateway-shell,body .book-store-shell,body .journal-main,body .foundation-main,body:has(#engine-control-dashboard) main.shell,body:has(#bahar-plan) > .wrap,body:has(main.shell .panels .panel) main.shell');return el?el.getBoundingClientRect().width:0;})()
             };
           });
           break;
@@ -125,12 +151,31 @@ for(const route of routes){
       expect(result.bodyWidth,route+' '+label+' body horizontal overflow').toBeLessThanOrEqual(result.viewport+1);
       if(width>=1500&&result.adaptiveWidth>0)expect(result.adaptiveWidth,route+' '+label+' usable shell width').toBeGreaterThanOrEqual(width*.8);
       expect(result.brokenImages,route+' '+label+' broken image(s)').toEqual([]);
+      // Owner stylesheet bundles may inline this exact marker. Check computed
+      // CSS, not just a link tag; this verifies the actual active layer.
+      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('2');
+      observations.push({label,width,height,htmlWidth:result.htmlWidth,bodyWidth:result.bodyWidth,adaptiveWidth:result.adaptiveWidth,passed:true});
+
     }
     expect(pageErrors,route+' client page errors').toEqual([]);
+    // Rotate/reflow the same loaded document without refreshing.
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
+    await page.setViewportSize({width:1920,height:720});
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
+    await page.setViewportSize({width:320,height:568});
+    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
+    }finally{
+      if(evidenceDir){
+        fs.mkdirSync(evidenceDir,{recursive:true});
+        const name=browserName+'-'+crypto.createHash('sha256').update(route).digest('hex').slice(0,24)+'.json';
+        fs.writeFileSync(path.join(evidenceDir,name),JSON.stringify({sourceSha:process.env.GITHUB_SHA||null,route,browser:browserName,scope,observations,complete:observations.length===viewports.length,expected:viewports.length})+'\n');
+      }
+    }
   });
 }
 
 test('full-route inventory is substantial',async()=>{
   expect(routes.length).toBeGreaterThanOrEqual(200);
-  console.log('Certified route inventory:',routes.length,'HTML routes ×',viewports.length,'viewports');
+  console.log('Certified route inventory:',selected.length,'HTML routes ×',viewports.length,'viewports; scope',scope);
 });
