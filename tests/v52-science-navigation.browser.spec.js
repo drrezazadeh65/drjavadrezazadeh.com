@@ -15,6 +15,8 @@ for(const [lang,urls] of Object.entries({
    expect(response.status()).toBe(200);
    const trigger=page.locator('.jr-sc-nav-trigger');
    await expect(trigger).toBeVisible();
+   const assistant=page.locator('.jr-assistant-launcher');
+   if(await assistant.count())await expect(assistant).toBeVisible();
    await trigger.click();
    await expect(trigger).toHaveAttribute('aria-expanded','true');
    const dialog=page.getByRole('dialog',{name:/Golden Talent|امکانات/});
@@ -40,6 +42,7 @@ for(const [lang,urls] of Object.entries({
     await expect(desktopNav.locator('a')).toHaveCount(11);
    }else{
     await expect(trigger).toBeVisible();
+    if(await assistant.count())await expect(assistant).toBeVisible();
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded','true');
     await expect(dialog).toBeVisible();
