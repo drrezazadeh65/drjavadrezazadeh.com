@@ -82,6 +82,18 @@ for(const route of selected){
       if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
       return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
     });
+    // The sanitized artifact is static HTML/CSS/JS, not the PHP application.
+    // Keep responsive certification deterministic without fabricating success:
+    // every same-origin API call receives an explicit unavailable response.
+    await page.route('**/api/**',async interception=>{
+      const target=new URL(interception.request().url());
+      if(target.origin!==origin)return interception.continue();
+      return interception.fulfill({
+        status:503,
+        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})
+      });
+    });
     const pageErrors=[];
     page.on('pageerror',err=>pageErrors.push(String(err.message||err)));
     for(const [label,width,height] of viewports){
@@ -153,7 +165,7 @@ for(const route of selected){
       expect(result.brokenImages,route+' '+label+' broken image(s)').toEqual([]);
       // Owner stylesheet bundles may inline this exact marker. Check computed
       // CSS, not just a link tag; this verifies the actual active layer.
-      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('2');
+      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('3');
       observations.push({label,width,height,htmlWidth:result.htmlWidth,bodyWidth:result.bodyWidth,adaptiveWidth:result.adaptiveWidth,passed:true});
 
     }

@@ -81,7 +81,15 @@ footer.appendChild(holder);
   '/assessments/','/en/golden-talent/assessment/','/en/golden-talent/dashboard/',
   '/en/golden-talent/observer/','/en/golden-talent/roles/','/en/golden-talent/student/'];
  if(route.startsWith('/journal/')||excluded.some(prefix=>route.startsWith(prefix)))return;
- import('/assets/js/mobile-app-v431.js?v=20261022-need-primary-nav-v1');
+ // mobile-app-v431.js is a classic IIFE, not an ES module. Load it as a
+ // classic script and avoid a second execution when the page already owns it.
+ if(document.documentElement.dataset.jrMobileAppShellInitialized==='1'||
+    document.querySelector('script[src*="/assets/js/mobile-app-v431.js"]'))return;
+ const loader=document.createElement('script');
+ loader.src='/assets/js/mobile-app-v431.js?v=20261022-need-primary-nav-v1';
+ loader.async=true;
+ loader.dataset.jrMobileAppShellLoader='1';
+ document.head.append(loader);
 })();
 
 /* Existing SW lifecycle: notify open installed app sessions after an update. */

@@ -1,4 +1,4 @@
-# Intelligent responsive layout v2 — acceptance protocol
+# Intelligent responsive layout v3 — acceptance protocol
 
 Owner-authorized scope: all published and packaged HTML surfaces, including newsroom pages, student and customer shells, public products, journals and payment interfaces. Preserve all original URLs, copy, product identity, prices, permissions, newsroom engine and publishing data. Only the common adaptive stylesheet and release assembly/QA change.
 

@@ -36,7 +36,7 @@
 /* JR adaptive layout revision 2: intrinsic layout, not a new theme.
    Use logical axes for RTL/LTR, retain user zoom and source reading order.
    Never suppress document overflow globally or hide controls to pass QA. */
-:root{--jr-adaptive-layout-revision:2}
+:root{--jr-adaptive-layout-revision:3;--jr-wide-width:96vw}
 body :where(main,main section,main article,main aside,main form,main fieldset,
  .cd-content,.cd-section,.cd-shell,.jrn21,.jrn21-section,.jrn21-section-content,
  .product-visual,.workspace-card,.jr-ar-wrap,.jr-wa-business){min-inline-size:0}
@@ -101,4 +101,34 @@ body :where(.actions,.product-actions,.jr-wa-contact-actions,.jrn21-cover-action
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
+}
+
+
+/* Revision 3: widen the real outer shells, not merely their inner cards.
+   The width budget follows the viewport at 4K/5K/8K as well as short,
+   ultrawide displays. Inner prose remains line-length constrained above. */
+@media screen and (min-width:1500px), screen and (min-width:1100px) and (max-height:850px) and (min-aspect-ratio:16/9){
+ body.public-home-page main,
+ body.public-content-page :is(.article-shell,.authority-shell),
+ body.jr-ar-public main.jr-ar-wrap,
+ body.academic .hero .wrap,
+ body.forge .hero .wrap,
+ body.seo .hero .wrap,
+ body.customer-dashboard .cd-shell,
+ body.public-gateway-page .gateway-shell,
+ body .book-store-shell,
+ body .journal-main,
+ body .foundation-main,
+ body[data-jrei-launch] .wrap,
+ body.jr-news-experience #main-content,
+ body:has(#engine-control-dashboard) main.shell,
+ body:has(#bahar-plan) > .wrap,
+ body:has(main.shell .panels .panel) main.shell,
+ body[data-jrei-public-centre] main>.wrap{
+  width:var(--jr-wide-width);
+  max-width:none;
+  max-inline-size:none;
+  margin-inline:auto;
+ }
+ body :where(.book-store-shell,.journal-main,.foundation-main,.gateway-shell,.authority-shell,.article-shell,.cd-shell,.jrn21){min-inline-size:0}
 }
