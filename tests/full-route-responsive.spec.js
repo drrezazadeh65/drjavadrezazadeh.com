@@ -93,9 +93,14 @@ for(const route of selected){
         headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
         body:JSON.stringify({enabled:false,provider:'DISABLED'})});
     });
+    // Match only the root API namespace. A public page such as
+    // /en/jrei/catalog/api/ is HTML, not an API endpoint.
+    const isSiteApiUrl=url=>url.pathname.startsWith('/api/')&&(
+      url.origin===origin||url.hostname==='drjavadrezazadeh.com'||
+      url.hostname.endsWith('.drjavadrezazadeh.com'));
     await page.route('**/api/**',async interception=>{
       const target=new URL(interception.request().url());
-      if(target.origin!==origin)return interception.continue();
+      if(!isSiteApiUrl(target))return interception.fallback();
       const cors={'content-type':'application/json; charset=utf-8','cache-control':'no-store',
         'access-control-allow-origin':origin,'access-control-allow-credentials':'true',
         'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'Content-Type, X-CSRF-Token'};
@@ -110,10 +115,15 @@ for(const route of selected){
       return interception.fulfill({status:503,headers:cors,
         body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})});
     });
-    const pendingFetches=new Set();
+    const pendingFetches=new Map();
     page.on('request',request=>{
       if(!['fetch','xhr'].includes(request.resourceType()))return;
-      try{if(new URL(request.url()).origin===origin)pendingFetches.add(request)}catch{}
+      try{
+        const url=new URL(request.url());
+        if(url.origin===origin||isSiteApiUrl(url)){
+          pendingFetches.set(request,{method:request.method(),url:url.href,type:request.resourceType()});
+        }
+      }catch{}
     });
     page.on('requestfinished',request=>pendingFetches.delete(request));
     page.on('requestfailed',request=>pendingFetches.delete(request));
@@ -139,7 +149,12 @@ for(const route of selected){
         }),{},{timeout:12000});
       // Do not navigate away while WebKit still has same-origin fetch/XHR work in flight.
       // This avoids treating an intentionally unavailable test API as a cross-navigation page error.
-      await expect.poll(()=>pendingFetches.size,{timeout:5000}).toBe(0);
+      try{
+        await expect.poll(()=>pendingFetches.size,{timeout:5000}).toBe(0);
+      }catch(error){
+        const outstanding=[...pendingFetches.values()].map(item=>item.method+' '+item.url+' ['+item.type+']');
+        throw new Error(route+' '+label+' unfinished same-site fetch/XHR: '+outstanding.join(' | ')+String.fromCharCode(10)+error.message);
+      }
       // The Persian/Arabic JREI font affects the measured shell. Verify the
       // actual local face, with a bounded wait; never accept a missing face.
       if(await page.locator('html[lang="fa"] body[data-jrei-public-centre],html[lang="ar"] body[data-jrei-public-centre],html[lang="fa"] body[data-jrei-launch],html[lang="ar"] body[data-jrei-launch]').count()){
