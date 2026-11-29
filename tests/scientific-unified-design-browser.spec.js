@@ -17,8 +17,11 @@ for(const [name,path] of pages){
   await page.setViewportSize({width:390,height:844});
   const response=await page.goto(base+path);
   expect(response.status()).toBe(200);
-  const mark=page.locator('img[src="/assets/images/persian-brand-symbol.png"]').first();
+  // Use the rendered brand mark rather than a duplicate inside the
+  // mobile-hidden dashboard sidebar.
+  const mark=page.locator('img[src="/assets/images/persian-brand-symbol.png"]:visible').first();
   await expect(mark).toBeAttached();
+  await expect(mark).toBeVisible();
   // Do not race the deliberately lazy brand image; still fail if it cannot decode.
   await mark.scrollIntoViewIfNeeded();
   await expect.poll(()=>mark.evaluate(el=>el.complete&&el.naturalWidth>0),{timeout:5000}).toBe(true);
