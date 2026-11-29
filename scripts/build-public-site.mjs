@@ -993,10 +993,10 @@ const finalHtml=finalFiles.filter(file=>file.endsWith('.html')&&
 let adaptiveCount=0;
 for(const file of finalHtml){
  const source=fs.readFileSync(file,'utf8');
- if(!/<\\/head\\s*>/i.test(source)){
+ if(!/<\/head\s*>/i.test(source)){
   failures.push('Adaptive layer: missing document head '+path.relative(out,file));continue;
  }
- const revised=source.replace(adaptiveTag,'').replace(/<\\/head\\s*>/i,m=>adaptiveSheet+m);
+ const revised=source.replace(adaptiveTag,'').replace(/<\/head\s*>/i,m=>adaptiveSheet+m);
  fs.writeFileSync(file,revised,'utf8');adaptiveCount++;
 }
 if(adaptiveCount!==finalHtml.length)failures.push('Incomplete adaptive release coverage');
