@@ -152,7 +152,11 @@ for(const route of selected){
         if(navigation)expect(navigation.status(),route+' rendered HTML navigation status').toBeLessThan(400);
       }catch(error){
         const message=String(error?.message||error);
-        if(!/ERR_ABORTED|interrupted by another navigation/i.test(message)) throw error;
+        if(!/ERR_ABORTED|interrupted by another navigation/i.test(message)) {
+          const outstanding=[...pendingFetches.values()].map(item=>item.method+' '+item.url+' ['+item.type+']');
+          console.error('[RESPONSIVE_NAVIGATION_FAILURE]',JSON.stringify({browser:browserName,route,label,width,height,pendingFetches:outstanding,message}));
+          throw error;
+        }
         await page.waitForLoadState('domcontentloaded',{timeout:5000}).catch(()=>{});
       }
       // Wait for the inputs to layout, not unrelated remote images, analytics,
