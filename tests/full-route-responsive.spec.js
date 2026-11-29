@@ -85,14 +85,28 @@ for(const route of selected){
     // The sanitized artifact is static HTML/CSS/JS, not the PHP application.
     // Keep responsive certification deterministic without fabricating success:
     // every same-origin API call receives an explicit unavailable response.
+    await page.route('**/assets/data/analytics-config.json',async interception=>{
+      const target=new URL(interception.request().url());
+      if(target.origin!==origin)return interception.continue();
+      // Analytics is deliberately disabled in static certification; never load a tag manager.
+      return interception.fulfill({status:200,
+        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+        body:JSON.stringify({enabled:false,provider:'DISABLED'})});
+    });
     await page.route('**/api/**',async interception=>{
       const target=new URL(interception.request().url());
       if(target.origin!==origin)return interception.continue();
-      return interception.fulfill({
-        status:503,
+      // Known public widgets receive a safe, valid JSON "unavailable" response.
+      // This exercises their fail-closed UI without turning a stubbed 503 into a WebKit fetch exception.
+      if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,
         headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
-        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})
-      });
+        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_RATE_UNAVAILABLE'})});
+      if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,
+        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+        body:JSON.stringify({ok:false,available:false,checkoutEnabled:false})});
+      return interception.fulfill({status:503,
+        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})});
     });
     const pageErrors=[];
     page.on('pageerror',err=>pageErrors.push(String(err.message||err)));
@@ -144,6 +158,7 @@ for(const route of selected){
               bodyWidth:body?body.scrollWidth:0,
               brokenImages,
               revision:getComputedStyle(html).getPropertyValue('--jr-adaptive-layout-revision').trim(),
+              adaptiveStylesheet:(()=>{const sheet=[...document.styleSheets].find(s=>String(s.href||'').includes('jr-adaptive-layout-v1.css'));if(!sheet)return {found:false};try{return {found:true,href:sheet.href,rootRules:[...sheet.cssRules].filter(r=>r.selectorText===':root').map(r=>r.style.getPropertyValue('--jr-adaptive-layout-revision'))}}catch(error){return {found:true,href:sheet.href,error:String(error)}}})(),
               adaptiveWidth:(()=>{const el=document.querySelector('body.public-home-page main,body.public-content-page .article-shell,body.public-content-page .authority-shell,body.jr-ar-public main.jr-ar-wrap,body[data-jrei-public-centre] main > .wrap,body.academic .hero .wrap,body.forge .hero .wrap,body.seo .hero .wrap,body.customer-dashboard .cd-shell,body.public-gateway-page .gateway-shell,body .book-store-shell,body .journal-main,body .foundation-main,body:has(#engine-control-dashboard) main.shell,body:has(#bahar-plan) > .wrap,body:has(main.shell .panels .panel) main.shell');return el?el.getBoundingClientRect().width:0;})()
             };
           });
@@ -165,7 +180,8 @@ for(const route of selected){
       expect(result.brokenImages,route+' '+label+' broken image(s)').toEqual([]);
       // Owner stylesheet bundles may inline this exact marker. Check computed
       // CSS, not just a link tag; this verifies the actual active layer.
-      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('4');
+      if(result.revision!=='5'&&route.includes('/jrei/catalog/api/'))console.log('JR_ADAPTIVE_DIAGNOSTIC '+route+' '+JSON.stringify(result.adaptiveStylesheet));
+      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('5');
       observations.push({label,width,height,htmlWidth:result.htmlWidth,bodyWidth:result.bodyWidth,adaptiveWidth:result.adaptiveWidth,passed:true});
 
     }

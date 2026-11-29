@@ -78,8 +78,12 @@ footer.appendChild(holder);
  const base='/drjavadrezazadeh.com/';
  const route=raw.includes(base)?'/'+raw.split(base)[1]:raw;
  const excluded=['/fa/app/','/app/','/en/account/','/fa/assessments/',
-  '/assessments/','/en/golden-talent/assessment/','/en/golden-talent/dashboard/',
-  '/en/golden-talent/observer/','/en/golden-talent/roles/','/en/golden-talent/student/'];
+  '/assessments/','/fa/customer-dashboard/','/fa/login/','/en/login/','/login/',
+  '/fa/register/','/en/register/','/fa/shop/checkout/','/fa/shop/cart/',
+  '/fa/shop/payment-start/','/fa/shop/payment-result/','/fa/shop/payment-return/',
+  '/en/shop/checkout/','/en/shop/cart/','/en/golden-talent/assessment/',
+  '/en/golden-talent/dashboard/','/en/golden-talent/observer/',
+  '/en/golden-talent/roles/','/en/golden-talent/student/'];
  if(route.startsWith('/journal/')||excluded.some(prefix=>route.startsWith(prefix)))return;
  // mobile-app-v431.js is a classic IIFE, not an ES module. Load it as a
  // classic script and avoid a second execution when the page already owns it.

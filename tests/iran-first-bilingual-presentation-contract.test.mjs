@@ -65,7 +65,17 @@ test('small screens avoid pointless private dashboard mobile navigation payloads
  assert.match(extras,/\/en\/account\//);
  assert.match(extras,/\/fa\/shop\/checkout\//);
  assert.match(extras,/\/en\/golden-talent\/assessment\//);
- assert.match(extras,/import\('\/assets\/js\/mobile-app-v431\.js\?/);
+ const mobileStart=extras.indexOf('// Avoid downloading a 20KB mobile module');
+ const mobileEnd=extras.indexOf('/* Existing SW lifecycle',mobileStart);
+ const mobileLoader=extras.slice(mobileStart,mobileEnd);
+ assert.match(mobileLoader,/const excluded=/);
+ assert.match(mobileLoader,/loader\.src=['"\"]\/assets\/js\/mobile-app-v431\.js\?/);
+ assert.match(mobileLoader,/loader\.async=true/);
+ assert.doesNotMatch(mobileLoader,/import\(['"\"]\/assets\/js\/mobile-app-v431\.js/);
+ for(const route of ['/fa/shop/checkout/','/fa/shop/cart/','/fa/shop/payment-start/',
+  '/fa/shop/payment-result/','/fa/shop/payment-return/','/en/shop/checkout/',
+  '/en/shop/cart/','/fa/customer-dashboard/','/fa/assessments/','/en/golden-talent/assessment/'])
+  assert.ok(mobileLoader.includes(route),'private route must not load mobile navigation: '+route);
  assert.match(extras,/document\.querySelector\('script\[data-jr-assistant\]'\)/);
  const nav=read('assets/js/mobile-app-v431.js');
  assert.match(nav,/document\.documentElement\.dataset\.jrMobileAppShellInitialized/);
