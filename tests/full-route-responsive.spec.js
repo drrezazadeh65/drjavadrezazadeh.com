@@ -71,49 +71,60 @@ for(const route of selected){
     const http=await request.get(base+route,{maxRedirects:5});
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
 
-    // Historic HTML redirects deliberately use the production canonical origin.
-    // In certification, resolve that exact same-origin target against the release
-    // artifact, never the previously deployed website. Unknown targets fail closed.
-    const origin=new URL(base).origin;
-    await page.route('https://drjavadrezazadeh.com/**',async interception=>{
+    // The release artifact is static. Use one deterministic route handler so
+    // root API calls, canonical redirects and local assets cannot bypass the
+    // certification boundary or reach the live website.
+    const isSiteHost=url=>url.hostname==='drjavadrezazadeh.com'||url.hostname.endsWith('.drjavadrezazadeh.com');
+    const isSiteApiUrl=url=>url.pathname.startsWith('/api/')&&(url.origin===origin||isSiteHost(url));
+    await page.route('**/*',async interception=>{
       const req=interception.request();
-      if(!req.isNavigationRequest()||req.frame()!==page.mainFrame())return interception.continue();
       const target=new URL(req.url());
-      if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
-      return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
-    });
-    // The sanitized artifact is static HTML/CSS/JS, not the PHP application.
-    // Keep responsive certification deterministic without fabricating success:
-    // every same-origin API call receives an explicit unavailable response.
-    await page.route('**/assets/data/analytics-config.json',async interception=>{
-      const target=new URL(interception.request().url());
-      if(target.origin!==origin)return interception.continue();
-      // Analytics is deliberately disabled in static certification; never load a tag manager.
-      return interception.fulfill({status:200,
-        headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
-        body:JSON.stringify({enabled:false,provider:'DISABLED'})});
-    });
-    // Match only the root API namespace. A public page such as
-    // /en/jrei/catalog/api/ is HTML, not an API endpoint.
-    const isSiteApiUrl=url=>url.pathname.startsWith('/api/')&&(
-      url.origin===origin||url.hostname==='drjavadrezazadeh.com'||
-      url.hostname.endsWith('.drjavadrezazadeh.com'));
-    await page.route('**/api/**',async interception=>{
-      const target=new URL(interception.request().url());
-      if(!isSiteApiUrl(target))return interception.fallback();
       const cors={'content-type':'application/json; charset=utf-8','cache-control':'no-store',
         'access-control-allow-origin':origin,'access-control-allow-credentials':'true',
-        'access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'Content-Type, X-CSRF-Token'};
-      if(interception.request().method()==='OPTIONS')return interception.fulfill({status:204,headers:cors,body:''});
-      // Known public widgets receive safe, valid JSON "unavailable" states.
-      if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,headers:cors,
-        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_RATE_UNAVAILABLE'})});
-      if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,headers:cors,
-        body:JSON.stringify({ok:false,available:false,checkoutEnabled:false})});
-      if(target.pathname==='/api/commerce/health')return interception.fulfill({status:200,headers:cors,
-        body:JSON.stringify({ok:false,available:false,mode:'STATIC_CERTIFICATION'})});
-      return interception.fulfill({status:503,headers:cors,
-        body:JSON.stringify({ok:false,error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'})});
+        'access-control-allow-methods':'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+        'access-control-allow-headers':'Content-Type, X-CSRF-Token'};
+      if(isSiteApiUrl(target)){
+        if(req.method()==='OPTIONS')return interception.fulfill({status:204,headers:cors,body:''});
+        if(target.pathname==='/api/news/v1/rss'){
+          const rss='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Static certification feed</title><description>No live news feed is loaded during responsive certification.</description></channel></rss>';
+          return interception.fulfill({status:200,headers:{...cors,'content-type':'application/rss+xml; charset=utf-8'},body:rss});
+        }
+        if(target.pathname==='/api/news/v1/calendar')return interception.fulfill({status:200,headers:cors,
+          body:JSON.stringify({ok:false,available:false,events:[]})});
+        if(['/api/commerce/history','/api/student-support/my-contributions',
+            '/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(target.pathname)){
+          return interception.fulfill({status:401,headers:cors,
+            body:JSON.stringify({ok:false,authenticated:false,error:'STATIC_CERTIFICATION_AUTH_REQUIRED'})});
+        }
+        if(target.pathname==='/api/rates/usdt-irt')return interception.fulfill({status:200,headers:cors,
+          body:JSON.stringify({ok:false,available:false,error:'STATIC_RESPONSIVE_CERTIFICATION_RATE_UNAVAILABLE'})});
+        if(target.pathname==='/api/publishing/offer')return interception.fulfill({status:200,headers:cors,
+          body:JSON.stringify({ok:false,available:false,checkoutEnabled:false})});
+        if(target.pathname==='/api/commerce/health')return interception.fulfill({status:200,headers:cors,
+          body:JSON.stringify({ok:false,available:false,mode:'STATIC_CERTIFICATION'})});
+        // All other endpoints fail closed with empty collections and no
+        // checkout, booking, publishing or authenticated capability.
+        return interception.fulfill({status:200,headers:cors,body:JSON.stringify({
+          ok:false,available:false,enabled:false,authenticated:false,checkoutEnabled:false,
+          canCheckout:false,canBook:false,items:[],results:[],events:[],slots:[],
+          orders:[],contributions:[],capabilities:[],exams:[],catalog:[],
+          error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'
+        })});
+      }
+      if(isSiteHost(target)&&target.pathname==='/assets/data/analytics-config.json'){
+        return interception.fulfill({status:200,
+          headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
+          body:JSON.stringify({enabled:false,provider:'DISABLED'})});
+      }
+      if(req.isNavigationRequest()&&req.frame()===page.mainFrame()&&isSiteHost(target)){
+        if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
+        return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
+      }
+      // Resolve same-site absolute assets against this exact release artifact.
+      if(isSiteHost(target)&&target.origin!==origin){
+        return interception.continue({url:origin+target.pathname+target.search+target.hash});
+      }
+      return interception.continue();
     });
     const pendingFetches=new Map();
     page.on('request',request=>{
