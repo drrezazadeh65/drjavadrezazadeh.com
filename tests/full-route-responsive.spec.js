@@ -111,7 +111,7 @@ for(const route of selected){
           error:'STATIC_RESPONSIVE_CERTIFICATION_API_UNAVAILABLE'
         })});
       }
-      if(isSiteHost(target)&&target.pathname==='/assets/data/analytics-config.json'){
+      if((target.origin===origin||isSiteHost(target))&&target.pathname==='/assets/data/analytics-config.json'){
         return interception.fulfill({status:200,
           headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
           body:JSON.stringify({enabled:false,provider:'DISABLED'})});
