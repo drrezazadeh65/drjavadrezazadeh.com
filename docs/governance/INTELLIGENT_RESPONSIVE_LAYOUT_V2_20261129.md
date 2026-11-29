@@ -13,3 +13,8 @@ Owner-authorized scope: all published and packaged HTML surfaces, including news
 ## Revision 4 — 29 November 2026
 
 The 29 November browser matrix exposed two distinct defects: (1) legacy role, bookstore and JHELA shell selectors retained narrower max-width values because their specificity exceeded the additive v3 selectors; (2) three approved JREI API catalogue pages in the browser route inventory did not expose the computed adaptive stylesheet marker. The release assembler now re-scans the completed public artifact immediately before adaptive stylesheet injection and audits that final inventory. Wide-shell rules explicitly override legacy max-width caps without changing page content, URLs, checkout logic, news content or private API behaviour. The three API catalogue pages also carry a defensive source-level stylesheet reference. The full responsive matrix must pass again before deployment.
+
+
+## Revision 5 — 29 November 2026
+
+The failed Chromium matrix identified a common cause across Persian and English private dashboards: the sidebar offsets the workspace, but the previous wide-shell rule sized its child main element against the viewport. At 1280px this produced a 1493px document width. The new rule sizes only the direct main child against the remaining workspace width, preserving the sidebar and responsive gutter. The adaptive stylesheet revision marker and browser assertion are advanced together to revision 4, including the three JREI API catalogue pages. The WebKit sample also reported local JSON fetch exceptions on the static test server; these remain a separate item to investigate and must not be hidden by relaxing the page-error assertion.

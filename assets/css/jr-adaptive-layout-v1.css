@@ -36,7 +36,7 @@
 /* JR adaptive layout revision 2: intrinsic layout, not a new theme.
    Use logical axes for RTL/LTR, retain user zoom and source reading order.
    Never suppress document overflow globally or hide controls to pass QA. */
-:root{--jr-adaptive-layout-revision:3;--jr-wide-width:96vw}
+:root{--jr-adaptive-layout-revision:4;--jr-wide-width:96vw}
 body :where(main,main section,main article,main aside,main form,main fieldset,
  .cd-content,.cd-section,.cd-shell,.jrn21,.jrn21-section,.jrn21-section-content,
  .product-visual,.workspace-card,.jr-ar-wrap,.jr-wa-business){min-inline-size:0}
@@ -166,5 +166,20 @@ body :where(.actions,.product-actions,.jr-wa-contact-actions,.jrn21-cover-action
 @media screen and (min-width:2000px){
  body :is(.book-store-shell,.app-prototype,.foundation-main) :is(.book-store-grid,.app-grid,.role-status-grid){
   grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+ }
+}
+
+
+/* Revision 5: dashboard content sits inside a workspace offset by its sidebar.
+   Viewport-relative widths on the nested main shell double-counted that offset
+   and caused horizontal overflow at laptop widths. Size these shells against
+   the available workspace, retaining a deliberate inline gutter. */
+@media screen and (min-width:1100px){
+ body .dashboard-workspace > main{
+  width:calc(100% - clamp(24px,4vw,64px)) !important;
+  max-width:none !important;
+  max-inline-size:none !important;
+  box-sizing:border-box !important;
+  margin-inline:auto !important;
  }
 }

@@ -165,7 +165,7 @@ for(const route of selected){
       expect(result.brokenImages,route+' '+label+' broken image(s)').toEqual([]);
       // Owner stylesheet bundles may inline this exact marker. Check computed
       // CSS, not just a link tag; this verifies the actual active layer.
-      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('3');
+      expect(result.revision,route+' '+label+' loaded adaptive stylesheet').toBe('4');
       observations.push({label,width,height,htmlWidth:result.htmlWidth,bodyWidth:result.bodyWidth,adaptiveWidth:result.adaptiveWidth,passed:true});
 
     }
