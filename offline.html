@@ -11,10 +11,16 @@
         await Promise.all(regs.map(r=>r.update().catch(()=>{})));
       }
     }catch(_){}
+    // A direct visit to the fallback document must not reload itself.
+    // A fallback served for another public URL can retry that original URL.
+    if(location.pathname==='/offline.html'){
+      if(navigator.onLine) location.assign(document.documentElement.lang==='fa'?'/fa/':'/en/');
+      return;
+    }
     location.reload();
   };
   document.getElementById('retry-online')?.addEventListener('click',retry);
-  if(navigator.onLine && sessionStorage.getItem('jr-offline-recovery')!=='1'){
+  if(location.pathname!=='/offline.html' && navigator.onLine && sessionStorage.getItem('jr-offline-recovery')!=='1'){
     sessionStorage.setItem('jr-offline-recovery','1');
     setTimeout(retry,250);
   }else if(!navigator.onLine){
