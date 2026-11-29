@@ -139,7 +139,8 @@ test('cinematic homepage supports restrained desktop tilt without storing or sub
    Object.defineProperty(link,'effectiveType',{configurable:true,get:()=>'4g'});
   }
  });
- await page.goto(origin+'/en/',{waitUntil:'load'});
+ // Do not wait on unrelated external resources; the poll below still requires actual motion.
+ await page.goto(origin+'/en/',{waitUntil:'domcontentloaded'});
  const portrait=page.locator('.hero .portrait-shell');
  await expect(portrait).toBeVisible();
  await portrait.scrollIntoViewIfNeeded();
