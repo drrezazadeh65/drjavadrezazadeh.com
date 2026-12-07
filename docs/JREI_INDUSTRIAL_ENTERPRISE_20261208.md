@@ -19,3 +19,22 @@ Sources:
 ## Follow-up source refinement
 
 Added a scalable vector recreation of the prior ten-node logical schematic with direct SVG anchors and keyboard focus; all 24 departments remain accessible from the responsive directory. Added five illustrative management questions and infrastructure sizing guidance in each language. This is not the original photo asset and no production acceptance is claimed. Original photographs remain a release blocker.
+
+## Source audit — 2026-12-08
+
+Audited immutable source commit ff4c0131ced36fbd5c629d63bbe03e7dfbfe5842. The recursive Git tree contained 87 industrial HTML routes, 29 per language. Each route was fetched and inspected in five non-overlapping batches of 15, 18, 18, 18 and 18 pages. Actual observed results:
+
+| Check | Result |
+|---|---|
+| HTML pages inspected | 87/87 |
+| Single H1 | 87/87 |
+| Canonical matches route | 87/87 |
+| Three reciprocal-language destinations declared | 87/87 |
+| JSON-LD parse and WebPage URL | 87/87 |
+| Root-relative href target exists in immutable Git tree (fragments/query omitted) | 1491/1491 |
+| All new URLs present in JREI sitemap | 87/87 |
+| Source-check errors | 0 |
+
+Eight original external reference URLs were corroborated via public search (Kohan Textile Journal, ILO encyclopedia, Vandewiele, European Commission JRC, ISA, OPC Foundation, NIST and ISO); ILO appeared in search but direct open failed. ISO 105-X12 is a rubbing-fastness test, not a generic colour-difference test. These are domain references, not certificates or proof of JREI capability.
+
+**RELEASE BLOCKED**: exact prior photographic images are unavailable in retrieved conversation/file context and no matching carpet/textile/industrial photo assets were found in the repository tree. No substitute has been approved. The vector recreation is present but is not the requested original photos. Browser rendering, accessibility, responsive overflow, Lighthouse, full site regression/SEO/GEO, backup/restore and live host verification remain unperformed. The available GitHub connector cannot dispatch the owner-only workflow; local runtime has no access to the GitHub remote. No deploy performed. Do not equate static href checks with browser or production acceptance.
