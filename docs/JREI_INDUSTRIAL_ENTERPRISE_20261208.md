@@ -15,3 +15,7 @@ Sources:
 - OPC Foundation — ISA-95: https://opcfoundation.org/markets-collaboration/isa-95/
 - NIST — OT Security SP 800-82r3: https://csrc.nist.gov/pubs/sp/800/82/r3/final
 - ISO 105-X12 — Colour fastness to rubbing: https://www.iso.org/standard/65207.html/
+
+## Follow-up source refinement
+
+Added a scalable vector recreation of the prior ten-node logical schematic with direct SVG anchors and keyboard focus; all 24 departments remain accessible from the responsive directory. Added five illustrative management questions and infrastructure sizing guidance in each language. This is not the original photo asset and no production acceptance is claimed. Original photographs remain a release blocker.
