@@ -901,7 +901,29 @@ for(const route of approvedUsdtCheckoutRoutes){
   if(fs.readFileSync(path.join(out,map),'utf8').includes('<loc>'+url+'</loc>'))failures.push('Private USDT checkout listed in sitemap: '+route);
  }
 }
-const approvedPublicHtmlRoutes=approvedArabicEditorialCount+existingBaseHtmlRoutes+approvedEnglishServices.length+protectedNewRoutes.length+2+approvedEnglishVipRoutes.length+1+1+1+approvedBilingualEducationalRoutes.length*2+approvedPublicExamPages.length+approvedPrivateExamPages.length+approvedBilingualCollectibleRoutes.length+approvedJreiLaunchRoutes.length+approvedJreiCommercialRoutes.length+approvedUsdtCheckoutRoutes.length;
+// Owner-approved Industrial Enterprise: exactly 29 public informational routes per locale.
+// No private data collection, executable page code or checkout is approved here.
+const approvedIndustrialSlugs=['','accounting','administration','architecture','contact','crm','deployment','design','dyeing','energy','export','finance','finishing','hr','industry','it-security','logistics','maintenance','management','payroll','planning','procurement','quality','research-development','sales','spinning','training','warehouse','weaving'];
+const approvedIndustrialRoutes=['fa','en','ar'].flatMap(locale=>approvedIndustrialSlugs.map(slug=>locale+'/jrei/industrial-enterprise/'+(slug?slug+'/':'')+'index.html'));
+const industrialSitemap=fs.readFileSync(path.join(out,'sitemap-jrei.xml'),'utf8');
+if(approvedIndustrialRoutes.length!==87||new Set(approvedIndustrialRoutes).size!==87)failures.push('Industrial Enterprise route approval inventory must contain exactly 87 unique routes');
+for(const route of approvedIndustrialRoutes){
+ const file=path.join(out,route);
+ if(!fs.existsSync(file)){failures.push('Approved Industrial Enterprise route missing: '+route);continue;}
+ const source=fs.readFileSync(file,'utf8');
+ const canonical='https://drjavadrezazadeh.com/'+route.replace(/index\.html$/,'');
+ if(!source.includes('<meta name="robots" content="index,follow,max-image-preview:large">')||!source.includes('<link rel="canonical" href="'+canonical+'">')||!industrialSitemap.includes('<loc>'+canonical+'</loc>')||/<form\b/i.test(source))failures.push('Industrial Enterprise public route contract invalid: '+route);
+ for(const locale of ['fa','en','ar']){
+  const alternate=canonical.replace(/\.com\/(fa|en|ar)\//,'.com/'+locale+'/');
+  if(!source.includes('<link rel="alternate" hreflang="'+locale+'" href="'+alternate+'">'))failures.push('Industrial Enterprise locale missing: '+route+' '+locale);
+ }
+}
+for(const name of ['factory-hub','value-chain','architecture','deployment']){
+ const file=path.join(out,'assets/images/jrei-industrial',name+'.webp');
+ if(!fs.existsSync(file)||fs.statSync(file).size<100000)failures.push('Industrial Enterprise illustration missing or truncated: '+name);
+ else {const bytes=fs.readFileSync(file);if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')failures.push('Invalid Industrial Enterprise WebP: '+name);}
+}
+const approvedPublicHtmlRoutes=approvedArabicEditorialCount+existingBaseHtmlRoutes+approvedEnglishServices.length+protectedNewRoutes.length+2+approvedEnglishVipRoutes.length+1+1+1+approvedBilingualEducationalRoutes.length*2+approvedPublicExamPages.length+approvedPrivateExamPages.length+approvedBilingualCollectibleRoutes.length+approvedJreiLaunchRoutes.length+approvedJreiCommercialRoutes.length+approvedUsdtCheckoutRoutes.length+approvedIndustrialRoutes.length;
 
 const aiLabRoute='fa/konkur-ai-lab/index.html';
 const aiLabPath=path.join(out,aiLabRoute);
