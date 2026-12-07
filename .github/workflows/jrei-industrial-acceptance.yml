@@ -63,7 +63,7 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
           lhci collect --staticDistDir=.public-site --url=http://localhost/fa/jrei/industrial-enterprise/ --url=http://localhost/en/jrei/industrial-enterprise/ --url=http://localhost/ar/jrei/industrial-enterprise/ --numberOfRuns=1 --settings.chromeFlags="--headless --no-sandbox --disable-dev-shm-usage"
-          node --input-type=module -e 'import fs from "node:fs";const m=JSON.parse(fs.readFileSync(".lighthouseci/manifest.json","utf8"));for(const row of m){const r=JSON.parse(fs.readFileSync(row.jsonPath,"utf8"));console.log(row.url,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score*100]))));}'
+          node --input-type=module -e 'import fs from "node:fs";const dir=".lighthouseci";const files=fs.readdirSync(dir).filter(x=>/^lhr-.*\.json$/.test(x));if(files.length!==3)throw Error("Expected three actual Lighthouse reports, found "+files.length);for(const file of files){const r=JSON.parse(fs.readFileSync(dir+"/"+file,"utf8"));if(r.runtimeError)throw Error(JSON.stringify(r.runtimeError));console.log(r.finalDisplayedUrl||r.finalUrl,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score*100]))));}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

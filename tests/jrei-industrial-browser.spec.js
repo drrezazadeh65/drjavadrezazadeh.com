@@ -26,7 +26,9 @@ for(const l of langs){
    }
    for(const img of await page.locator('.industrial-art img').all()){
     await img.scrollIntoViewIfNeeded();
-    expect(await img.evaluate(async x=>{await x.decode();return [x.naturalWidth,x.naturalHeight]})).toEqual([1672,941]);
+    const decoded=await img.evaluate(async x=>{await x.decode();const bitmap=await createImageBitmap(await (await fetch(x.currentSrc)).blob());return {width:bitmap.width,height:bitmap.height};});
+    expect([768,1120,1672]).toContain(decoded.width);
+    expect(decoded.height).toBe(Math.round(decoded.width*941/1672));
    }
    expect(failures).toEqual([]);
   });
