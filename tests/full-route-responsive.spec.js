@@ -46,7 +46,7 @@ const sampleRequired=[
  '/fa/bahar/', '/en/bahar/', '/fa/rcas/', '/en/rcas/', '/journal/',
  '/fa/app/engine-status/', '/fa/exams/', '/en/exams/',
  '/fa/jrei/', '/en/jrei/', '/ar/jrei/',
- ...['fa','en','ar'].flatMap(l=>['forge/','jrei-academic/','jrei/seo/','jrei/catalog/architecture/','jrei/pricing/','jrei/order/'].map(p=>'/'+l+'/'+p))
+ ...['fa','en','ar'].flatMap(l=>['forge/','jrei-academic/','jrei/seo/','jrei/catalog/architecture/','jrei/pricing/','jrei/order/','jrei/industrial-enterprise/'].map(p=>'/'+l+'/'+p))
 ];
 const sample=new Set(sampleRequired);
 for(const route of sampleRequired)if(!routes.includes(route))throw Error('Representative route missing: '+route);
@@ -64,9 +64,12 @@ test.describe.configure({mode:'parallel'});
 test.use({serviceWorkers:'block'});
 
 for(const route of selected){
-  test('responsive certification '+route,async({page,request,browserName},testInfo)=>{
+  test('responsive certification '+route,async({page:fixturePage,request,browser,browserName},testInfo)=>{
     test.setTimeout(330000);
     const observations=[];
+    let page=fixturePage, isolatedContext=null;
+    const pendingFetches=new Map();
+    const pageErrors=[];
     try{
     const http=await request.get(base+route,{maxRedirects:0});
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
@@ -77,7 +80,8 @@ for(const route of selected){
     // certification boundary or reach the live website.
     const isSiteHost=url=>url.hostname==='drjavadrezazadeh.com'||url.hostname.endsWith('.drjavadrezazadeh.com');
     const isSiteApiUrl=url=>url.pathname.startsWith('/api/')&&(url.origin===origin||isSiteHost(url));
-    await page.route('**/*',async interception=>{
+    const configurePage=async currentPage=>{
+    await currentPage.route('**/*',async interception=>{
       const req=interception.request();
       const target=new URL(req.url());
       const cors={'content-type':'application/json; charset=utf-8','cache-control':'no-store',
@@ -113,7 +117,7 @@ for(const route of selected){
           headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
           body:JSON.stringify({enabled:false,provider:'DISABLED'})});
       }
-      if(req.isNavigationRequest()&&req.frame()===page.mainFrame()&&isSiteHost(target)){
+      if(req.isNavigationRequest()&&req.frame()===currentPage.mainFrame()&&isSiteHost(target)){
         if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
         return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
       }
@@ -123,8 +127,7 @@ for(const route of selected){
       }
       return interception.continue();
     });
-    const pendingFetches=new Map();
-    page.on('request',request=>{
+    currentPage.on('request',request=>{
       if(!['fetch','xhr'].includes(request.resourceType()))return;
       try{
         const url=new URL(request.url());
@@ -133,9 +136,9 @@ for(const route of selected){
         }
       }catch{}
     });
-    page.on('requestfinished',request=>pendingFetches.delete(request));
-    page.on('requestfailed',request=>pendingFetches.delete(request));
-    page.on('response',response=>{
+    currentPage.on('requestfinished',request=>pendingFetches.delete(request));
+    currentPage.on('requestfailed',request=>pendingFetches.delete(request));
+    currentPage.on('response',response=>{
       try{
         const url=new URL(response.url());
         if(['/api/commerce/history','/api/student-support/my-contributions','/api/publishing/author/overview','/api/publishing/author/onboarding'].includes(url.pathname)&&isSiteApiUrl(url)){
@@ -143,9 +146,22 @@ for(const route of selected){
         }
       }catch{}
     });
-    const pageErrors=[];
-    page.on('pageerror',err=>pageErrors.push(String(err.message||err)));
+    currentPage.on('pageerror',err=>pageErrors.push(String(err.message||err)));
+    currentPage.on('crash',()=>pageErrors.push('Browser page crashed'));
+    };
+    // Two WebKit failures moved between unrelated routes and viewport sizes,
+    // with no pending same-site requests. Isolate each cold navigation in a
+    // fresh context; this reduces renderer state carried between 27 reloads.
+    // No failed navigation, layout assertion or viewport may be skipped.
+    if(browserName==='webkit')await fixturePage.close();
+    else await configurePage(page);
     for(const [label,width,height] of viewports){
+      if(browserName==='webkit'){
+        if(isolatedContext)await isolatedContext.close();
+        isolatedContext=await browser.newContext({serviceWorkers:'block',viewport:{width,height}});
+        page=await isolatedContext.newPage();
+        await configurePage(page);
+      }
       await page.setViewportSize({width,height});
       try{
         const navigation=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:10000});
@@ -246,6 +262,7 @@ for(const route of selected){
     await page.setViewportSize({width:320,height:568});
     await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
     }finally{
+      if(isolatedContext)await isolatedContext.close();
       if(evidenceDir){
         fs.mkdirSync(evidenceDir,{recursive:true});
         const name=browserName+'-'+crypto.createHash('sha256').update(route).digest('hex').slice(0,24)+'.json';
