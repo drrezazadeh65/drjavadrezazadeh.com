@@ -1,0 +1,73 @@
+name: JREI Industrial Enterprise acceptance (No Deployment)
+on:
+  push:
+    branches: [migration/bertina-linux6]
+    paths:
+      - '**/jrei/industrial-enterprise/**'
+      - 'assets/images/jrei-industrial/**'
+      - 'assets/css/jrei-industrial-enterprise-v1.css'
+      - 'scripts/public-retired-commerce-audit.mjs'
+      - 'scripts/build-public-site.mjs'
+      - 'tests/jrei-industrial-*'
+      - '.github/workflows/jrei-industrial-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retired commerce policy with positive and negative fixtures
+        run: node --test tests/jrei-industrial-retired-commerce.test.mjs
+      - name: Build and verify sanitized artifact
+        run: |
+          node scripts/build-public-site.mjs
+          node scripts/public-retired-commerce-audit.mjs
+          JR_PUBLIC_ARTIFACT=.public-site node scripts/accessibility-source-audit.mjs
+          JR_PUBLIC_ARTIFACT=.public-site node scripts/metadata-uniqueness-audit.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save @playwright/test@1.56.0
+          npx playwright install --with-deps chromium
+      - name: Serve public artifact locally
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory .public-site >/tmp/industrial-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/fa/jrei/industrial-enterprise/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Verify all 87 routes, four viewport widths, image decoding and actual click targets
+        run: npx playwright test tests/jrei-industrial-browser.spec.js --workers=4 --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: industrial-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-public-site.mjs
+      - name: Install pinned Lighthouse CI
+        run: npm install -g @lhci/cli@0.15.1
+      - name: Measure all three language homepages under mobile lab conditions
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          lhci collect --staticDistDir=.public-site --url=http://localhost/fa/jrei/industrial-enterprise/ --url=http://localhost/en/jrei/industrial-enterprise/ --url=http://localhost/ar/jrei/industrial-enterprise/ --numberOfRuns=1 --settings.chromeFlags="--headless --no-sandbox --disable-dev-shm-usage"
+          node --input-type=module -e 'import fs from "node:fs";const m=JSON.parse(fs.readFileSync(".lighthouseci/manifest.json","utf8"));for(const row of m){const r=JSON.parse(fs.readFileSync(row.jsonPath,"utf8"));console.log(row.url,JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score*100]))));}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: industrial-lighthouse-evidence
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
