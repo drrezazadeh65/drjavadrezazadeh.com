@@ -47,3 +47,18 @@ for(const l of langs){
   }
  });
 }
+
+for(const l of langs)for(const [width,height] of [[390,844],[1440,900],[1749,864]])test('industrial hero first-view '+l+' '+width,async({page},testInfo)=>{
+ await page.setViewportSize({width,height});
+ await page.goto(base+home(l),{waitUntil:'domcontentloaded'});
+ const hero=page.locator('.industrial-hero'), image=hero.locator('.industrial-art img'), title=hero.locator('h1');
+ await expect(hero).toHaveCount(1);await expect(image).toBeVisible();await image.evaluate(x=>x.decode());
+ await page.evaluate(()=>document.fonts.ready);
+ const bounds=await hero.evaluate(el=>{const box=x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}};return {hero:box(el),image:box(el.querySelector('.industrial-art img')),copy:box(el.querySelector('.industrial-hero-copy')),title:box(el.querySelector('h1')),viewport:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+2}});
+ expect(bounds.overflow).toBe(false);
+ expect(bounds.image.y).toBeLessThan(height-100);
+ expect(bounds.title.y).toBeLessThan(height/2);
+ if(width>=1000){expect(bounds.image.width).toBeGreaterThan(width*.42);expect(bounds.image.bottom).toBeLessThan(height);expect(bounds.title.width).toBeLessThan(width*.46);expect(bounds.image.x>=bounds.copy.right-1||bounds.copy.x>=bounds.image.right-1).toBe(true);}
+ await page.screenshot({path:testInfo.outputPath('industrial-hero-'+l+'-'+width+'.png'),animations:'disabled'});
+ await expect(hero.locator('.art-hotspot')).toHaveCount(12);
+});
