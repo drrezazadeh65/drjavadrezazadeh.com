@@ -14,15 +14,16 @@ const calc={
 };
 if(typeof module==='object'&&module.exports){module.exports=calc;return;}
 const format=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:4});
-for(const form of document.querySelectorAll('form[data-jrei-calc]')){
+for(const form of document.querySelectorAll('[data-jrei-calc]')){
  const out=form.querySelector('output');
  if(!out||!Object.hasOwn(calc,form.dataset.jreiCalc))continue;
- form.querySelector('button[type="submit"]').disabled=false;
+ const button=form.querySelector('button[type="button"]');
+ if(!button)continue;
+ button.disabled=false;
  form.addEventListener('input',()=>{out.textContent='برای محاسبه، دکمه را بزنید.';});
- form.addEventListener('submit',event=>{
-  event.preventDefault();
+ button.addEventListener('click',()=>{
   try{
-   const values=Array.from(form.querySelectorAll('[data-value]'),el=>{if(el.value.trim()==='')throw new RangeError('empty');return Number(el.value);});
+   const values=Array.from(form.querySelectorAll('[data-value]'),el=>{if(el.value.trim()===''|| (el.validity&&!el.validity.valid))throw new RangeError('invalid');return Number(el.value);});
    const result=calc[form.dataset.jreiCalc](values).map(checked);
    const labels=JSON.parse(form.dataset.labels);
    out.textContent=result.map((v,i)=>labels[i]+': '+format.format(v)).join(' | ');
