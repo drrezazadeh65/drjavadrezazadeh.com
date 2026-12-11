@@ -1062,7 +1062,11 @@ console.log('Release owner styles:',JSON.stringify(ownerStyles));
 console.log('Release core styles:',JSON.stringify(sharedStyleAliases));
 console.log('Independent JREI product identity gate:',JSON.stringify(verifyIndependentProducts(root,out)));
 // Retain the actual final-artifact audit outside the public package, after all guards pass.
+// Keep the actual audit outside the publishable tree; CI consumes this evidence.
 const releaseAudit=auditPublicRelease(out,finalHtml);
+const auditDir=path.join(root,'test-results');
+fs.mkdirSync(auditDir,{recursive:true});
+fs.writeFileSync(path.join(auditDir,'jr-public-release-audit.json'),JSON.stringify(releaseAudit,null,2)+'\n','utf8');
 const auditDir=path.join(root,'test-results');
 fs.mkdirSync(auditDir,{recursive:true});
 fs.writeFileSync(path.join(auditDir,'jr-public-release-audit.json'),JSON.stringify(releaseAudit,null,2)+'\n');
