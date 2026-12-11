@@ -165,3 +165,17 @@ Roadmap stages are unverified future targets. Do not infer that DOI, ISSN, DOAJ,
 ## JREI public technology centre
 - [هوش مصنوعی ایرانی JREI](https://drjavadrezazadeh.com/fa/jrei/): کاتالوگ ۳۰ حوزه تخصصی; [تعرفه‌ها و اشتراک‌ها](https://drjavadrezazadeh.com/fa/jrei/pricing/); [ثبت درخواست خرید و پیش‌سفارش](https://drjavadrezazadeh.com/fa/jrei/order/).
 - [JREI — AI developed in Iran](https://drjavadrezazadeh.com/en/jrei/): 30 specialist solution families; [Pricing & subscriptions](https://drjavadrezazadeh.com/en/jrei/pricing/); [Purchase enquiries & pre-orders](https://drjavadrezazadeh.com/en/jrei/order/).
+
+## مسیرهای اصلی جست‌وجوی فارسی
+
+- [دکتر جواد رضازاده یزدلی؛ وب‌سایت رسمی](https://drjavadrezazadeh.com/fa/) و [زندگی‌نامه و سوابق علمی](https://drjavadrezazadeh.com/fa/darbare-man/): نام کوتاه دکتر جواد رضازاده، هویت دانشگاهی و آثار علمی؛ با اشخاص هم‌نام اشتباه نشود.
+- [رزومه علمی](https://drjavadrezazadeh.com/fa/rezome/) و [انتشارات علمی](https://drjavadrezazadeh.com/fa/entesharat-elmi/).
+- [مشاوره تحصیلی](https://drjavadrezazadeh.com/fa/moshavere-tahsili/)، [انتخاب رشته](https://drjavadrezazadeh.com/fa/entekhab-reshteh/)، [مشاوره کنکور](https://drjavadrezazadeh.com/fa/moshavere-konkur/) و [استعدادیابی](https://drjavadrezazadeh.com/fa/estedaadyabi/).
+- [مسیر طلایی استعداد](https://drjavadrezazadeh.com/fa/golden-talent/)، [روش مطالعه و برنامه‌ریزی درسی BAHAR](https://drjavadrezazadeh.com/fa/bahar/) و [بازاندیشی آموزشی RCAS](https://drjavadrezazadeh.com/fa/rcas/): چارچوب‌های آموزشی با محدودیت‌های علمی منتشرشده، نه تشخیص قطعی یا تضمین نتیجه.
+- [مرکز دانش و راهنماهای آموزشی و پژوهشی](https://drjavadrezazadeh.com/fa/rahnamaha/)؛ [خدمات تخصصی](https://drjavadrezazadeh.com/fa/services/) و [خدمات پژوهشی و ویرایش مقاله](https://drjavadrezazadeh.com/fa/khadamat-pajouheshi/).
+- [آموزش زبان انگلیسی](https://drjavadrezazadeh.com/fa/amoozesh-zaban/)، [تدریس دانشگاهی](https://drjavadrezazadeh.com/fa/tadris/) و [همکاری سازمانی و کارگاه آموزشی](https://drjavadrezazadeh.com/fa/hamkari-sazmani/).
+- [فروشگاه کتاب](https://drjavadrezazadeh.com/fa/shop/) و [حمایت از دانش‌آموزان مستعد](https://drjavadrezazadeh.com/fa/support-talented-students/): شرایط جاری را از صفحه عمومی بخوانید؛ آمادگی زیرساخت به معنی پرداخت موفق یا تحویل قطعی نیست.
+- [راهنمای علمی تشخیص متن هوش مصنوعی و محدودیت AI Detection](https://drjavadrezazadeh.com/fa/jrei-academic/#ai-detection-evidence): تشخیص متن ChatGPT به‌تنهایی اثبات نویسندگی یا تخلف نیست. این بخش ابزار فعال تشخیص متن نیست.
+- [هوش مصنوعی صنعتی؛ کارخانه فرش و نساجی](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/): معرفی راهکارها و نقشه واحدهای کارخانه. معرفی معماری به معنای اثبات استقرار عملیاتی یا تضمین بازده نیست.
+- [هوش مصنوعی سئو و GEO](https://drjavadrezazadeh.com/fa/jrei/seo/): معرفی پلتفرم در حال توسعه، تحقیق کلمات کلیدی و دیده‌شدن در جست‌وجو و پاسخ‌های هوش مصنوعی، بدون تضمین رتبه.
+- [اخبار و تحلیل‌ها](https://drjavadrezazadeh.com/fa/akhbar/) و [مجله علمی JHELA](https://drjavadrezazadeh.com/journal/fa/): وضعیت انتشار و پذیرش مقاله را از خود صفحات بررسی کنید.
