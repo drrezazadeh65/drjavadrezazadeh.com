@@ -36,13 +36,21 @@ on:
       - 'tests/**'
       - 'sitemap*.xml'
       - 'sw.js'
+  pull_request:
+    branches: [migration/bertina-linux6]
+    paths:
+      - 'scripts/build-public-site.mjs'
+      - 'scripts/jr-business-contact-v1.mjs'
+      - 'tests/v52-author-resume-portrait.test.mjs'
+      - 'tests/jr-business-contact-v1.test.mjs'
+      - '.github/workflows/v5-release-candidate.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: drjavad-v5-rc
+  group: drjavad-v5-rc-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
