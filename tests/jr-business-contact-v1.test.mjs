@@ -40,7 +40,10 @@ test('public audit retains the exact official seal exception and rejects other u
   fs.writeFileSync(page,source);
   const r=auditPublicRelease(root,[page]);
   assert.equal(r.issueCounts.official_seal_dimensions_review,1);
-  assert.equal(r.issueCounts.image_dimensions_review,2);
+  // issueCounts counts affected page records; detail counts affected images.
+  assert.equal(r.issueCounts.image_dimensions_review,1);
+  assert.equal(r.issues.find(x=>x.kind==='image_dimensions_review'&&x.page==='/')?.detail,2);
+  assert.equal(r.issues.find(x=>x.kind==='official_seal_dimensions_review'&&x.page==='/')?.detail,1);
   assert.equal(r.htmlRoutes,1);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
