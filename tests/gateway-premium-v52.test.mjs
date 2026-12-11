@@ -71,7 +71,14 @@ test('mobile, keyboard, visual contrast fallback and reduced-motion have deliber
  const brandIcon=html.match(/<img\s+src="\.\/favicon\.svg"[^>]*>/)?.[0]||'';
  assert.ok(brandIcon,'Owner-approved Persian brand icon missing');
  assert.match(brandIcon,/width="42" height="42"/);
- assert.match(brandIcon,/fetchpriority="high"/);
+ // A decorative 42px icon remains eager without competing with the LCP portrait.
+ assert.match(brandIcon,/loading="eager"/);
+ assert.match(brandIcon,/fetchpriority="auto"/);
+ const portrait=html.match(/<img\b[^>]*class="hero-portrait"[^>]*>/)?.[0]||'';
+ assert.ok(portrait,'Primary portrait missing');
+ assert.match(portrait,/fetchpriority="high"/);
+ assert.match(portrait,/loading="eager"/);
+ assert.equal((html.match(/<img\b[^>]*fetchpriority="high"[^>]*>/g)||[]).length,1,'Only the primary portrait may receive high image priority');
  assert.match(brandIcon,/alt=""/);
 
  assert.match(css,/@media \(max-width:760px\)/);
