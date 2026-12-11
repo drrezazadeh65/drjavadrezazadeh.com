@@ -32,7 +32,17 @@ test('real portrait, first-place CV distinction and biography precede long edito
   const resume=html.indexOf('jr-author-resume-section',hero);
   const next=html.indexOf(locale==='fa'?'<section class="jp-band"':'<section class="jp-en-section">',resume+20);
   assert.ok(hero>=0&&intro>hero&&resume>intro&&next>resume,locale+' author CV appears after hero and before collection');
-  assert.match(html,/loading="eager" fetchpriority="high"/);
+  // Eager author thumbnail remains visible, but the main editorial image owns high priority.
+  const imgs=html.match(/<img\b[^>]*>/g)||[];
+  const thumbnail=imgs.find(t=>t.includes('mehrab-mirkarimi-portrait-v52.webp')&&t.includes('width="104"'));
+  const illustration=imgs.find(t=>t.includes('bookstore-talent-cinematic-approved-original-20261011.png'));
+  assert.ok(thumbnail,locale+' author thumbnail present');
+  assert.match(thumbnail,/loading="eager"/);
+  assert.match(thumbnail,/fetchpriority="auto"/);
+  assert.ok(illustration,locale+' main editorial image present');
+  assert.match(illustration,/fetchpriority="high"/);
+  assert.doesNotMatch(illustration,/loading="lazy"/);
+  assert.equal(imgs.filter(t=>/fetchpriority="high"/.test(t)).length,1,locale+' only one high priority image');
   assert.match(html,/src="\/assets\/images\/mehrab-mirkarimi-portrait-v52\.webp"/);
   assert.match(html,/jr-author-spotlight-rank/);
  }
