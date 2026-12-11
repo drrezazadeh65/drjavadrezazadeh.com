@@ -3,7 +3,6 @@
 'use strict';
 const positive=n=>Number.isFinite(n)&&n>0;
 const nonnegative=n=>Number.isFinite(n)&&n>=0;
-const pct=n=>nonnegative(n)&&n<=100;
 const checked=n=>{if(!Number.isFinite(n))throw new RangeError('invalid');return n;};
 const calc={
  oee:([planned,run,ideal,total,good])=>{if(![planned,run,ideal,total].every(positive)||!nonnegative(good)||run>planned||good>total||ideal*total>run)throw new RangeError('invalid');return [100*run/planned,100*ideal*total/run,100*good/total,100*ideal*good/planned];},
@@ -17,6 +16,8 @@ if(typeof module==='object'&&module.exports){module.exports=calc;return;}
 const format=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:4});
 for(const form of document.querySelectorAll('form[data-jrei-calc]')){
  const out=form.querySelector('output');
+ if(!out||!Object.hasOwn(calc,form.dataset.jreiCalc))continue;
+ form.querySelector('button[type="submit"]').disabled=false;
  form.addEventListener('input',()=>{out.textContent='برای محاسبه، دکمه را بزنید.';});
  form.addEventListener('submit',event=>{
   event.preventDefault();
