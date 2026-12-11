@@ -36,3 +36,19 @@ test('gateway bundle rejects altered cascade and unsupported imports',()=>{
   assert.throws(()=>bundleGatewayStyles(root));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('interleaved production metadata is preserved; intervening CSS fails closed',()=>{
+ const root=fixture();
+ try{
+  const file=path.join(root,'index.html'),before=fs.readFileSync(file,'utf8');
+  const anchor='<link rel="stylesheet" href="./assets/css/gateway-jrei-products.css?v=1">';
+  const metadata='<meta name="theme-color" content="#070707"><link rel="icon" href="./favicon.svg"><title>Gateway</title><script type="application/ld+json">{"@type":"WebPage"}</script><link rel="describedby" href="/llms.txt">';
+  fs.writeFileSync(file,before.replace(anchor,metadata+anchor));
+  bundleGatewayStyles(root);
+  assert.ok(fs.readFileSync(file,'utf8').includes(metadata));
+  fs.writeFileSync(file,before.replace(anchor,'<link rel="stylesheet" href="/assets/css/unrelated.css">'+anchor));
+  assert.throws(()=>bundleGatewayStyles(root));
+  fs.writeFileSync(file,before.replace(anchor,'<style>a{color:green}</style>'+anchor));
+  assert.throws(()=>bundleGatewayStyles(root));
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
