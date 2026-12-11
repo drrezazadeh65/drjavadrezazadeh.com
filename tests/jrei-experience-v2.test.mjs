@@ -76,6 +76,34 @@ test('localized catalogue snippets preserve authored scope, canonical, body, and
   assert.ok(meta.length>=110 && meta.length<=180);
  }
 });
+test('catalogue snippets enrich only evidenced short scope and preserve authored metadata',()=>{
+ const scope={
+  fa:'هماهنگی موتورهای تخصصی با مدل زبانی، حافظه و ابزارها',
+  en:'Coordinate specialist engines, language models, memory and tools',
+  ar:'تنسيق المحركات والنماذج اللغوية والذاكرة والأدوات وتصميم سير العمل وعقود المدخلات والمخرجات.'
+ };
+ const proof={fa:'درخواست پیش‌فاکتور',en:'Request a quotation',ar:'طلب عرض سعر'};
+ const qualification={fa:'تعرفه‌های عرضه پیشنهادی',en:'Proposed launch rates',ar:'أسعار إطلاق مقترحة'};
+ for(const locale of ['fa','en','ar']){
+  const route='/'+locale+'/jrei/catalog/architecture/';
+  const src=fs.readFileSync(route.slice(1)+'index.html','utf8');
+  const tag=src.match(/<meta name="description" content="([^"]*)">/)[0];
+  const fixture=src.replace(tag,'<meta name="description" content="'+scope[locale]+'">');
+  const enriched=improveCatalogueSnippet(route,fixture);
+  assert.notEqual(enriched,fixture,locale+' evidenced short scope enriched');
+  const meta=enriched.match(/<meta name="description" content="([^"]*)">/)[1];
+  assert.ok(meta.length>=110 && meta.length<=180);
+  assert.ok(meta.startsWith(scope[locale].replace(/[.!؟。]+$/u,'')));
+  assert.equal(enriched.slice(enriched.indexOf('</head>')),fixture.slice(fixture.indexOf('</head>')));
+  assert.equal(improveCatalogueSnippet(route,enriched),enriched);
+  for(const missing of [proof[locale],qualification[locale]]){
+   const without=fixture.replaceAll(missing,'');
+   assert.equal(improveCatalogueSnippet(route,without),without);
+  }
+  const authored=src.replace(tag,'<meta name="description" content="Independent author summary XYZ">');
+  assert.equal(improveCatalogueSnippet(route,authored),authored);
+ }
+});
 test('reviewed snippet transformations retain frozen news, main content and canonical',()=>{
  for(const route of ['/ar/books/','/en/shop/purchase-guide/','/fa/shop/customer-policy/','/journal/aims-scope/','/en/services/golden_talent_premium/']){
   const src=fs.readFileSync(route.slice(1)+'index.html','utf8'),out=improveReviewedSnippet(route,src);
