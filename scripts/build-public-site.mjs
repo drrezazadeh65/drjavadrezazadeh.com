@@ -18,6 +18,7 @@ import {applyBusinessContact,auditPublicRelease} from './jr-business-contact-v1.
 import {applyJreiExperience} from './jrei-experience-v2.mjs';
 import {applyPremiumCards} from './jrei-premium-cards-v1.mjs';
 import {bundleFaHomeStyles,bundleEnHomeStyles} from './release-bundle-fa-home-styles.mjs';
+import {bundleGatewayStyles} from './release-bundle-gateway-styles.mjs';
 import {verifyIndependentProducts} from './jrei-independent-product-guard.mjs';
 
 checkStylesheetBundles();
@@ -1056,6 +1057,7 @@ const ownerStyles=bundleOwnerStyles(out);
 const homeStyleReport=bundleFaHomeStyles(out);
 console.log('Persian home styles:',JSON.stringify(homeStyleReport));
 console.log('English home styles:',JSON.stringify(bundleEnHomeStyles(out)));
+console.log('Gateway styles:',JSON.stringify(bundleGatewayStyles(out)));
 const sharedStyleAliases=fingerprintCoreStyles(out);
 console.log('Release owner styles:',JSON.stringify(ownerStyles));
 console.log('Release core styles:',JSON.stringify(sharedStyleAliases));

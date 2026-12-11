@@ -1,0 +1,45 @@
+name: Industrial Calculator QA (No Deployment)
+on:
+  pull_request:
+    paths:
+      - 'assets/js/jrei-industrial-calculators-v1.js'
+      - 'tests/jrei-industrial-calculators.test.cjs'
+      - 'tests/jrei-industrial-calculators.browser.spec.js'
+      - 'tests/gateway-style-bundle.test.mjs'
+      - 'scripts/release-bundle-gateway-styles.mjs'
+      - 'scripts/build-public-site.mjs'
+      - 'fa/jrei/industrial-enterprise/**'
+      - '.github/workflows/industrial-calculators-qa.yml'
+permissions:
+  contents: read
+jobs:
+  numeric-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/jrei-industrial-calculators.test.cjs tests/gateway-style-bundle.test.mjs
+  browser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @playwright/test@1.56.0
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/build-public-site.mjs
+      - name: Serve sanitized artifact
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory .public-site >/tmp/calculator-http.log 2>&1 &
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/calculator-http.log
+          exit 1
+      - run: npx playwright test tests/jrei-industrial-calculators.browser.spec.js --reporter=line

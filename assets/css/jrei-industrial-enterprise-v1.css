@@ -79,3 +79,11 @@ html[dir=rtl] .industrial-home .industrial-hero h1{letter-spacing:0;max-width:no
 }
 @media(max-width:350px){.industrial-home .industrial-masthead .brand{font-size:1rem}.industrial-home .industrial-masthead .brand small{font-size:.42rem}.industrial-home .industrial-header-tools .language{gap:.28rem}.industrial-home .industrial-hero{padding:.65rem}.industrial-home .industrial-hero h1{font-size:1.48rem}}
 @media(prefers-reduced-motion:reduce){.industrial-home .industrial-hero .art-hotspot{transition:none}}
+
+/* Calculator controls only; preserve the existing industrial layout. */
+[data-jrei-calc] label{display:grid;gap:.35rem;align-content:start;min-width:0}
+[data-jrei-calc] input,[data-jrei-calc] select{width:100%;min-width:0;min-height:44px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);font:inherit;direction:ltr}
+[data-jrei-calc] button{border:1px solid var(--gold);font:inherit;cursor:pointer}
+[data-jrei-calc] button:disabled{opacity:.65;cursor:not-allowed}
+[data-jrei-calc] :is(input,select,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+[data-jrei-calc] output{display:block;padding:.65rem;background:var(--bg);border-radius:.5rem;overflow-wrap:anywhere}

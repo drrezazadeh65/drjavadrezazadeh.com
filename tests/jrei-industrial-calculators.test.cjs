@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const calc=require('../assets/js/jrei-industrial-calculators-v1.js');
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} differs from ${b}`);
+test('OEE example and bounds',()=>{const a=calc.oee([480,400,1,360,342]);near(a[0],100*400/480);near(a[1],90);near(a[2],95);near(a[3],71.25);assert.throws(()=>calc.oee([480,500,1,360,342]));assert.throws(()=>calc.oee([480,400,1,360,361]));assert.throws(()=>calc.oee([480,400,2,360,342]));});
+test('waste percentage',()=>{assert.deepEqual(calc.waste([1000,20]),[2]);assert.deepEqual(calc.waste([100,0]),[0]);assert.throws(()=>calc.waste([0,0]));assert.throws(()=>calc.waste([100,101]));});
+test('yarn count conversions round trip',()=>{const expected=calc.yarn([20,0]);near(expected[1],200);near(expected[2],180);near(expected[3],50);near(expected[4],29.52705);for(let unit=0;unit<5;unit++)near(calc.yarn([expected[unit],unit])[0],20);assert.throws(()=>calc.yarn([0,0]));assert.throws(()=>calc.yarn([20,5]));});
+test('twist turns per metre and inch',()=>{const a=calc.twist([80,10]);near(a[0],800);near(a[1],20.32);assert.throws(()=>calc.twist([80,0]));});
+test('theoretical carpet grid, not weave-ready',()=>{assert.deepEqual(calc.grid([200,300,700,1000]),[6,1400,3000,4200000]);assert.throws(()=>calc.grid([0,300,700,1000]));});
+test('energy intensity',()=>{assert.deepEqual(calc.energy([1500,500]),[3]);assert.throws(()=>calc.energy([1500,0]));assert.throws(()=>calc.energy([-1,500]));});
