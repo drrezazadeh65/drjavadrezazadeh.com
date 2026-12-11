@@ -5,6 +5,9 @@ on:
       - 'assets/js/jrei-industrial-calculators-v1.js'
       - 'tests/jrei-industrial-calculators.test.cjs'
       - 'tests/jrei-industrial-calculators.browser.spec.js'
+      - 'tests/gateway-style-bundle.test.mjs'
+      - 'scripts/release-bundle-gateway-styles.mjs'
+      - 'scripts/build-public-site.mjs'
       - 'fa/jrei/industrial-enterprise/**'
       - '.github/workflows/industrial-calculators-qa.yml'
 permissions:
@@ -18,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/jrei-industrial-calculators.test.cjs
+      - run: node --test tests/jrei-industrial-calculators.test.cjs tests/gateway-style-bundle.test.mjs
   browser-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
