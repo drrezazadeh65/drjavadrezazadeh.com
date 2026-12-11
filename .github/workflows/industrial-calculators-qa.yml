@@ -1,0 +1,20 @@
+name: Industrial Calculator QA (No Deployment)
+on:
+  pull_request:
+    paths:
+      - 'assets/js/jrei-industrial-calculators-v1.js'
+      - 'tests/jrei-industrial-calculators.test.cjs'
+      - 'fa/jrei/industrial-enterprise/**'
+      - '.github/workflows/industrial-calculators-qa.yml'
+permissions:
+  contents: read
+jobs:
+  numeric-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/jrei-industrial-calculators.test.cjs
