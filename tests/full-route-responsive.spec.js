@@ -61,6 +61,40 @@ const selected=scope==='sample'?routes.filter(r=>sample.has(r)):routes;
 const evidenceDir=process.env.JR_RESPONSIVE_EVIDENCE_DIR;
 const crypto=require('node:crypto');
 
+// Poll from the test runner, not requestAnimationFrame inside the page.
+// Preserve the original five-second deadline, same-document contract and
+// overflow limits. Require three consecutive valid observations; a document
+// replacement or URL change is terminal even if subsequent layout is valid.
+async function certifyDynamicReflow(page,{width,height,token,url,timeout=5000}){
+  let last=null,consecutive=0,identityLost=false,samples=0;
+  const started=Date.now();
+  try{
+    await expect.poll(async()=>{
+      last=await page.evaluate(expectedToken=>({
+        tokenMatches:window.__jrResponsiveDocumentToken===expectedToken,
+        url:location.href,ready:document.readyState,
+        viewport:innerWidth,viewportHeight:innerHeight,
+        htmlWidth:document.documentElement.scrollWidth,
+        bodyWidth:document.body?.scrollWidth??null,
+        revision:getComputedStyle(document.documentElement).getPropertyValue('--jr-adaptive-layout-revision').trim()
+      }),token);
+      samples++;
+      if(!last.tokenMatches||last.url!==url||page.url()!==url)identityLost=true;
+      const valid=!identityLost&&last.ready!=='loading'&&
+        last.viewport===width&&last.viewportHeight===height&&
+        Number.isFinite(last.htmlWidth)&&Number.isFinite(last.bodyWidth)&&
+        last.htmlWidth<=width+1&&last.bodyWidth<=width+1&&last.revision==='6';
+      consecutive=valid?consecutive+1:0;
+      return consecutive>=3;
+    },{timeout,intervals:[100],message:'Dynamic reflow must stabilize without replacing the document'}).toBe(true);
+  }catch(error){
+    throw new Error('Dynamic reflow verification failed: '+JSON.stringify({
+      expected:{width,height,url,revision:'6'},last,identityLost,samples,consecutive,elapsedMs:Date.now()-started
+    })+'\n'+String(error.message||error));
+  }
+  return {...last,samples,elapsedMs:Date.now()-started};
+}
+
 test.describe.configure({mode:'parallel'});
 test.use({serviceWorkers:'block'});
 
@@ -303,31 +337,37 @@ for(const route of selected){
     await page.evaluate(token=>{window.__jrResponsiveDocumentToken=token},documentToken);
     for(const [width,height] of [[390,844],[1920,720],[320,568]]){
       await page.setViewportSize({width,height});
+      let certified;
       try{
-        await page.waitForFunction(({width,token})=>
-          window.__jrResponsiveDocumentToken===token&&innerWidth===width&&
-          document.documentElement.scrollWidth<=innerWidth+1&&
-          document.body.scrollWidth<=innerWidth+1,
-          {width,token:documentToken},{timeout:5000});
+        certified=await certifyDynamicReflow(page,{width,height,token:documentToken,url:reflowURL});
       }catch(error){
-        const diagnostic=await page.evaluate(()=>{
+        const diagnostic=await page.evaluate(token=>{
           const viewport=innerWidth;
-          return {url:location.href,ready:document.readyState,viewport,htmlWidth:document.documentElement.scrollWidth,
+          return {url:location.href,tokenMatches:window.__jrResponsiveDocumentToken===token,ready:document.readyState,viewport,viewportHeight:innerHeight,htmlWidth:document.documentElement.scrollWidth,
             bodyWidth:document.body?.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>{
               const r=e.getBoundingClientRect(),s=getComputedStyle(e);
               return {tag:e.tagName,id:e.id||null,cls:typeof e.className==='string'?e.className.slice(0,120):null,
                 left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
                 position:s.position,overflowX:s.overflowX};
             }).filter(e=>e.width>0&&(e.left< -1||e.right>viewport+1)).slice(0,30)};
-        }).catch(e=>({diagnosticError:String(e)}));
-        console.error('[RESPONSIVE_REFLOW_FAILURE]',JSON.stringify({route,width,height,diagnostic}));
+        },documentToken).catch(e=>({diagnosticError:String(e)}));
+        console.error('[RESPONSIVE_REFLOW_FAILURE]',JSON.stringify({route,width,height,diagnostic,error:String(error.message||error)}));
         throw error;
       }
       expect(page.url(),route+' reflow retains same document URL').toBe(reflowURL);
-      const measured=await page.evaluate(()=>({htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth}));
+      const measured=await page.evaluate(token=>({
+        htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
+        tokenMatches:window.__jrResponsiveDocumentToken===token,viewport:innerWidth,viewportHeight:innerHeight,
+        url:location.href,revision:getComputedStyle(document.documentElement).getPropertyValue('--jr-adaptive-layout-revision').trim()
+      }),documentToken);
+      expect(measured.tokenMatches,route+' reflow document identity').toBe(true);
+      expect(measured.url,route+' reflow document URL').toBe(reflowURL);
+      expect(measured.viewport,route+' reflow viewport width').toBe(width);
+      expect(measured.viewportHeight,route+' reflow viewport height').toBe(height);
+      expect(measured.revision,route+' reflow active adaptive stylesheet').toBe('6');
       expect(measured.htmlWidth,route+' reflow HTML width').toBeLessThanOrEqual(width+1);
       expect(measured.bodyWidth,route+' reflow body width').toBeLessThanOrEqual(width+1);
-      reflows.push({width,height,...measured,passed:true});
+      reflows.push({width,height,...measured,samples:certified.samples,elapsedMs:certified.elapsedMs,passed:true});
     }
     expect(pageErrors,route+' client page errors after reflow').toEqual([]);
     }finally{
@@ -344,4 +384,20 @@ for(const route of selected){
 test('full-route inventory is substantial',async()=>{
   expect(routes.length).toBeGreaterThanOrEqual(200);
   console.log('Certified route inventory:',selected.length,'HTML routes ×',viewports.length,'viewports; scope',scope);
+});
+
+test('dynamic reflow guard rejects persistent overflow and same-URL document replacement',async({page})=>{
+  const fixture='data:text/html,'+encodeURIComponent('<!doctype html><style>:root{--jr-adaptive-layout-revision:6}body{margin:0}#content{width:100%;height:10px}</style><div id="content"></div>');
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(fixture);
+  const url=page.url(),token=crypto.randomUUID();
+  await page.evaluate(value=>{window.__jrResponsiveDocumentToken=value},token);
+  const valid=await certifyDynamicReflow(page,{width:390,height:844,token,url});
+  expect(valid.samples).toBeGreaterThanOrEqual(3);
+  await page.locator('#content').evaluate(el=>{el.style.width='900px'});
+  await expect(certifyDynamicReflow(page,{width:390,height:844,token,url,timeout:800})).rejects.toThrow('Dynamic reflow verification failed');
+  await page.locator('#content').evaluate(el=>{el.style.width='100%'});
+  await certifyDynamicReflow(page,{width:390,height:844,token,url});
+  await page.reload();
+  await expect(certifyDynamicReflow(page,{width:390,height:844,token,url,timeout:800})).rejects.toThrow('"identityLost":true');
 });
