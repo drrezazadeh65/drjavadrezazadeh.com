@@ -32,7 +32,30 @@ test('all bilingual journal routes participate in one versioned luxury design, i
   assert.match(image,/\bwidth="\d+"/);
   assert.match(image,/\bheight="\d+"/);
   assert.ok(!/\bloading="lazy"/.test(image),'above-the-fold brand must not load lazily: '+p);
-  assert.ok(/fetchpriority="high"/.test(image),'missing image loading priority: '+p);
+  if(p==='journal/dashboard/index.html'){
+   // The compact masthead and hero wordmark are visible immediately, but
+   // neither should compete with the main editorial illustration for LCP.
+   assert.match(image,/\bloading="eager"/,'dashboard masthead must remain eager');
+   assert.match(image,/\bfetchpriority="auto"/,'dashboard masthead uses normal priority');
+   const imgs=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]);
+   const wordmarks=imgs.filter(t=>/\bsrc="[^"]*\/jhela\/wordmark-en-reverse\.svg"/.test(t));
+   assert.equal(wordmarks.length,1,'exact approved dashboard wordmark');
+   assert.match(wordmarks[0],/\bloading="eager"/);
+   assert.match(wordmarks[0],/\bfetchpriority="auto"/);
+   assert.match(wordmarks[0],/\bwidth="1120"/);
+   assert.match(wordmarks[0],/\bheight="300"/);
+   const high=imgs.filter(t=>/\bfetchpriority="high"/.test(t));
+   assert.equal(high.length,1,'exactly one high-priority dashboard image');
+   assert.match(high[0],/\bsrc="[^"]*\/jhela\/research\.svg"/);
+   assert.match(high[0],/\bwidth="1600"/);
+   assert.match(high[0],/\bheight="900"/);
+   assert.doesNotMatch(high[0],/\bloading="lazy"/);
+   const secondary=imgs.filter(t=>!t.includes('class="jhela-logo"')&&t!==high[0]);
+   assert.equal(secondary.length,2,'retain both below-fold editorial illustrations');
+   for(const t of secondary)assert.match(t,/\bloading="lazy"/);
+  }else{
+   assert.ok(/fetchpriority="high"/.test(image),'missing image loading priority: '+p);
+  }
  }
 });
 test('compact SVG contains EXACT same original emblem group as approved reverse wordmark',()=>{
