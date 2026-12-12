@@ -13,14 +13,20 @@ for(const r of rows){
  const m=maps[r.browser];
  if(!m||r.sourceSha!==sha||!expected.includes(r.route)||m.has(r.route)||r.scope!==(r.browser==='chromium'?'all':'sample')||!r.complete||r.expected!==labels.length||r.observations?.length!==labels.length)throw Error('Invalid or incomplete route evidence: '+r.route);
  for(let i=0;i<labels.length;i++){const v=r.observations[i];if(v.label!==labels[i]||v.passed!==true||!Number.isFinite(v.width)||v.htmlWidth>v.width+1||v.bodyWidth>v.width+1)throw Error('Invalid viewport evidence: '+r.route+' '+labels[i]);}
+ const rotations=[[390,844],[1920,720],[320,568]];
+ if(!Array.isArray(r.reflows)||r.reflows.length!==rotations.length)throw Error('Missing dynamic reflow evidence: '+r.route);
+ for(let i=0;i<rotations.length;i++){
+  const v=r.reflows[i], [width,height]=rotations[i];
+  if(v.width!==width||v.height!==height||v.passed!==true||!Number.isFinite(v.htmlWidth)||!Number.isFinite(v.bodyWidth)||v.htmlWidth>width+1||v.bodyWidth>width+1)throw Error('Invalid reflow evidence: '+r.route+' '+width);
+ }
  m.set(r.route,r);
 }
 if(maps.chromium.size!==expected.length||expected.some(r=>!maps.chromium.has(r)))throw Error('Missing Chromium route coverage');
 const sample=[...maps.firefox.keys()].sort();
 if(sample.length<40||JSON.stringify(sample)!==JSON.stringify([...maps.webkit.keys()].sort()))throw Error('Missing matched cross-browser sample coverage');
 for(const lang of ['fa','en','ar'])if(!sample.includes('/'+lang+'/jrei/industrial-enterprise/'))throw Error('Missing industrial cross-browser homepage: '+lang);
-for(const r of ['/fa/akhbar/','/en/news-insights/','/fa/customer-dashboard/','/fa/services/checkout/','/fa/jrei/seo/','/ar/jrei-academic/','/en/forge/','/fa/payments/usdt/','/journal/'])if(!sample.includes(r))throw Error('Required cross-browser route missing: '+r);
-const result={sourceSha:sha,fullChromiumRoutes:expected.length,crossBrowserRoutesPerEngine:sample.length,viewports:labels.length,totalMeasuredCases:rows.length*labels.length,scope:'local sanitized release HTML; unauthenticated private shells only; not a live device or authenticated business-flow certification'};
+for(const r of ['/educational-philosophy/','/en/educational-philosophy/','/fa/akhbar/','/en/news-insights/','/fa/customer-dashboard/','/fa/services/checkout/','/fa/jrei/seo/','/ar/jrei-academic/','/en/forge/','/fa/payments/usdt/','/journal/'])if(!sample.includes(r))throw Error('Required cross-browser route missing: '+r);
+const result={sourceSha:sha,fullChromiumRoutes:expected.length,crossBrowserRoutesPerEngine:sample.length,viewports:labels.length,totalMeasuredCases:rows.length*labels.length,dynamicReflowCases:rows.length*3,scope:'local sanitized release HTML; unauthenticated private shells only; not a live device or authenticated business-flow certification'};
 fs.writeFileSync('responsive-matrix-result.json',JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result,null,2));
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Verified full responsive coverage\n\`\`\`json\n'+JSON.stringify(result,null,2)+'\n\`\`\`\n');

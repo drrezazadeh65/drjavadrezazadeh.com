@@ -1027,7 +1027,6 @@ if(finalHtml.length!==approvedPublicHtmlRoutes)failures.push(
  'Final adaptive route inventory changed after projection: expected '+approvedPublicHtmlRoutes+', found '+finalHtml.length
 );
 console.log('Adaptive layout stylesheet revision '+adaptiveRevision+' applied to '+adaptiveCount+' of '+finalHtml.length+' final HTML routes');
-const releaseAudit=auditPublicRelease(out,finalHtml);
 const textExt=/\.(?:html|js|css|json|xml|txt|webmanifest)$/i;
 for(const file of all.filter(p=>textExt.test(p))){
   // The private API directory is denied by Apache (verified above). Those
@@ -1062,4 +1061,10 @@ const sharedStyleAliases=fingerprintCoreStyles(out);
 console.log('Release owner styles:',JSON.stringify(ownerStyles));
 console.log('Release core styles:',JSON.stringify(sharedStyleAliases));
 console.log('Independent JREI product identity gate:',JSON.stringify(verifyIndependentProducts(root,out)));
+// Retain the actual final-artifact audit outside the public package, after all guards pass.
+const releaseAudit=auditPublicRelease(out,finalHtml);
+const auditDir=path.join(root,'test-results');
+fs.mkdirSync(auditDir,{recursive:true});
+fs.writeFileSync(path.join(auditDir,'jr-public-release-audit.json'),JSON.stringify(releaseAudit,null,2)+'\n','utf8');
+console.log('Final public release audit:',JSON.stringify({htmlRoutes:releaseAudit.htmlRoutes,sitemapUnique:releaseAudit.sitemapUnique,issueCounts:releaseAudit.issueCounts}));
 console.log('Sanitized public-site artifact built:',finalFiles.length,'files;',finalHtml.length,'HTML routes; internal engineering directories excluded.');

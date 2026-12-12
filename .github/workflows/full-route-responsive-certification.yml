@@ -97,16 +97,55 @@ jobs:
           node-version: '22'
       - name: Install pinned Playwright runtime
         run: npm install --no-save @playwright/test@1.56.0
+      # Playwright requires Ubuntu's signed packages, not the preinstalled
+      # Microsoft product feed. On these disposable hosted runners that
+      # unrelated feed has intermittently returned HTTP 403, blocking apt.
+      - name: Isolate browser dependencies from unrelated Microsoft feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo python3 - <<'PY'
+          import pathlib,re
+          target='https://packages.microsoft.com/ubuntu/24.04/prod'
+          base=pathlib.Path('/etc/apt/sources.list.d')
+          for file in [pathlib.Path('/etc/apt/sources.list'),*sorted(base.glob('*.list'))]:
+              if not file.is_file():
+                  continue
+              original=file.read_text()
+              lines=original.splitlines(keepends=True)
+              revised=''.join('# CI browser isolation: '+line if re.match(r'^\s*deb(?:-src)?\s',line) and target in line.split() else line for line in lines)
+              if revised!=original:
+                  file.write_text(revised)
+                  print('Disabled exact unrelated feed in '+str(file))
+          for file in sorted(base.glob('*.sources')):
+              original=file.read_text()
+              blocks=re.split(r'(\n\s*\n)',original)
+              for i,block in enumerate(blocks):
+                  uris=re.search(r'^URIs:\s*([^\n]+)',block,re.M)
+                  if not uris or target not in uris.group(1).split():
+                      continue
+                  if uris.group(1).split()!=[target]:
+                      raise SystemExit('Mixed apt source stanza; do not disable trusted dependency sources')
+                  if re.search(r'^Enabled:',block,re.M):
+                      blocks[i]=re.sub(r'^Enabled:[^\n]*','Enabled: no',block,flags=re.M)
+                  else:
+                      blocks[i]=block.rstrip('\n')+'\nEnabled: no\n'
+              revised=''.join(blocks)
+              if revised!=original:
+                  file.write_text(revised)
+                  print('Disabled exact unrelated deb822 feed in '+str(file))
+          PY
       - name: Install selected browser
         timeout-minutes: 15
         shell: bash
         env:
           BROWSER: ${{ matrix.browser }}
         run: |
-          set -e
+          set -euo pipefail
+          mkdir -p test-results/full-route-responsive
           for attempt in 1 2; do
-            echo "$BROWSER install attempt $attempt"
-            if timeout 420s npx playwright install --with-deps "$BROWSER"; then
+            echo "$BROWSER install attempt $attempt" | tee -a test-results/full-route-responsive/browser-install.log
+            if timeout 420s npx playwright install --with-deps "$BROWSER" 2>&1 | tee -a test-results/full-route-responsive/browser-install.log; then
               exit 0
             fi
             if [ "$attempt" = "2" ]; then

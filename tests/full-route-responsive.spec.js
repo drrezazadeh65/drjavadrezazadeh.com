@@ -46,6 +46,7 @@ const sampleRequired=[
  '/fa/bahar/', '/en/bahar/', '/fa/rcas/', '/en/rcas/', '/journal/',
  '/fa/app/engine-status/', '/fa/exams/', '/en/exams/',
  '/fa/jrei/', '/en/jrei/', '/ar/jrei/',
+ '/educational-philosophy/', '/en/educational-philosophy/',
  ...['fa','en','ar'].flatMap(l=>['forge/','jrei-academic/','jrei/seo/','jrei/catalog/architecture/','jrei/pricing/','jrei/order/','jrei/industrial-enterprise/'].map(p=>'/'+l+'/'+p))
 ];
 const sample=new Set(sampleRequired);
@@ -67,6 +68,7 @@ for(const route of selected){
   test('responsive certification '+route,async({page:fixturePage,request,browser,browserName},testInfo)=>{
     test.setTimeout(330000);
     const observations=[];
+    const reflows=[];
     let page=fixturePage, isolatedContext=null;
     const pendingFetches=new Map();
     const pageErrors=[];
@@ -75,6 +77,35 @@ for(const route of selected){
     expect(http.status(),route+' HTTP status').toBeLessThan(400);
 
     const origin=new URL(base).origin;
+    // Historical aliases are real routes in the artifact. Follow their actual
+    // redirects, but wait for the exact canonical document before taking any
+    // measurements, including the final wide-to-narrow reflow.
+    const source=await http.text();
+    const refresh=source.match(/<meta\s+http-equiv="refresh"\s+content="0;url=(https:\/\/drjavadrezazadeh\.com\/[^"]*)">/i);
+    let canonicalTarget=null;
+    let localAliasSource=null;
+    if(refresh){
+      const target=new URL(refresh[1]);
+      expect(source.includes('<link rel="canonical" href="'+target.href+'">'),route+' legacy canonical').toBe(true);
+      expect(routes.includes(target.pathname),route+' local redirect target exists').toBe(true);
+      expect(target.pathname,route+' redirect must not loop').not.toBe(route);
+      canonicalTarget=origin+target.pathname+target.search+target.hash;
+      const response=await request.get(canonicalTarget,{maxRedirects:0});
+      expect(response.status(),route+' local redirect target HTTP').toBe(200);
+      // WebKit cannot fulfill an intercepted request with HTTP 302. Serve
+      // the historical HTML at its original local path instead, rebasing
+      // only its verified absolute navigation target to the local origin.
+      // The browser still executes the real meta refresh/location.replace;
+      // canonical metadata, body, CSS and the destination stay unchanged.
+      localAliasSource=source.replace(refresh[0],()=>refresh[0].replace(refresh[1],canonicalTarget));
+      localAliasSource=localAliasSource.replace(/location\.replace\(\s*(["'])([^"']+)\1\s*\)/g,(match,quote,value)=>{
+        const destination=new URL(value,'https://drjavadrezazadeh.com'+route);
+        expect(destination.href,route+' matching script and meta redirect targets').toBe(target.href);
+        return 'location.replace('+quote+canonicalTarget+quote+')';
+      });
+      expect(localAliasSource,route+' local alias contains rebased meta refresh').toContain('content="0;url='+canonicalTarget+'"');
+      expect(localAliasSource,route+' canonical metadata preserved').toContain('<link rel="canonical" href="'+target.href+'">');
+    }
     // The release artifact is static. Use one deterministic route handler so
     // root API calls, canonical redirects and local assets cannot bypass the
     // certification boundary or reach the live website.
@@ -117,7 +148,16 @@ for(const route of selected){
           headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
           body:JSON.stringify({enabled:false,provider:'DISABLED'})});
       }
+      if(localAliasSource!==null&&req.isNavigationRequest()&&req.frame()===currentPage.mainFrame()&&target.origin===origin&&target.pathname===route){
+        expect(req.method(),route+' read-only alias navigation').toBe('GET');
+        return interception.fulfill({status:200,contentType:'text/html; charset=utf-8',headers:{'cache-control':'no-store'},body:localAliasSource});
+      }
       if(req.isNavigationRequest()&&req.frame()===currentPage.mainFrame()&&isSiteHost(target)){
+        if(localAliasSource!==null){
+          // A verified alias must navigate locally, not fall back to a
+          // synthetic cross-origin response or touch production.
+          throw Error(route+' unexpected external alias navigation: '+target.href);
+        }
         if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
         return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
       }
@@ -175,6 +215,7 @@ for(const route of selected){
         }
         await page.waitForLoadState('domcontentloaded',{timeout:5000}).catch(()=>{});
       }
+      if(canonicalTarget)await expect(page,route+' canonical redirect completed').toHaveURL(canonicalTarget,{timeout:10000});
       // Wait for the inputs to layout, not unrelated remote images, analytics,
       // widgets or the global load event. Missing local CSS must fail certification.
       await page.waitForFunction(()=>document.readyState!=='loading'&&
@@ -254,19 +295,47 @@ for(const route of selected){
 
     }
     expect(pageErrors,route+' client page errors').toEqual([]);
-    // Rotate/reflow the same loaded document without refreshing.
-    await page.setViewportSize({width:390,height:844});
-    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
-    await page.setViewportSize({width:1920,height:720});
-    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
-    await page.setViewportSize({width:320,height:568});
-    await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,{},{timeout:5000});
+    // Certify the same loaded document, not a pending historical redirect.
+    // A cold viewport pass alone is not evidence that dynamic reflow works.
+    if(canonicalTarget)await expect(page).toHaveURL(canonicalTarget,{timeout:10000});
+    const reflowURL=page.url();
+    const documentToken=crypto.randomUUID();
+    await page.evaluate(token=>{window.__jrResponsiveDocumentToken=token},documentToken);
+    for(const [width,height] of [[390,844],[1920,720],[320,568]]){
+      await page.setViewportSize({width,height});
+      try{
+        await page.waitForFunction(({width,token})=>
+          window.__jrResponsiveDocumentToken===token&&innerWidth===width&&
+          document.documentElement.scrollWidth<=innerWidth+1&&
+          document.body.scrollWidth<=innerWidth+1,
+          {width,token:documentToken},{timeout:5000});
+      }catch(error){
+        const diagnostic=await page.evaluate(()=>{
+          const viewport=innerWidth;
+          return {url:location.href,ready:document.readyState,viewport,htmlWidth:document.documentElement.scrollWidth,
+            bodyWidth:document.body?.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>{
+              const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+              return {tag:e.tagName,id:e.id||null,cls:typeof e.className==='string'?e.className.slice(0,120):null,
+                left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
+                position:s.position,overflowX:s.overflowX};
+            }).filter(e=>e.width>0&&(e.left< -1||e.right>viewport+1)).slice(0,30)};
+        }).catch(e=>({diagnosticError:String(e)}));
+        console.error('[RESPONSIVE_REFLOW_FAILURE]',JSON.stringify({route,width,height,diagnostic}));
+        throw error;
+      }
+      expect(page.url(),route+' reflow retains same document URL').toBe(reflowURL);
+      const measured=await page.evaluate(()=>({htmlWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth}));
+      expect(measured.htmlWidth,route+' reflow HTML width').toBeLessThanOrEqual(width+1);
+      expect(measured.bodyWidth,route+' reflow body width').toBeLessThanOrEqual(width+1);
+      reflows.push({width,height,...measured,passed:true});
+    }
+    expect(pageErrors,route+' client page errors after reflow').toEqual([]);
     }finally{
       if(isolatedContext)await isolatedContext.close();
       if(evidenceDir){
         fs.mkdirSync(evidenceDir,{recursive:true});
         const name=browserName+'-'+crypto.createHash('sha256').update(route).digest('hex').slice(0,24)+'.json';
-        fs.writeFileSync(path.join(evidenceDir,name),JSON.stringify({sourceSha:process.env.GITHUB_SHA||null,route,browser:browserName,scope,observations,complete:observations.length===viewports.length,expected:viewports.length})+'\n');
+        fs.writeFileSync(path.join(evidenceDir,name),JSON.stringify({sourceSha:process.env.GITHUB_SHA||null,route,browser:browserName,scope,observations,reflows,complete:observations.length===viewports.length&&reflows.length===3&&pageErrors.length===0,expected:viewports.length})+'\n');
       }
     }
   });
