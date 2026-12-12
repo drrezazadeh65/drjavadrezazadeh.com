@@ -83,6 +83,7 @@ for(const route of selected){
     const source=await http.text();
     const refresh=source.match(/<meta\s+http-equiv="refresh"\s+content="0;url=(https:\/\/drjavadrezazadeh\.com\/[^"]*)">/i);
     let canonicalTarget=null;
+    let localAliasSource=null;
     if(refresh){
       const target=new URL(refresh[1]);
       expect(source.includes('<link rel="canonical" href="'+target.href+'">'),route+' legacy canonical').toBe(true);
@@ -91,6 +92,19 @@ for(const route of selected){
       canonicalTarget=origin+target.pathname+target.search+target.hash;
       const response=await request.get(canonicalTarget,{maxRedirects:0});
       expect(response.status(),route+' local redirect target HTTP').toBe(200);
+      // WebKit cannot fulfill an intercepted request with HTTP 302. Serve
+      // the historical HTML at its original local path instead, rebasing
+      // only its verified absolute navigation target to the local origin.
+      // The browser still executes the real meta refresh/location.replace;
+      // canonical metadata, body, CSS and the destination stay unchanged.
+      localAliasSource=source.replace(refresh[0],()=>refresh[0].replace(refresh[1],canonicalTarget));
+      localAliasSource=localAliasSource.replace(/location\.replace\(\s*(["'])([^"']+)\1\s*\)/g,(match,quote,value)=>{
+        const destination=new URL(value,'https://drjavadrezazadeh.com'+route);
+        expect(destination.href,route+' matching script and meta redirect targets').toBe(target.href);
+        return 'location.replace('+quote+canonicalTarget+quote+')';
+      });
+      expect(localAliasSource,route+' local alias contains rebased meta refresh').toContain('content="0;url='+canonicalTarget+'"');
+      expect(localAliasSource,route+' canonical metadata preserved').toContain('<link rel="canonical" href="'+target.href+'">');
     }
     // The release artifact is static. Use one deterministic route handler so
     // root API calls, canonical redirects and local assets cannot bypass the
@@ -134,7 +148,16 @@ for(const route of selected){
           headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'},
           body:JSON.stringify({enabled:false,provider:'DISABLED'})});
       }
+      if(localAliasSource!==null&&req.isNavigationRequest()&&req.frame()===currentPage.mainFrame()&&target.origin===origin&&target.pathname===route){
+        expect(req.method(),route+' read-only alias navigation').toBe('GET');
+        return interception.fulfill({status:200,contentType:'text/html; charset=utf-8',headers:{'cache-control':'no-store'},body:localAliasSource});
+      }
       if(req.isNavigationRequest()&&req.frame()===currentPage.mainFrame()&&isSiteHost(target)){
+        if(localAliasSource!==null){
+          // A verified alias must navigate locally, not fall back to a
+          // synthetic cross-origin response or touch production.
+          throw Error(route+' unexpected external alias navigation: '+target.href);
+        }
         if(!routes.includes(target.pathname))return interception.abort('blockedbyclient');
         return interception.fulfill({status:302,headers:{location:origin+target.pathname+target.search+target.hash}});
       }
