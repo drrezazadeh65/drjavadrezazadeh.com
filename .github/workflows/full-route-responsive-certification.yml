@@ -175,11 +175,16 @@ jobs:
         run: |
           set +e
           set -o pipefail
-          # Keep each WebKit shard single-worker; independent runner shards
-          # and fresh per-viewport contexts isolate renderer state. All routes,
-          # viewports, deadlines, assertions and evidence checks still apply.
-          workers=4
-          if [ "$BROWSER" = "webkit" ]; then workers=1; fi
+          # Playwright recommends one worker in CI for reproducibility.
+          # The previous Chromium failure returned zero completed evaluate
+          # samples within 5 seconds although the later diagnostic verified
+          # document identity, viewport and zero overflow. Isolate runner
+          # resource contention without relaxing any assertion or deadline.
+          # Keep parallelism across the existing independent runner shards.
+          workers=1
+          echo "Responsive certification: browser=$BROWSER shard=$SHARD workers=$workers"
+          nproc
+          free -m
           SITE_ARTIFACT_ROOT=.public-site npx playwright test tests/full-route-responsive.spec.js --browser="$BROWSER" --shard="$SHARD" --workers="$workers" --reporter=line 2>&1 | tee /tmp/full-route-responsive.log
           status=${PIPESTATUS[0]}
           mkdir -p test-results/full-route-responsive
