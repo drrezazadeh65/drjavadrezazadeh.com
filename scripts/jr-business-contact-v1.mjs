@@ -83,7 +83,13 @@ export function auditPublicRelease(out,files){
   const h1=(s.match(/<h1\b/gi)||[]).length;if(h1!==1)add('h1_review',p,h1);
   const imgs=[...s.matchAll(/<img\b[^>]*>/gi)].map(m=>attrs(m[0]));
   if(imgs.some(i=>!('alt' in i)))add('missing_image_alt',p,imgs.filter(i=>!('alt' in i)).length);
-  if(imgs.some(i=>!i.width||!i.height))add('image_dimensions_review',p,imgs.filter(i=>!i.width||!i.height).length);
+  // Same narrowly scoped official trust-seal exception as the source performance audit.
+  // Report it separately: the third-party issuer controls intrinsic dimensions.
+  const unsized=imgs.filter(i=>!i.width||!i.height);
+  const isOfficialSeal=i=>i.src?.replaceAll('&amp;','&')==='https://trustseal.enamad.ir/logo.aspx?id=8075712&Code=sealMJydDpzqNid1Ty82Y90Ef6SZLah1';
+  const seal=unsized.filter(isOfficialSeal),other=unsized.filter(i=>!isOfficialSeal(i));
+  if(seal.length)add('official_seal_dimensions_review',p,seal.length);
+  if(other.length)add('image_dimensions_review',p,other.length);
   for(const m of s.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{JSON.parse(m[1]);}catch{add('invalid_jsonld',p,'parse error');}}
   if(!s.includes('data-jr-business-contact="v1"'))add('business_contact_missing_or_excluded',p,'review eligibility');
   const body=s.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');

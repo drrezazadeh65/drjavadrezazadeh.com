@@ -36,13 +36,21 @@ on:
       - 'tests/**'
       - 'sitemap*.xml'
       - 'sw.js'
+  pull_request:
+    branches: [migration/bertina-linux6]
+    paths:
+      - 'scripts/build-public-site.mjs'
+      - 'scripts/jr-business-contact-v1.mjs'
+      - 'tests/v52-author-resume-portrait.test.mjs'
+      - 'tests/jr-business-contact-v1.test.mjs'
+      - '.github/workflows/v5-release-candidate.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: drjavad-v5-rc
+  group: drjavad-v5-rc-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -309,7 +317,22 @@ jobs:
           node scripts/stamp-bertina-release.mjs
           test -f .public-site/.htaccess
           test -f .public-site/assets/css/gateway-premium-v52.css
-          grep -F 'gateway-premium-v52.css?v=20261020-v1' .public-site/index.html
+          # The optimized gateway loads the immutable bundle, not three source URLs.
+          # Verify the full ordered CSS bytes, digest, and exact staged HTML reference.
+          python3 - <<'PY'
+          import hashlib,pathlib,re
+          root=pathlib.Path('.public-site')
+          css=root/'assets/css'
+          names=('gateway','gateway-premium-v52','gateway-jrei-products')
+          body=b'\n'.join((css/(n+'.css')).read_bytes()+b'\n' for n in names)
+          alias='gateway-core.'+hashlib.sha256(body).hexdigest()[:12]+'.css'
+          assert (css/alias).read_bytes()==body, 'Gateway bundle content or order mismatch'
+          html=(root/'index.html').read_text(encoding='utf-8')
+          assert html.count('<link rel="stylesheet" href="/assets/css/'+alias+'">')==1, 'Expected one content-addressed gateway link'
+          for n in names:
+              assert not re.search(r'<link\b[^>]*\bhref="[^"]*assets/css/'+re.escape(n)+r'\.css(?:\?[^"]*)?"[^>]*>',html), 'Legacy unbundled CSS reference: '+n
+          print('Verified exact ordered gateway CSS bundle: '+alias)
+          PY
           test -f .public-site/journal/sitemap.xml
           test ! -e .public-site/.bertina-backup-trigger
           test ! -e .public-site/.bertina-deploy-trigger
