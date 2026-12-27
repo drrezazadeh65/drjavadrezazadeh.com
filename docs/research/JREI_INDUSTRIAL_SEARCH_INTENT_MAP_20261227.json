@@ -1,0 +1,1470 @@
+{
+  "version": 1,
+  "scope": "Existing 87 approved public informational routes; no new URLs or retired retail inventory.",
+  "asOf": "2026-12-27",
+  "method": "Intent-based grouping of public search results and existing industrial content, not measured keyword-volume claims.",
+  "searchVolumeStatus": "Not established; validate via Search Console or licensed keyword research when available.",
+  "sources": [
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality",
+    "https://canias.com/en/sectoral-solutions/carpet-industry/",
+    "https://www.sedo-treepoint.com/products/production-planning-system/sedoexpert/",
+    "https://bmsvision.com/news/bmsvision-unveils-connect-mes-system-for-carpet-applications-at-itm-2024-exhibition"
+  ],
+  "monitoring": {
+    "baseline": "Record impressions, clicks, average position, nonbranded queries and AI-search report before/after release.",
+    "cadence": "Weekly comparison of URL/topic clusters; revise titles and content only with evidence.",
+    "noGuarantees": true
+  },
+  "routes": [
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/",
+      "title": "هوش مصنوعی و ERP صنعت فرش ماشینی | JREI Enterprise",
+      "primaryTopic": "هوش مصنوعی و ERP صنعت فرش ماشینی",
+      "description": "هوشمندسازی کارخانه فرش ماشینی و نساجی با JREI Enterprise: ERP، CRM، MRP، PPS، حسابداری صنعتی، بهای تمام‌شده، طراحی فرش، بافندگی و داده‌های یکپارچه.",
+      "relatedRoutes": [
+        {
+          "name": "ERP صنعت فرش و یکپارچه‌سازی سازمانی",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/architecture/",
+            "/fa/jrei/industrial-enterprise/deployment/",
+            "/fa/jrei/industrial-enterprise/management/"
+          ]
+        },
+        {
+          "name": "MRP، PPS و نرم‌افزار برنامه‌ریزی تولید",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/planning/",
+            "/fa/jrei/industrial-enterprise/procurement/",
+            "/fa/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "حسابداری صنعتی و بهای تمام‌شده فرش",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/accounting/",
+            "/fa/jrei/industrial-enterprise/finance/",
+            "/fa/jrei/industrial-enterprise/warehouse/"
+          ]
+        },
+        {
+          "name": "CRM، فروش اینترنتی و صادرات فرش",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/crm/",
+            "/fa/jrei/industrial-enterprise/sales/",
+            "/fa/jrei/industrial-enterprise/export/"
+          ]
+        },
+        {
+          "name": "هوش مصنوعی طراحی فرش ماشینی",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/design/",
+            "/fa/jrei/industrial-enterprise/research-development/",
+            "/fa/jrei/industrial-enterprise/quality/"
+          ]
+        },
+        {
+          "name": "ریسندگی، رنگرزی، بافندگی و کنترل کیفیت",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/spinning/",
+            "/fa/jrei/industrial-enterprise/dyeing/",
+            "/fa/jrei/industrial-enterprise/weaving/",
+            "/fa/jrei/industrial-enterprise/finishing/"
+          ]
+        },
+        {
+          "name": "انبارداری هوشمند، لجستیک و ردیابی مواد",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/warehouse/",
+            "/fa/jrei/industrial-enterprise/logistics/",
+            "/fa/jrei/industrial-enterprise/procurement/"
+          ]
+        },
+        {
+          "name": "OEE، تعمیرات پیشگیرانه و مصرف انرژی",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/maintenance/",
+            "/fa/jrei/industrial-enterprise/energy/",
+            "/fa/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "مدیریت منابع انسانی، کارگزینی و آموزش",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/hr/",
+            "/fa/jrei/industrial-enterprise/payroll/",
+            "/fa/jrei/industrial-enterprise/training/",
+            "/fa/jrei/industrial-enterprise/administration/"
+          ]
+        },
+        {
+          "name": "امنیت داده و راه‌اندازی هوش مصنوعی خصوصی",
+          "routes": [
+            "/fa/jrei/industrial-enterprise/it-security/",
+            "/fa/jrei/industrial-enterprise/architecture/",
+            "/fa/jrei/industrial-enterprise/deployment/"
+          ]
+        }
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/accounting/",
+      "title": "نرم‌افزار حسابداری صنعتی و بهای تمام‌شده فرش | JREI",
+      "primaryTopic": "نرم‌افزار حسابداری صنعتی و بهای تمام‌شده فرش",
+      "description": "راهکار حسابداری صنعتی کارخانه فرش و نخ برای تحلیل بهای تمام‌شده، مصرف نخ، مواد، دستمزد، سربار، ضایعات و تطبیق اسناد مالی با تولید و انبار.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/finance/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/administration/",
+      "title": "مدیریت هوشمند امور اداری کارخانه فرش و نساجی | JREI",
+      "primaryTopic": "مدیریت هوشمند امور اداری کارخانه فرش و نساجی",
+      "description": "راهکار پیشنهادی گردش مکاتبات، درخواست‌ها، ارجاع، بایگانی نسخه‌دار، مهلت و جستجوی مجاز اسناد کارخانه.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/hr/",
+        "/fa/jrei/industrial-enterprise/training/",
+        "/fa/jrei/industrial-enterprise/it-security/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/architecture/",
+      "title": "معماری ERP، MRP و MES صنعت فرش | JREI",
+      "primaryTopic": "معماری ERP، MRP و MES صنعت فرش",
+      "description": "معماری سامانه یکپارچه ERP، CRM، MRP، MES و هوش مصنوعی صنعتی برای پیوند سفارش، برنامه تولید، انبار، حسابداری و داده‌های مجاز کارخانه.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/deployment/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/crm/",
+        "/fa/jrei/industrial-enterprise/it-security/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/contact/",
+      "title": "مشاوره ERP و هوشمندسازی کارخانه فرش | JREI",
+      "primaryTopic": "مشاوره ERP و هوشمندسازی کارخانه فرش",
+      "description": "درخواست مشاوره تخصصی برای هوشمندسازی کارخانه فرش و نساجی، یکپارچه‌سازی ERP، CRM، MRP، داده‌های تولیدی و تعیین دامنه و معیار پذیرش.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/architecture/",
+        "/fa/jrei/industrial-enterprise/deployment/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/crm/",
+      "title": "نرم‌افزار CRM و مدیریت مشتریان صنعت فرش | JREI",
+      "primaryTopic": "نرم‌افزار CRM و مدیریت مشتریان صنعت فرش",
+      "description": "مدیریت ارتباط با مشتریان فرش و نساجی: CRM، ثبت و پیگیری سفارش، نمایندگان، شکایت مشتری، سابقه تعامل و ارتباط گردش‌کار فروش و تولید.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/logistics/",
+        "/fa/jrei/industrial-enterprise/export/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/deployment/",
+      "title": "استقرار ERP و هوش مصنوعی در کارخانه فرش | JREI",
+      "primaryTopic": "استقرار ERP و هوش مصنوعی در کارخانه فرش",
+      "description": "مدل استقرار هوش مصنوعی سازمانی و ERP صنعتی در کارخانه فرش؛ اتصال خواندنی، استقرار داخلی، مهاجرت تدریجی و معیارهای پذیرش داده و امنیت.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/architecture/",
+        "/fa/jrei/industrial-enterprise/it-security/",
+        "/fa/jrei/industrial-enterprise/contact/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/design/",
+      "title": "هوش مصنوعی طراحی و ریسایز نقشه فرش ماشینی | JREI",
+      "primaryTopic": "هوش مصنوعی طراحی و ریسایز نقشه فرش ماشینی",
+      "description": "هوش مصنوعی طراحی فرش ماشینی و ریسایز نقشه ۱۲، ۹، ۶ و ۳ متری با بررسی ترنج، حاشیه، شانه، تراکم، پالت رنگ و محدودیت بافت.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/research-development/",
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/quality/",
+        "/fa/jrei/industrial-enterprise/sales/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/dyeing/",
+      "title": "هوش مصنوعی در رنگرزی نساجی و کنترل اختلاف رنگ | JREI",
+      "primaryTopic": "هوش مصنوعی در رنگرزی نساجی و کنترل اختلاف رنگ",
+      "description": "راهکار پیشنهادی مدیریت رنگرزی نخ و نساجی، ثبت فرمول و بچ، اختلاف رنگ، مصرف آب و مواد، تحلیل دوباره‌کاری و ارزیابی کیفیت.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/spinning/",
+        "/fa/jrei/industrial-enterprise/quality/",
+        "/fa/jrei/industrial-enterprise/energy/",
+        "/fa/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/energy/",
+      "title": "بهینه‌سازی مصرف انرژی و آب در کارخانه نساجی | JREI",
+      "primaryTopic": "بهینه‌سازی مصرف انرژی و آب در کارخانه نساجی",
+      "description": "تحلیل پیشنهادی مصرف برق، گاز، آب و بخار در ریسندگی، بافندگی و رنگرزی بر حسب خط، شیفت و محصول.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/maintenance/",
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/dyeing/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/export/",
+      "title": "تحلیل هوشمند صادرات فرش ماشینی و محصولات نساجی | JREI",
+      "primaryTopic": "تحلیل هوشمند صادرات فرش ماشینی و محصولات نساجی",
+      "description": "راهکار پیشنهادی گزارش صادرات فرش و نخ، سفارش خارجی، مقصد، اسناد حمل، پرداخت و مقایسه فروش بر اساس طرح و اندازه.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/crm/",
+        "/fa/jrei/industrial-enterprise/logistics/",
+        "/fa/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/finance/",
+      "title": "مدیریت مالی و تحلیل سودآوری کارخانه فرش | JREI",
+      "primaryTopic": "مدیریت مالی و تحلیل سودآوری کارخانه فرش",
+      "description": "تحلیل سودآوری محصول، فروش، هزینه، نقدینگی، مطالبات و بودجه کارخانه فرش با پیوند حسابداری صنعتی و داده‌های عملیاتی.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/accounting/",
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/management/",
+        "/fa/jrei/industrial-enterprise/procurement/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/finishing/",
+      "title": "هوشمندسازی آهار و تکمیل فرش ماشینی | JREI",
+      "primaryTopic": "هوشمندسازی آهار و تکمیل فرش ماشینی",
+      "description": "تحلیل پیشنهادی فرایند تکمیل فرش، آهار، شیرینگ، برش، دوردوزی، ابعاد نهایی، مصرف مواد و عیوب.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/quality/",
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/logistics/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/hr/",
+      "title": "مدیریت هوشمند منابع انسانی و پرسنل کارخانه | JREI",
+      "primaryTopic": "مدیریت هوشمند منابع انسانی و پرسنل کارخانه",
+      "description": "راهکار پیشنهادی مدیریت پرسنل صنایع فرش و نساجی؛ پرونده کارکنان، شیفت، مرخصی، آموزش و گزارش منابع انسانی با دسترسی کنترل‌شده.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/payroll/",
+        "/fa/jrei/industrial-enterprise/training/",
+        "/fa/jrei/industrial-enterprise/administration/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/industry/",
+      "title": "کاربرد هوش مصنوعی در صنعت فرش ماشینی ایران | JREI",
+      "primaryTopic": "کاربرد هوش مصنوعی در صنعت فرش ماشینی ایران",
+      "description": "راهنمای کاربرد هوش مصنوعی در صنعت فرش ماشینی و نساجی ایران؛ از ریسندگی، رنگرزی و بافندگی تا کیفیت، انبار، فروش و ERP کارخانه.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/architecture/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/design/",
+        "/fa/jrei/industrial-enterprise/contact/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/it-security/",
+      "title": "امنیت داده و شبکه صنعتی کارخانه نساجی | JREI",
+      "primaryTopic": "امنیت داده و شبکه صنعتی کارخانه نساجی",
+      "description": "طراحی پیشنهادی امنیت داده کارخانه، کنترل دسترسی، جداسازی شبکه IT و OT، ثبت عملیات، پشتیبان و آزمون بازیابی.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/architecture/",
+        "/fa/jrei/industrial-enterprise/deployment/",
+        "/fa/jrei/industrial-enterprise/administration/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/logistics/",
+      "title": "مدیریت هوشمند لجستیک و حمل فرش ماشینی | JREI",
+      "primaryTopic": "مدیریت هوشمند لجستیک و حمل فرش ماشینی",
+      "description": "راهکار پیشنهادی برنامه‌ریزی محموله فرش و محصولات نساجی، ظرفیت حمل، بارگیری، رهگیری تحویل و مغایرت سفارش.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/export/",
+        "/fa/jrei/industrial-enterprise/crm/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/maintenance/",
+      "title": "نگهداری پیش‌بینانه و تعمیرات ماشین‌آلات نساجی | JREI",
+      "primaryTopic": "نگهداری پیش‌بینانه و تعمیرات ماشین‌آلات نساجی",
+      "description": "ارزیابی راهکار نگهداری پیش‌بینانه در فرش و ریسندگی؛ شناسنامه دستگاه، تاریخچه خرابی، توقف، سرویس و قطعات یدکی.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/energy/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/management/",
+      "title": "داشبورد مدیریت کارخانه فرش و هوش تجاری BI | JREI",
+      "primaryTopic": "داشبورد مدیریت کارخانه فرش و هوش تجاری BI",
+      "description": "نظام هوش تجاری و داشبورد مدیرعامل کارخانه فرش؛ تحلیل فروش، تولید، موجودی، هزینه، کیفیت و سفارش‌ها براساس داده‌های مجاز و شاخص‌های معتبر.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/finance/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/payroll/",
+      "title": "سیستم حقوق و دستمزد کارخانه فرش و نساجی | JREI",
+      "primaryTopic": "سیستم حقوق و دستمزد کارخانه فرش و نساجی",
+      "description": "راهکار پیشنهادی محاسبه و کنترل حقوق، شیفت، اضافه‌کاری، مزایا و کسورات با قواعد مصوب و تأیید مسئول مالی.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/hr/",
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/accounting/",
+        "/fa/jrei/industrial-enterprise/training/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/planning/",
+      "title": "نرم‌افزار برنامه‌ریزی تولید فرش و MRP/PPS | JREI",
+      "primaryTopic": "نرم‌افزار برنامه‌ریزی تولید فرش و MRP/PPS",
+      "description": "MRP و PPS کارخانه فرش برای بررسی سفارش، فرمول ساخت، موجودی نخ، ظرفیت ماشین بافندگی، توالی تولید و موعد تحویل با محدودیت‌های واقعی.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/procurement/",
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/procurement/",
+      "title": "مدیریت هوشمند خرید و تأمین مواد اولیه نساجی | JREI",
+      "primaryTopic": "مدیریت هوشمند خرید و تأمین مواد اولیه نساجی",
+      "description": "راهکار پیشنهادی برنامه‌ریزی خرید نخ، الیاف، مواد و قطعات با توجه به موجودی، کیفیت، زمان تحویل و سوابق تأمین‌کننده.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/finance/",
+        "/fa/jrei/industrial-enterprise/spinning/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/quality/",
+      "title": "کنترل کیفیت فرش و نخ با هوش مصنوعی | JREI",
+      "primaryTopic": "کنترل کیفیت فرش و نخ با هوش مصنوعی",
+      "description": "کنترل کیفیت فرش ماشینی و نخ با تحلیل عیوب، اختلاف رنگ، دوباره‌کاری و شایستگی داده؛ ارزیابی بینایی ماشین با تأیید کارشناس کیفیت.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/spinning/",
+        "/fa/jrei/industrial-enterprise/dyeing/",
+        "/fa/jrei/industrial-enterprise/weaving/",
+        "/fa/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/research-development/",
+      "title": "تحقیق و توسعه هوشمند محصول در صنعت فرش و نساجی | JREI",
+      "primaryTopic": "تحقیق و توسعه هوشمند محصول در صنعت فرش و نساجی",
+      "description": "راهکار پیشنهادی ثبت آزمایش، نمونه‌سازی نقشه و مواد، تحلیل بازخورد بازار و مقایسه کیفیت و هزینه محصول.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/design/",
+        "/fa/jrei/industrial-enterprise/quality/",
+        "/fa/jrei/industrial-enterprise/sales/",
+        "/fa/jrei/industrial-enterprise/industry/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/sales/",
+      "title": "مدیریت فروش، سفارش و تجارت الکترونیک فرش | JREI",
+      "primaryTopic": "مدیریت فروش، سفارش و تجارت الکترونیک فرش",
+      "description": "مدیریت سفارش فروش فرش ماشینی، نمایندگی‌ها، مشتریان، کاتالوگ چندزبانه، تجارت الکترونیک، موعد تحویل و اطلاعات مجاز فروش.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/crm/",
+        "/fa/jrei/industrial-enterprise/export/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/spinning/",
+      "title": "هوش مصنوعی در ریسندگی و کنترل کیفیت نخ | JREI",
+      "primaryTopic": "هوش مصنوعی در ریسندگی و کنترل کیفیت نخ",
+      "description": "راهکار پیشنهادی هوشمندسازی کارخانه ریسندگی؛ تحلیل تولید نخ، نمره و تاب، یکنواختی، پرزینگی، پارگی، ضایعات و توقف ماشین‌آلات.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/procurement/",
+        "/fa/jrei/industrial-enterprise/warehouse/",
+        "/fa/jrei/industrial-enterprise/dyeing/",
+        "/fa/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/training/",
+      "title": "آموزش هوشمند کارکنان کارخانه و صنعت نساجی | JREI",
+      "primaryTopic": "آموزش هوشمند کارکنان کارخانه و صنعت نساجی",
+      "description": "راهکار پیشنهادی آموزش شغلی کارکنان ریسندگی، فرش و نساجی بر اساس نقش، دستورالعمل مصوب و ارزیابی مهارت.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/hr/",
+        "/fa/jrei/industrial-enterprise/quality/",
+        "/fa/jrei/industrial-enterprise/maintenance/",
+        "/fa/jrei/industrial-enterprise/administration/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/warehouse/",
+      "title": "نرم‌افزار انبارداری نخ و فرش ماشینی | JREI",
+      "primaryTopic": "نرم‌افزار انبارداری نخ و فرش ماشینی",
+      "description": "مدیریت انبار نخ، مواد اولیه، رول و محصول نهایی؛ موجودی، رهگیری بچ و سریال، رزرو مواد و تطبیق اطلاعات انبار با سفارش تولید.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/procurement/",
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/logistics/",
+        "/fa/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "fa",
+      "route": "/fa/jrei/industrial-enterprise/weaving/",
+      "title": "هوشمندسازی بافندگی و پایش راندمان OEE فرش | JREI",
+      "primaryTopic": "هوشمندسازی بافندگی و پایش راندمان OEE فرش",
+      "description": "هوشمندسازی بافندگی فرش ماشینی؛ پایش کارکرد دستگاه و OEE، نسخه نقشه، نخ خاب، تار و پود، توقف، ضایعات و کنترل کیفیت با داده مجاز.",
+      "relatedRoutes": [
+        "/fa/jrei/industrial-enterprise/planning/",
+        "/fa/jrei/industrial-enterprise/design/",
+        "/fa/jrei/industrial-enterprise/maintenance/",
+        "/fa/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/",
+      "title": "Carpet & Textile ERP and Industrial AI | JREI Enterprise",
+      "primaryTopic": "Carpet & Textile ERP and Industrial AI",
+      "description": "Explore JREI Enterprise for carpet and textile factories: industrial AI, ERP, CRM, MRP, PPS, cost accounting, design, weaving, sales and integrated data.",
+      "relatedRoutes": [
+        {
+          "name": "Carpet ERP and enterprise integration",
+          "routes": [
+            "/en/jrei/industrial-enterprise/architecture/",
+            "/en/jrei/industrial-enterprise/deployment/",
+            "/en/jrei/industrial-enterprise/management/"
+          ]
+        },
+        {
+          "name": "MRP, PPS and production planning software",
+          "routes": [
+            "/en/jrei/industrial-enterprise/planning/",
+            "/en/jrei/industrial-enterprise/procurement/",
+            "/en/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "Industrial cost accounting and product profitability",
+          "routes": [
+            "/en/jrei/industrial-enterprise/accounting/",
+            "/en/jrei/industrial-enterprise/finance/",
+            "/en/jrei/industrial-enterprise/warehouse/"
+          ]
+        },
+        {
+          "name": "CRM, digital commerce and carpet export",
+          "routes": [
+            "/en/jrei/industrial-enterprise/crm/",
+            "/en/jrei/industrial-enterprise/sales/",
+            "/en/jrei/industrial-enterprise/export/"
+          ]
+        },
+        {
+          "name": "AI carpet design and pattern resizing",
+          "routes": [
+            "/en/jrei/industrial-enterprise/design/",
+            "/en/jrei/industrial-enterprise/research-development/",
+            "/en/jrei/industrial-enterprise/quality/"
+          ]
+        },
+        {
+          "name": "Spinning, dyeing, weaving and quality control",
+          "routes": [
+            "/en/jrei/industrial-enterprise/spinning/",
+            "/en/jrei/industrial-enterprise/dyeing/",
+            "/en/jrei/industrial-enterprise/weaving/",
+            "/en/jrei/industrial-enterprise/finishing/"
+          ]
+        },
+        {
+          "name": "Smart inventory, traceability and logistics",
+          "routes": [
+            "/en/jrei/industrial-enterprise/warehouse/",
+            "/en/jrei/industrial-enterprise/logistics/",
+            "/en/jrei/industrial-enterprise/procurement/"
+          ]
+        },
+        {
+          "name": "OEE, preventive maintenance and energy",
+          "routes": [
+            "/en/jrei/industrial-enterprise/maintenance/",
+            "/en/jrei/industrial-enterprise/energy/",
+            "/en/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "Workforce management, payroll and skills",
+          "routes": [
+            "/en/jrei/industrial-enterprise/hr/",
+            "/en/jrei/industrial-enterprise/payroll/",
+            "/en/jrei/industrial-enterprise/training/",
+            "/en/jrei/industrial-enterprise/administration/"
+          ]
+        },
+        {
+          "name": "Factory data security and private AI deployment",
+          "routes": [
+            "/en/jrei/industrial-enterprise/it-security/",
+            "/en/jrei/industrial-enterprise/architecture/",
+            "/en/jrei/industrial-enterprise/deployment/"
+          ]
+        }
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/accounting/",
+      "title": "Carpet Manufacturing Cost Accounting & ERP | JREI",
+      "primaryTopic": "Carpet Manufacturing Cost Accounting & ERP",
+      "description": "Industrial cost accounting for carpet and yarn: material consumption, labour, overhead, defects and financial reconciliation with production and inventory.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/finance/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/administration/",
+      "title": "Administrative Workflow and Document Management for Textile Factories | JREI",
+      "primaryTopic": "Administrative Workflow and Document Management for Textile Factories",
+      "description": "Evaluate approved correspondence, request routing, versioned records and authorized document search.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/hr/",
+        "/en/jrei/industrial-enterprise/training/",
+        "/en/jrei/industrial-enterprise/it-security/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/architecture/",
+      "title": "Carpet ERP, MRP and MES Integration | JREI",
+      "primaryTopic": "Carpet ERP, MRP and MES Integration",
+      "description": "Explore how ERP, CRM, MRP, MES and industrial AI can connect orders, production planning, inventory, accounting and approved factory data.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/deployment/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/crm/",
+        "/en/jrei/industrial-enterprise/it-security/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/contact/",
+      "title": "Carpet and Textile ERP & Industrial AI Consulting | JREI",
+      "primaryTopic": "Carpet and Textile ERP & Industrial AI Consulting",
+      "description": "Discuss industrial AI and ERP for carpet and textile factories: assess needs, approved data, integration options, deliverables and acceptance criteria.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/architecture/",
+        "/en/jrei/industrial-enterprise/deployment/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/crm/",
+      "title": "CRM Software for Carpet and Textile Manufacturers | JREI",
+      "primaryTopic": "CRM Software for Carpet and Textile Manufacturers",
+      "description": "CRM for carpet and textile manufacturers: customer orders, dealer relationships, enquiries, complaints and traceable links between sales and production.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/logistics/",
+        "/en/jrei/industrial-enterprise/export/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/deployment/",
+      "title": "Industrial AI and ERP Deployment for Carpet Factories | JREI",
+      "primaryTopic": "Industrial AI and ERP Deployment for Carpet Factories",
+      "description": "Assess private industrial AI and ERP deployment, read-only integration, incremental migration, data validation and security in carpet and textile factories.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/architecture/",
+        "/en/jrei/industrial-enterprise/it-security/",
+        "/en/jrei/industrial-enterprise/contact/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/design/",
+      "title": "AI Carpet Design and Pattern Resizing | JREI",
+      "primaryTopic": "AI Carpet Design and Pattern Resizing",
+      "description": "AI-assisted machine-made carpet pattern design and resizing, including borders, medallions, colour palettes, weave density and manufacturing constraints.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/research-development/",
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/quality/",
+        "/en/jrei/industrial-enterprise/sales/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/dyeing/",
+      "title": "AI for Textile Dyeing and Colour Quality Control | JREI",
+      "primaryTopic": "AI for Textile Dyeing and Colour Quality Control",
+      "description": "Analyse dye recipes, batch traceability, colour difference, water use and rework with laboratory approval.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/spinning/",
+        "/en/jrei/industrial-enterprise/quality/",
+        "/en/jrei/industrial-enterprise/energy/",
+        "/en/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/energy/",
+      "title": "Textile Factory Energy and Water Efficiency Analytics | JREI",
+      "primaryTopic": "Textile Factory Energy and Water Efficiency Analytics",
+      "description": "Evaluate electricity, gas, steam and water consumption per comparable production unit across spinning and dyeing.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/maintenance/",
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/dyeing/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/export/",
+      "title": "Textile Export Order and Market Analytics | JREI",
+      "primaryTopic": "Textile Export Order and Market Analytics",
+      "description": "Evaluate authorized export order records, destination markets, freight, currency and product profitability.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/crm/",
+        "/en/jrei/industrial-enterprise/logistics/",
+        "/en/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/finance/",
+      "title": "Financial Analytics and Profitability for Carpet ERP | JREI",
+      "primaryTopic": "Financial Analytics and Profitability for Carpet ERP",
+      "description": "Review product profitability, costs, receivables, cash flow, budgets and financial reporting connected to industrial production data.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/accounting/",
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/management/",
+        "/en/jrei/industrial-enterprise/procurement/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/finishing/",
+      "title": "Machine-made Carpet Finishing and Quality Analytics | JREI",
+      "primaryTopic": "Machine-made Carpet Finishing and Quality Analytics",
+      "description": "Evaluate finishing, shearing, backing, cutting, packaging and final dimensions with traceable quality records.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/quality/",
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/logistics/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/hr/",
+      "title": "Workforce Management for Textile Factories | JREI",
+      "primaryTopic": "Workforce Management for Textile Factories",
+      "description": "Evaluate personnel, shifts, leave, training and authorized workforce reporting with privacy controls.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/payroll/",
+        "/en/jrei/industrial-enterprise/training/",
+        "/en/jrei/industrial-enterprise/administration/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/industry/",
+      "title": "AI in Machine-Made Carpet and Textile Manufacturing | JREI",
+      "primaryTopic": "AI in Machine-Made Carpet and Textile Manufacturing",
+      "description": "Explore AI applications across carpet and textile manufacturing, from spinning, dyeing and weaving to quality, inventory, commerce and factory ERP.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/architecture/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/design/",
+        "/en/jrei/industrial-enterprise/contact/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/it-security/",
+      "title": "Industrial Cybersecurity and Factory Data Protection | JREI",
+      "primaryTopic": "Industrial Cybersecurity and Factory Data Protection",
+      "description": "Evaluate authorized data access, IT and OT segregation, audit logs, backups and recovery tests.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/architecture/",
+        "/en/jrei/industrial-enterprise/deployment/",
+        "/en/jrei/industrial-enterprise/administration/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/logistics/",
+      "title": "Logistics and Shipment Management for Textile Factories | JREI",
+      "primaryTopic": "Logistics and Shipment Management for Textile Factories",
+      "description": "Evaluate dispatch records, shipment capacity, delivery reconciliation and traceable order status.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/export/",
+        "/en/jrei/industrial-enterprise/crm/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/maintenance/",
+      "title": "Predictive Maintenance for Textile Machinery | JREI",
+      "primaryTopic": "Predictive Maintenance for Textile Machinery",
+      "description": "Evaluate machinery failure history, downtime, work orders, spare parts and sensor evidence before predictive deployment.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/energy/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/management/",
+      "title": "Smart Factory Dashboard & Industrial Business Intelligence | JREI",
+      "primaryTopic": "Smart Factory Dashboard & Industrial Business Intelligence",
+      "description": "Executive dashboard and industrial BI for sales, production, stock, costs, quality and order performance, based on authorized and reconciled data.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/finance/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/payroll/",
+      "title": "Payroll and Shift Reconciliation for Textile Factories | JREI",
+      "primaryTopic": "Payroll and Shift Reconciliation for Textile Factories",
+      "description": "Evaluate attendance, shifts, overtime, deductions and approved payroll rules with finance review.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/hr/",
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/accounting/",
+        "/en/jrei/industrial-enterprise/training/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/planning/",
+      "title": "Carpet Production Planning, MRP and PPS | JREI",
+      "primaryTopic": "Carpet Production Planning, MRP and PPS",
+      "description": "Carpet MRP and PPS: evaluate material requirements, yarn inventory, work orders, loom capacity, scheduling constraints and delivery commitments.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/procurement/",
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/procurement/",
+      "title": "Textile Procurement and Raw Material Supply Analytics | JREI",
+      "primaryTopic": "Textile Procurement and Raw Material Supply Analytics",
+      "description": "Evaluate material requirements, supplier quality, delivery reliability and purchasing approvals for textile manufacturing.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/finance/",
+        "/en/jrei/industrial-enterprise/spinning/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/quality/",
+      "title": "AI Quality Control for Yarn and Carpet Manufacturing | JREI",
+      "primaryTopic": "AI Quality Control for Yarn and Carpet Manufacturing",
+      "description": "Evaluate AI-assisted carpet and yarn quality control through defect analysis, colour variation, rework and validated machine-vision workflows.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/spinning/",
+        "/en/jrei/industrial-enterprise/dyeing/",
+        "/en/jrei/industrial-enterprise/weaving/",
+        "/en/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/research-development/",
+      "title": "Textile and Carpet Product Research and Development | JREI",
+      "primaryTopic": "Textile and Carpet Product Research and Development",
+      "description": "Evaluate design prototypes, material trials, market feedback, quality and cost comparisons using documented experiments.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/design/",
+        "/en/jrei/industrial-enterprise/quality/",
+        "/en/jrei/industrial-enterprise/sales/",
+        "/en/jrei/industrial-enterprise/industry/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/sales/",
+      "title": "Carpet Sales, Order Management and E-commerce | JREI",
+      "primaryTopic": "Carpet Sales, Order Management and E-commerce",
+      "description": "Connect carpet sales, order management, dealers, customer records, multilingual digital catalogues, e-commerce and delivery commitments.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/crm/",
+        "/en/jrei/industrial-enterprise/export/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/spinning/",
+      "title": "Industrial AI for Spinning Mills and Yarn Quality | JREI",
+      "primaryTopic": "Industrial AI for Spinning Mills and Yarn Quality",
+      "description": "Evaluate data-driven yarn quality monitoring, count, twist, unevenness, hairiness, breakage, waste and machinery performance in spinning mills.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/procurement/",
+        "/en/jrei/industrial-enterprise/warehouse/",
+        "/en/jrei/industrial-enterprise/dyeing/",
+        "/en/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/training/",
+      "title": "Workforce Training and Skills Development for Textile Factories | JREI",
+      "primaryTopic": "Workforce Training and Skills Development for Textile Factories",
+      "description": "Evaluate role-specific learning, approved procedures, practical skills assessment and training records.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/hr/",
+        "/en/jrei/industrial-enterprise/quality/",
+        "/en/jrei/industrial-enterprise/maintenance/",
+        "/en/jrei/industrial-enterprise/administration/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/warehouse/",
+      "title": "Carpet and Yarn Inventory Management Software | JREI",
+      "primaryTopic": "Carpet and Yarn Inventory Management Software",
+      "description": "Evaluate yarn, raw material, roll and finished-goods inventory, batch and serial traceability, reservations and reconciliation with work orders.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/procurement/",
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/logistics/",
+        "/en/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "en",
+      "route": "/en/jrei/industrial-enterprise/weaving/",
+      "title": "Smart Carpet Weaving, Loom Monitoring and OEE | JREI",
+      "primaryTopic": "Smart Carpet Weaving, Loom Monitoring and OEE",
+      "description": "Assess loom availability, overall equipment effectiveness (OEE), design versions, pile, warp and weft, downtime and quality in carpet production.",
+      "relatedRoutes": [
+        "/en/jrei/industrial-enterprise/planning/",
+        "/en/jrei/industrial-enterprise/design/",
+        "/en/jrei/industrial-enterprise/maintenance/",
+        "/en/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/",
+      "title": "الذكاء الاصطناعي ونظام ERP لصناعة السجاد | JREI Enterprise",
+      "primaryTopic": "الذكاء الاصطناعي ونظام ERP لصناعة السجاد",
+      "description": "حلول JREI Enterprise لمصانع السجاد والنسيج: الذكاء الاصطناعي الصناعي وأنظمة ERP وCRM وMRP وPPS والمحاسبة والتصميم والنسيج والبيانات المتكاملة.",
+      "relatedRoutes": [
+        {
+          "name": "نظام ERP لصناعة السجاد وتكامل المؤسسة",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/architecture/",
+            "/ar/jrei/industrial-enterprise/deployment/",
+            "/ar/jrei/industrial-enterprise/management/"
+          ]
+        },
+        {
+          "name": "تخطيط الإنتاج وأنظمة MRP وPPS",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/planning/",
+            "/ar/jrei/industrial-enterprise/procurement/",
+            "/ar/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "المحاسبة الصناعية وتكلفة إنتاج السجاد",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/accounting/",
+            "/ar/jrei/industrial-enterprise/finance/",
+            "/ar/jrei/industrial-enterprise/warehouse/"
+          ]
+        },
+        {
+          "name": "CRM والمبيعات الرقمية وتصدير السجاد",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/crm/",
+            "/ar/jrei/industrial-enterprise/sales/",
+            "/ar/jrei/industrial-enterprise/export/"
+          ]
+        },
+        {
+          "name": "تصميم السجاد بالذكاء الاصطناعي وتغيير المقاسات",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/design/",
+            "/ar/jrei/industrial-enterprise/research-development/",
+            "/ar/jrei/industrial-enterprise/quality/"
+          ]
+        },
+        {
+          "name": "الغزل والصباغة والنسيج ومراقبة الجودة",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/spinning/",
+            "/ar/jrei/industrial-enterprise/dyeing/",
+            "/ar/jrei/industrial-enterprise/weaving/",
+            "/ar/jrei/industrial-enterprise/finishing/"
+          ]
+        },
+        {
+          "name": "المخزون الذكي والتتبع والخدمات اللوجستية",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/warehouse/",
+            "/ar/jrei/industrial-enterprise/logistics/",
+            "/ar/jrei/industrial-enterprise/procurement/"
+          ]
+        },
+        {
+          "name": "كفاءة OEE والصيانة الوقائية والطاقة",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/maintenance/",
+            "/ar/jrei/industrial-enterprise/energy/",
+            "/ar/jrei/industrial-enterprise/weaving/"
+          ]
+        },
+        {
+          "name": "إدارة الموارد البشرية والأجور والتدريب",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/hr/",
+            "/ar/jrei/industrial-enterprise/payroll/",
+            "/ar/jrei/industrial-enterprise/training/",
+            "/ar/jrei/industrial-enterprise/administration/"
+          ]
+        },
+        {
+          "name": "أمن بيانات المصنع والنشر الخاص للذكاء الاصطناعي",
+          "routes": [
+            "/ar/jrei/industrial-enterprise/it-security/",
+            "/ar/jrei/industrial-enterprise/architecture/",
+            "/ar/jrei/industrial-enterprise/deployment/"
+          ]
+        }
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/accounting/",
+      "title": "المحاسبة الصناعية وتكلفة إنتاج السجاد ونظام ERP | JREI",
+      "primaryTopic": "المحاسبة الصناعية وتكلفة إنتاج السجاد ونظام ERP",
+      "description": "المحاسبة الصناعية لمصانع السجاد والخيوط: تحليل تكلفة الإنتاج واستهلاك المواد والأجور والمصاريف والهدر ومطابقة البيانات المالية والمخزون.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/finance/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/administration/",
+      "title": "إدارة سير العمل الإداري والوثائق في مصانع النسيج | JREI",
+      "primaryTopic": "إدارة سير العمل الإداري والوثائق في مصانع النسيج",
+      "description": "تقييم المراسلات المعتمدة وتوجيه الطلبات وإصدارات الوثائق والبحث المصرح به.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/hr/",
+        "/ar/jrei/industrial-enterprise/training/",
+        "/ar/jrei/industrial-enterprise/it-security/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/architecture/",
+      "title": "تكامل ERP وMRP وMES في مصانع السجاد | JREI",
+      "primaryTopic": "تكامل ERP وMRP وMES في مصانع السجاد",
+      "description": "معمارية تكامل ERP وCRM وMRP وMES والذكاء الصناعي لربط الطلبات والتخطيط والمخزون والمحاسبة والبيانات المصرح بها.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/deployment/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/crm/",
+        "/ar/jrei/industrial-enterprise/it-security/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/contact/",
+      "title": "استشارات ERP والذكاء الاصطناعي لمصانع السجاد | JREI",
+      "primaryTopic": "استشارات ERP والذكاء الاصطناعي لمصانع السجاد",
+      "description": "استشارة متخصصة حول ERP والذكاء الاصطناعي لمصانع السجاد والنسيج، لتحديد الاحتياجات والبيانات والتكامل ومعايير القبول.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/architecture/",
+        "/ar/jrei/industrial-enterprise/deployment/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/crm/",
+      "title": "نظام CRM وإدارة عملاء مصانع السجاد والمنسوجات | JREI",
+      "primaryTopic": "نظام CRM وإدارة عملاء مصانع السجاد والمنسوجات",
+      "description": "نظام إدارة علاقات العملاء لمصانع السجاد والمنسوجات: الطلبات والوكلاء والشكاوى وسجل التفاعل وربط المبيعات بالإنتاج.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/logistics/",
+        "/ar/jrei/industrial-enterprise/export/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/deployment/",
+      "title": "تنفيذ ERP والذكاء الاصطناعي في مصانع السجاد | JREI",
+      "primaryTopic": "تنفيذ ERP والذكاء الاصطناعي في مصانع السجاد",
+      "description": "تقييم استضافة الذكاء الاصطناعي وERP داخل المصنع، والتكامل للقراءة فقط، والانتقال التدريجي، والتحقق من البيانات والأمن.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/architecture/",
+        "/ar/jrei/industrial-enterprise/it-security/",
+        "/ar/jrei/industrial-enterprise/contact/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/design/",
+      "title": "تصميم السجاد وتغيير مقاسات النقوش بالذكاء الاصطناعي | JREI",
+      "primaryTopic": "تصميم السجاد وتغيير مقاسات النقوش بالذكاء الاصطناعي",
+      "description": "تصميم السجاد الآلي وتغيير مقاسات النقوش بمساعدة الذكاء الاصطناعي مع مراعاة الحواف والألوان والكثافة وقيود النسيج.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/research-development/",
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/quality/",
+        "/ar/jrei/industrial-enterprise/sales/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/dyeing/",
+      "title": "الذكاء الاصطناعي في صباغة المنسوجات ومراقبة اللون | JREI",
+      "primaryTopic": "الذكاء الاصطناعي في صباغة المنسوجات ومراقبة اللون",
+      "description": "تحليل وصفات الصباغة والدفعات وفروق اللون واستهلاك المياه وإعادة العمل مع اعتماد المختبر.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/spinning/",
+        "/ar/jrei/industrial-enterprise/quality/",
+        "/ar/jrei/industrial-enterprise/energy/",
+        "/ar/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/energy/",
+      "title": "تحليل كفاءة الطاقة والمياه في مصانع النسيج | JREI",
+      "primaryTopic": "تحليل كفاءة الطاقة والمياه في مصانع النسيج",
+      "description": "تقييم استهلاك الكهرباء والغاز والبخار والمياه بالنسبة لوحدات إنتاج قابلة للمقارنة في الغزل والصباغة.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/maintenance/",
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/dyeing/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/export/",
+      "title": "تحليل طلبات تصدير السجاد والمنسوجات والأسواق | JREI",
+      "primaryTopic": "تحليل طلبات تصدير السجاد والمنسوجات والأسواق",
+      "description": "تقييم سجلات التصدير المصرح بها والأسواق والشحن والعملات وربحية المنتجات.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/crm/",
+        "/ar/jrei/industrial-enterprise/logistics/",
+        "/ar/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/finance/",
+      "title": "التحليل المالي وربحية مصانع السجاد والنسيج | JREI",
+      "primaryTopic": "التحليل المالي وربحية مصانع السجاد والنسيج",
+      "description": "تحليل ربحية المنتجات والتكاليف والمستحقات والتدفق النقدي والميزانيات وربط التقارير المالية ببيانات التصنيع.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/accounting/",
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/management/",
+        "/ar/jrei/industrial-enterprise/procurement/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/finishing/",
+      "title": "تحليل عمليات تجهيز السجاد الآلي وجودته | JREI",
+      "primaryTopic": "تحليل عمليات تجهيز السجاد الآلي وجودته",
+      "description": "تقييم التجهيز والقص والتشطيب والتعبئة والأبعاد النهائية مع سجلات جودة قابلة للتتبع.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/quality/",
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/logistics/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/hr/",
+      "title": "إدارة الموارد البشرية في مصانع النسيج | JREI",
+      "primaryTopic": "إدارة الموارد البشرية في مصانع النسيج",
+      "description": "تقييم بيانات الموظفين والورديات والإجازات والتدريب والتقارير المصرح بها مع حماية الخصوصية.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/payroll/",
+        "/ar/jrei/industrial-enterprise/training/",
+        "/ar/jrei/industrial-enterprise/administration/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/industry/",
+      "title": "تطبيقات الذكاء الاصطناعي في صناعة السجاد الآلي والنسيج | JREI",
+      "primaryTopic": "تطبيقات الذكاء الاصطناعي في صناعة السجاد الآلي والنسيج",
+      "description": "دليل تطبيقات الذكاء الاصطناعي في صناعة السجاد والنسيج، من الغزل والصباغة والنسيج إلى الجودة والمخزون والتجارة وأنظمة ERP.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/architecture/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/design/",
+        "/ar/jrei/industrial-enterprise/contact/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/it-security/",
+      "title": "الأمن السيبراني الصناعي وحماية بيانات المصنع | JREI",
+      "primaryTopic": "الأمن السيبراني الصناعي وحماية بيانات المصنع",
+      "description": "تقييم الوصول المصرح للبيانات وفصل شبكات تقنية المعلومات والتشغيل وسجلات التدقيق والنسخ الاحتياطي والاستعادة.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/architecture/",
+        "/ar/jrei/industrial-enterprise/deployment/",
+        "/ar/jrei/industrial-enterprise/administration/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/logistics/",
+      "title": "إدارة الشحن والخدمات اللوجستية لمصانع النسيج | JREI",
+      "primaryTopic": "إدارة الشحن والخدمات اللوجستية لمصانع النسيج",
+      "description": "تقييم سجلات الإرسال وسعة الشحن ومطابقة التسليم وحالة الطلبات القابلة للتتبع.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/export/",
+        "/ar/jrei/industrial-enterprise/crm/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/maintenance/",
+      "title": "الصيانة التنبؤية لآلات النسيج والغزل | JREI",
+      "primaryTopic": "الصيانة التنبؤية لآلات النسيج والغزل",
+      "description": "تقييم تاريخ الأعطال والتوقف وأوامر الصيانة وقطع الغيار وبيانات المستشعرات قبل التشغيل التنبؤي.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/energy/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/management/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/management/",
+      "title": "لوحة إدارة المصنع وذكاء الأعمال الصناعي | JREI",
+      "primaryTopic": "لوحة إدارة المصنع وذكاء الأعمال الصناعي",
+      "description": "لوحة الإدارة وذكاء الأعمال الصناعي لتحليل المبيعات والإنتاج والمخزون والتكاليف والجودة والطلبات باستخدام بيانات مصرح بها.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/finance/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/payroll/",
+      "title": "إدارة الأجور والورديات في مصانع النسيج | JREI",
+      "primaryTopic": "إدارة الأجور والورديات في مصانع النسيج",
+      "description": "تقييم الحضور والورديات والعمل الإضافي والاستقطاعات وقواعد الأجور المعتمدة مع المراجعة المالية.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/hr/",
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/accounting/",
+        "/ar/jrei/industrial-enterprise/training/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/planning/",
+      "title": "تخطيط إنتاج السجاد ونظاما MRP وPPS | JREI",
+      "primaryTopic": "تخطيط إنتاج السجاد ونظاما MRP وPPS",
+      "description": "تخطيط إنتاج السجاد بأنظمة MRP وPPS لدراسة احتياجات الخيوط والمخزون وأوامر العمل وطاقة الأنوال والجدولة والتسليم.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/procurement/",
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/procurement/",
+      "title": "تحليل المشتريات وتوريد المواد الخام للنسيج | JREI",
+      "primaryTopic": "تحليل المشتريات وتوريد المواد الخام للنسيج",
+      "description": "تقييم احتياجات المواد وجودة الموردين وموثوقية التسليم واعتمادات الشراء في مصانع النسيج.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/finance/",
+        "/ar/jrei/industrial-enterprise/spinning/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/quality/",
+      "title": "مراقبة جودة السجاد والخيوط بالذكاء الاصطناعي | JREI",
+      "primaryTopic": "مراقبة جودة السجاد والخيوط بالذكاء الاصطناعي",
+      "description": "تقييم دور الذكاء الاصطناعي في مراقبة جودة الخيوط والسجاد وتحليل العيوب والألوان وإعادة العمل والرؤية الحاسوبية.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/spinning/",
+        "/ar/jrei/industrial-enterprise/dyeing/",
+        "/ar/jrei/industrial-enterprise/weaving/",
+        "/ar/jrei/industrial-enterprise/finishing/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/research-development/",
+      "title": "البحث والتطوير لمنتجات السجاد والمنسوجات | JREI",
+      "primaryTopic": "البحث والتطوير لمنتجات السجاد والمنسوجات",
+      "description": "تقييم النماذج الأولية وتجارب المواد وآراء السوق ومقارنة الجودة والتكلفة عبر تجارب موثقة.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/design/",
+        "/ar/jrei/industrial-enterprise/quality/",
+        "/ar/jrei/industrial-enterprise/sales/",
+        "/ar/jrei/industrial-enterprise/industry/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/sales/",
+      "title": "إدارة مبيعات السجاد والطلبات والتجارة الإلكترونية | JREI",
+      "primaryTopic": "إدارة مبيعات السجاد والطلبات والتجارة الإلكترونية",
+      "description": "ربط مبيعات السجاد وإدارة الطلبات والوكلاء والعملاء والكتالوج متعدد اللغات والتجارة الإلكترونية ومواعيد التسليم.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/crm/",
+        "/ar/jrei/industrial-enterprise/export/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/finance/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/spinning/",
+      "title": "الذكاء الاصطناعي في مصانع الغزل ومراقبة جودة الخيوط | JREI",
+      "primaryTopic": "الذكاء الاصطناعي في مصانع الغزل ومراقبة جودة الخيوط",
+      "description": "تقييم حلول تحليل إنتاج الخيوط والنمرة والبرم والانتظام والشعيرية والانقطاع والهدر وأداء آلات الغزل.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/procurement/",
+        "/ar/jrei/industrial-enterprise/warehouse/",
+        "/ar/jrei/industrial-enterprise/dyeing/",
+        "/ar/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/training/",
+      "title": "تدريب العاملين وتطوير المهارات في مصانع النسيج | JREI",
+      "primaryTopic": "تدريب العاملين وتطوير المهارات في مصانع النسيج",
+      "description": "تقييم التعلم المرتبط بالدور والإجراءات المعتمدة والمهارات العملية وسجلات التدريب.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/hr/",
+        "/ar/jrei/industrial-enterprise/quality/",
+        "/ar/jrei/industrial-enterprise/maintenance/",
+        "/ar/jrei/industrial-enterprise/administration/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/warehouse/",
+      "title": "برنامج إدارة مخزون الخيوط والسجاد الآلي | JREI",
+      "primaryTopic": "برنامج إدارة مخزون الخيوط والسجاد الآلي",
+      "description": "إدارة مخزون الخيوط والمواد الخام واللفائف والمنتجات النهائية وتتبع الدفعات والأرقام التسلسلية والحجوزات وأوامر الإنتاج.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/procurement/",
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/logistics/",
+        "/ar/jrei/industrial-enterprise/accounting/"
+      ],
+      "monthlySearchVolume": null
+    },
+    {
+      "language": "ar",
+      "route": "/ar/jrei/industrial-enterprise/weaving/",
+      "title": "النسيج الذكي ومراقبة الأنوال وكفاءة OEE | JREI",
+      "primaryTopic": "النسيج الذكي ومراقبة الأنوال وكفاءة OEE",
+      "description": "تقييم أداء الأنوال وكفاءة المعدات OEE والنقوش وخيوط الوبر والسدى واللحمة والتوقفات والجودة في صناعة السجاد.",
+      "relatedRoutes": [
+        "/ar/jrei/industrial-enterprise/planning/",
+        "/ar/jrei/industrial-enterprise/design/",
+        "/ar/jrei/industrial-enterprise/maintenance/",
+        "/ar/jrei/industrial-enterprise/quality/"
+      ],
+      "monthlySearchVolume": null
+    }
+  ]
+}

@@ -168,4 +168,13 @@ Roadmap stages are unverified future targets. Do not infer that DOI, ISSN, DOAJ,
 
 ## راهکارهای صنعتی JREI
 
+- [JREI Enterprise · industrial AI and ERP guide (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/): Engineering capabilities, industrial workflows, multilingual catalogue achievements and commercially scoped collaboration.
+- [JREI Enterprise · الذكاء المؤسسي والصناعي (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/): الدليل الصناعي ومسارات التعاون وتكامل البيانات.
+- [معماری ERP، CRM و MRP (FA)](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/architecture/) · [ERP/MRP/MES integration (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/architecture/) · [تكامل الأنظمة (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/architecture/).
+- [برنامه‌ریزی و زمان‌بندی تولید (FA)](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/planning/) · [Production planning, MRP and PPS (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/planning/) · [تخطيط الإنتاج (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/planning/).
+- [حسابداری صنعتی و بهای تمام‌شده (FA)](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/accounting/) · [Industrial cost accounting (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/accounting/) · [المحاسبة الصناعية (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/accounting/).
+- [مدیریت مشتری (FA)](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/crm/) · [Customer relationship management (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/crm/) · [علاقات العملاء (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/crm/).
+- [هوشمندسازی تولید و بافندگی (FA)](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/weaving/) · [Smart weaving and OEE (EN)](https://drjavadrezazadeh.com/en/jrei/industrial-enterprise/weaving/) · [النسيج الذكي وكفاءة المعدات (AR)](https://drjavadrezazadeh.com/ar/jrei/industrial-enterprise/weaving/).
+These public references distinguish demonstrated engineering infrastructure from customer-specific operational acceptance and do not establish guaranteed business results.
+
 - [هوش مصنوعی صنعتی و مدیریت یکپارچه کارخانه](https://drjavadrezazadeh.com/fa/jrei/industrial-enterprise/): معرفی معماری، واحدهای سازمانی و مسیرهای همکاری؛ نه اثبات استقرار عملیاتی یا تضمین بازده.
